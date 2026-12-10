@@ -160,7 +160,7 @@ Pregunta: ¿Se hizo lo especificado, sin sorpresas, y se puede demostrar?
 | Revisión | Revisión crítica con evidencia y, en casos críticos, segunda opinión con `review-code` (los hallazgos quedan para la persona); después el guion de QA manual | La persona decide qué se arregla | Pasos 5a y 5b |
 | Antes del commit | El agente enseña los mensajes de commit y la descripción de la PR y **avisa antes** de hacer commit y push; comprueba que no quedan marcadores `REVIEW CLAUDE` ni ficheros sensibles | La persona aprueba cada commit y cada push | Aprobación expresa por publicación |
 | Publicación | Push a una rama de trabajo, nunca a `main`, y **PR** con la descripción aprobada | El agente publica | `spike/sp1` y su PR |
-| Estado | Al cerrar la historia se actualizan su estado y el "Estado actual" del roadmap, en la misma PR; una GitHub Action falla la PR que cambia el plan o el backlog sin tocar el roadmap | El agente; la Action lo comprueba | Roadmap al día en cada PR |
+| Estado | Al cerrar la historia, la PR lleva `Closes #N` (al fusionarla se cierra la incidencia y el tablero la mueve a "Hecho") y se actualiza el "Estado actual" del roadmap, en la misma PR; una GitHub Action falla la PR que cambia el plan o el backlog sin tocar el roadmap | El agente; la Action lo comprueba | Roadmap al día en cada PR |
 | Fusión | **La persona revisa la PR y la fusiona**; el agente nunca fusiona | La persona | Revisión en GitHub |
 | Cierre | Informe final con lo comprobado y lo que no; el plan queda con todas las casillas | La persona repasa | Nota de decisión y ADR-002 confirmado o cambiado |
 

@@ -31,6 +31,7 @@ Mira primero los cambios reales (`git status` y `git diff` de cada repo con camb
 
 **<línea de negocio: qué se consigue y qué problema resolvía, en negrita>**
 <dependencias con otros repos o PRs>
+Closes #<número de la incidencia>
 
 ##### <Entidad de negocio 1>
 - **Etiqueta:** frase corta en lenguaje simple.
@@ -45,6 +46,7 @@ Mira primero los cambios reales (`git status` y `git diff` de cada repo con camb
 Reglas del formato:
 - **Línea de negocio, siempre**, en una o dos frases y sin jerga (sin funciones, tablas ni rutas): qué ve o hace la persona usuaria y qué problema resolvía. Un refactor se dice también en lenguaje de negocio.
 - **Títulos** con `####` (bloques) y `#####` (entidades). Nunca `#`, `##` ni `###`.
+- **Incidencia, siempre que la PR resuelva una historia o un spike:** una línea `Closes #N` (o `Fixes #N`) con su número, sola y fuera de un bloque de código. Al fusionar la PR, GitHub cierra la incidencia y el tablero la mueve a "Hecho"; sin esa línea la incidencia queda abierta. Si la PR solo resuelve una parte, usa `Refs #N` y la historia sigue abierta. Si el proyecto no usa incidencias, se omite.
 - **Dependencias, siempre:** de qué PRs o repos depende y quién depende de ella, con nombre de rama; si no hay, "Sin dependencias con otros repos".
 - **Secciones por entidad de negocio**, no por capa técnica ni por fichero. Si solo hay una, basta una sección o una lista plana.
 - **Viñetas:** de 1 a 4 por sección, con etiqueta en negrita y una frase que cualquiera entienda.

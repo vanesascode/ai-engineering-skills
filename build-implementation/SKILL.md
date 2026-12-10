@@ -56,7 +56,7 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md` (en la raíz de
 - [ ] No he saltado ni debilitado ningún check (sin supresiones, reglas apagadas, umbrales bajados, pruebas omitidas ni `--no-verify`), o la excepción aprobada está en el informe.
 - [ ] Tests, lint y build pasan; si algo falla, se informa con la salida. Ninguna prueba existente se ha modificado para que pase.
 - [ ] Llamadas externas con timeout, sin `catch` vacíos ni efectos secundarios ocultos; auditoría e historial según la spec.
-- [ ] Estado actualizado: la historia en el tablero o `BACKLOG.md` y el "Estado actual" de `ROADMAP.md` (fase, siguiente paso, fecha).
+- [ ] Estado actualizado: la historia en el tablero o `BACKLOG.md` (la PR lleva `Closes #N`, ver `references/commit-and-publish.md`) y el "Estado actual" de `ROADMAP.md` (fase, siguiente paso, fecha).
 - [ ] La documentación afectada está actualizada (sobre todo si el código contradecía lo escrito).
 - [ ] No hay secretos ni código muerto, y se respetaron las preferencias del proyecto (por defecto, sin comentarios nuevos).
 - [ ] Dependencias, APIs y modelos nuevos: versión actual comprobada en la fuente oficial y fijada; nada obsoleto.
