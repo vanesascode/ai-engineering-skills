@@ -23,6 +23,7 @@ Esta es la fuente única. Cada skill los aplica y solo añade lo propio de su fa
 - **Decisiones que requieren criterio.** Si hay más de una opción válida o entra en juego criterio de negocio o producto, no decidas en silencio ni dejes una hoja en blanco: señálalo, con tu recomendación, pros y contras de cada opción y en qué circunstancias recomendarías la otra. Decide la persona.
 - **Valida antes de terminar** contra la entrada de la fase (petición, Discover, brief o spec).
 - **Preferencias del proyecto.** Las de la guía raíz (sección "Preferencias de trabajo") mandan sobre los valores por defecto de las skills.
+- **Estado del proceso.** Quien cierra un hito actualiza en el mismo trabajo el bloque "Estado actual" de `ROADMAP.md` (fase, siguiente paso y fecha) y el estado de la historia en el tablero o en `BACKLOG.md`, y lo deja a la vista en la PR. Hito: una puerta aprobada, un spike o una historia terminada, o el final de una fase del ciclo. El proyecto lo comprueba con la GitHub Action de `plan-backlog/assets/estado-del-proceso.yml.template`: una PR que toca el plan de la historia o el backlog sin actualizar el roadmap falla.
 - **Publicación.** Nada de commit ni push sin aprobación expresa; todo push va a una rama con una PR que la persona revisa y fusiona; el agente nunca fusiona ni hace push a la rama principal (detalle en `build-implementation/references/commit-and-publish.md`).
 
 ## El orden
