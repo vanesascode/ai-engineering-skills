@@ -100,6 +100,7 @@ Copia `assets/PILOT-BRIEF.template.md` a `docs/<feature>/PILOT-BRIEF.md` (o dond
 
 ## Antes de terminar
 
+- [ ] Si esta fase cierra un hito: actualizado el "Estado actual" de `ROADMAP.md` (ver `../AGENT-PROCESS-GUIDE.md`, "Estado del proceso").
 - [ ] Las decisiones de quien firma (umbral, límites, presupuesto, fechas, responsable) salen de sus respuestas a la batería de preguntas, con autor y fecha, o están marcadas como preguntas abiertas.
 - [ ] La hipótesis es falsable y tiene métrica, objetivo y plazo.
 - [ ] El alcance solo lista recortes sobre `DISCOVERY.md`; no duplica su lista.
