@@ -53,6 +53,7 @@ Copia `assets/DISCOVERY.template.md` a `docs/<feature>/DISCOVERY.md` (o donde in
 
 ## Antes de terminar
 
+- [ ] Si esta fase cierra un hito: actualizado el "Estado actual" de `ROADMAP.md` (ver `../AGENT-PROCESS-GUIDE.md`, "Estado del proceso").
 - [ ] `DISCOVERY.md` abre con la frase de resumen: problema de negocio y cómo sabremos que ha funcionado, coherente con las secciones 1 y 6.
 - [ ] Proceso, reglas, excepciones y cifras salen de respuestas de personas concretas (con autor y fecha) o están marcados como preguntas abiertas o `[Supuesto]`.
 - [ ] El problema se explica en una frase sin mencionar la solución.
