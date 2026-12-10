@@ -71,7 +71,8 @@ Si acepta, **antes de ejecutar** enseña exactamente: repo, rama, **lista de fic
 - Añade solo los ficheros de esta historia, **uno a uno**. Nunca `git add .` ni `git add -A`.
 - No incluyas secretos ni ficheros de entorno (`.env`, credenciales).
 - No hagas push a la rama principal ni a una rama protegida; no uses `--force`; no saltes hooks. Si un hook falla, arregla la causa y crea un commit nuevo.
-- **Todo push va a una rama de trabajo y se acompaña de una PR que la persona revisa.** Nunca push directo a la rama principal. Tras el push, crea la PR (con la descripción ya aprobada) y dale el enlace. **Tú nunca fusionas:** la fusión la hace la persona después de revisarla.
+- **Antes de hacer push, mira si la rama ya tiene una PR y en qué estado** (abierta, fusionada o cerrada), con la herramienta, no de memoria. Si está fusionada o cerrada, no empujes a esa rama: crea una rama nueva desde la principal actualizada y abre una PR nueva. Una rama, una PR.
+- **Todo push va a una rama de trabajo y se acompaña de una PR que la persona revisa.** Nunca push directo a la rama principal. Tras el push, crea la PR (con la descripción ya aprobada) y dale el enlace; después lee la PR con la herramienta y confirma su estado y los commits que incluye antes de decir que está hecha. **Tú nunca fusionas:** la fusión la hace la persona después de revisarla.
 - Informa del resultado real: hash del commit, rama y enlace de la PR. Si algo falla, enseña la salida.
 - La aprobación vale para esta publicación, no para las siguientes.
 
