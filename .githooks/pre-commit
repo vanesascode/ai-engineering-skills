@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+bash scripts/check-skills.sh || { echo; echo "Commit rechazado por las comprobaciones de coherencia (ver arriba). Arregla la causa; no uses --no-verify."; exit 1; }

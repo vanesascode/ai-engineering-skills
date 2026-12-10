@@ -1,0 +1,82 @@
+# Cierre: mensajes de commit y publicación
+
+Léelo **al final**, cuando el código, las pruebas, el informe final y la documentación ya están hechos. Nada de esto se hace sin que la persona lo pida.
+
+## 1. Preguntar antes de empezar
+
+Cuando todo lo anterior esté listo, pregunta: **"¿Te preparo ya los mensajes de commit o quieres seguir revisando?"** Si quiere seguir revisando, para. No hagas `git add`, commit ni push.
+
+Si el repo ya tiene su propia skill de formato de commits (por ejemplo `formato-mensajes-commit`), **esa manda** sobre este formato: sus nombres de repos, su orden y sus reglas.
+
+## 2. Preparar los mensajes
+
+Antes, comprueba que no queda ningún marcador temporal: `grep -rn "REVIEW CLAUDE" <repos con cambios>`. Si aparece alguno, la persona aún no ha revisado la segunda opinión: avísala y no prepares el commit hasta que los resuelva.
+
+Mira primero los cambios reales (`git status` y `git diff` de cada repo con cambios, o `git diff <destino>...HEAD` para una rama). No inventes lo que no ves. Entrega, repo por repo (solo los que tienen cambios, en el orden del mapa de repos de la guía raíz; si no hay mapa, de datos hacia interfaz):
+
+````
+**<repo>** (<ticket de la rama>)
+
+<mensaje de commit en un bloque de código, una sola línea>
+
+<descripción de la PR en un bloque de código Markdown, con la estructura de abajo>
+````
+
+**Mensaje de commit:** `<TICKET> <Área>: <qué cambia>`, una línea, sin punto final. El ticket sale del nombre de la rama. Idioma: el de la persona.
+
+**Descripción de la PR (siempre la misma estructura):**
+
+```markdown
+#### Qué cambia
+
+**<línea de negocio: qué se consigue y qué problema resolvía, en negrita>**
+<dependencias con otros repos o PRs>
+
+##### <Entidad de negocio 1>
+- **Etiqueta:** frase corta en lenguaje simple.
+
+#### Antes de desplegar
+- <scripts de base de datos (nombre y qué crean), variables de entorno, otros pasos previos; "Nada especial" si no hay>
+
+#### Cómo probarlo
+1. <3 a 5 pasos para un compañero que no conoce el cambio: dónde entrar, qué hacer, qué debería ver>
+```
+
+Reglas del formato:
+- **Línea de negocio, siempre**, en una o dos frases y sin jerga (sin funciones, tablas ni rutas): qué ve o hace la persona usuaria y qué problema resolvía. Un refactor se dice también en lenguaje de negocio.
+- **Títulos** con `####` (bloques) y `#####` (entidades). Nunca `#`, `##` ni `###`.
+- **Dependencias, siempre:** de qué PRs o repos depende y quién depende de ella, con nombre de rama; si no hay, "Sin dependencias con otros repos".
+- **Secciones por entidad de negocio**, no por capa técnica ni por fichero. Si solo hay una, basta una sección o una lista plana.
+- **Viñetas:** de 1 a 4 por sección, con etiqueta en negrita y una frase que cualquiera entienda.
+- **Estructura completa siempre**, aunque la rama ya tenga commits: describe el **estado final frente a la rama destino**, no el camino que seguimos. No hables de lo que "deja de ser" o "antes era" si nunca llegó a la rama destino; compruébalo con `git grep <término> <destino> -- <ruta>`.
+- Si hay una fusión con conflictos resueltos, dilo en una viñeta.
+- **Nunca menciones tests** (ni escritos ni si pasan) en el commit, la PR ni «Para ti».
+- No añadas líneas de coautoría salvo que la persona lo pida.
+
+**Lo que no va en el resumen** (se pega tal cual en la PR): pasos de tu máquina, ficheros nuevos que hay que añadir con `git add`, cambios pendientes en otra rama. Va aparte, en un bloque «Para ti».
+
+## 3. Ofrecer publicar
+
+Con los mensajes ya enseñados, pregunta: **"¿Quieres que haga yo el commit y el push?"** Hay dos vías, y no asumas ninguna:
+
+| Vía | Cómo |
+|---|---|
+| **MCP de GitHub, GitLab, etc.** | Comprueba qué conectores hay en la sesión y si están conectados. Si no, di qué falta (autenticación) y ofrece la otra vía. |
+| **Git desde la terminal** (y `gh` o `glab` si están instalados) | Comprueba que existen antes de proponerlo. |
+
+Si acepta, **antes de ejecutar** enseña exactamente: repo, rama, **lista de ficheros** que entrarán, mensaje de commit y descripción de la PR, y pide aprobación explícita. Después:
+
+- Añade solo los ficheros de esta historia, **uno a uno**. Nunca `git add .` ni `git add -A`.
+- No incluyas secretos ni ficheros de entorno (`.env`, credenciales).
+- No hagas push a la rama principal ni a una rama protegida; no uses `--force`; no saltes hooks. Si un hook falla, arregla la causa y crea un commit nuevo.
+- **Todo push va a una rama de trabajo y se acompaña de una PR que la persona revisa.** Nunca push directo a la rama principal. Tras el push, crea la PR (con la descripción ya aprobada) y dale el enlace. **Tú nunca fusionas:** la fusión la hace la persona después de revisarla.
+- Informa del resultado real: hash del commit, rama y enlace de la PR. Si algo falla, enseña la salida.
+- La aprobación vale para esta publicación, no para las siguientes.
+
+## Errores comunes
+
+- Hacer commit o push sin que se haya pedido, o hacer push sin abrir una PR para que la persona la revise.
+- Preparar mensajes cuando la persona quería seguir revisando.
+- Describir el recorrido de la conversación en lugar del estado final frente a la rama destino.
+- Meter ficheros de más con `git add .`.
+- Usar un conector sin comprobar que está conectado.
