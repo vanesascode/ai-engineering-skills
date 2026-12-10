@@ -39,6 +39,7 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md` (en la raíz de
 
 **Siempre**
 
+- [ ] Si esta fase cierra un hito: actualizado el "Estado actual" de `ROADMAP.md` (ver `../AGENT-PROCESS-GUIDE.md`, "Estado del proceso").
 - [ ] La comprobación de arranque está en el registro, con evidencia de cada prerrequisito.
 - [ ] La versión medida (herramienta y, si hay IA, modelo y prompt) está anotada.
 - [ ] Hay una fila por día de la ventana, o el hueco anotado como tal.

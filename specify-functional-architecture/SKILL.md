@@ -85,6 +85,7 @@ Manténlos en el repositorio y enlázalos desde `CLAUDE.md`. Las versiones aprob
 
 **Siempre**
 
+- [ ] Si esta fase cierra un hito: actualizado el "Estado actual" de `ROADMAP.md` (ver `../AGENT-PROCESS-GUIDE.md`, "Estado del proceso").
 - [ ] `ARCHITECTURE.md` fija el stack y las herramientas de calidad, o marca cada fila como heredada del repo. Si lo elegiste tú: ADR con criterios, 2 o 3 candidatos, fuentes con fecha y, si hay tecnología emergente, la regla del ecosistema nuevo cumplida.
 - [ ] Cada componente: una frase de responsabilidad y una de límite.
 - [ ] Cada paso de cada flujo lo hace un componente con nombre (nada queda sin dueño ni se acumula en un solo componente).

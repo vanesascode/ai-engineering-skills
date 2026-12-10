@@ -160,6 +160,7 @@ Pregunta: ¿Se hizo lo especificado, sin sorpresas, y se puede demostrar?
 | Revisión | Revisión crítica con evidencia y, en casos críticos, segunda opinión con `review-code` (los hallazgos quedan para la persona); después el guion de QA manual | La persona decide qué se arregla | Pasos 5a y 5b |
 | Antes del commit | El agente enseña los mensajes de commit y la descripción de la PR y **avisa antes** de hacer commit y push; comprueba que no quedan marcadores `REVIEW CLAUDE` ni ficheros sensibles | La persona aprueba cada commit y cada push | Aprobación expresa por publicación |
 | Publicación | Push a una rama de trabajo, nunca a `main`, y **PR** con la descripción aprobada | El agente publica | `spike/sp1` y su PR |
+| Estado | Al cerrar la historia se actualizan su estado y el "Estado actual" del roadmap, en la misma PR; una GitHub Action falla la PR que cambia el plan o el backlog sin tocar el roadmap | El agente; la Action lo comprueba | Roadmap al día en cada PR |
 | Fusión | **La persona revisa la PR y la fusiona**; el agente nunca fusiona | La persona | Revisión en GitHub |
 | Cierre | Informe final con lo comprobado y lo que no; el plan queda con todas las casillas | La persona repasa | Nota de decisión y ADR-002 confirmado o cambiado |
 
@@ -242,6 +243,7 @@ La idea de fondo: el agente propone y ejecuta, la persona decide en cada punto d
 | Segunda opinión cruzada | Un revisor con contexto limpio y solo el diff, cuyo único papel es criticar |
 | Modo delta | Para una mejora pequeña, un fichero con solo lo que cambia, aprobado antes de programar |
 | Hook | Regla mecánica que ejecuta el sistema (no el agente) y puede bloquear: de git (al hacer commit) o de Claude Code (antes o después de una herramienta) |
+| Estado del proceso | El roadmap se actualiza en cada hito, no al final; una GitHub Action en el repositorio hace fallar la PR que lo deja atrás, así el estado no depende de acordarse |
 | Mantenimiento de las skills | Cada regla en un solo sitio, buscada antes de escribirla y comprobada con chequeos de coherencia (los mecánicos, en un hook de commit que bloquea); así el proceso no se degrada a base de parches |
 | Fechas fijas, alcance variable | Si no cabe, se recorta alcance; la fecha no se alarga |
 | Una sola métrica principal | Si hay varias y apuntan a lados distintos, no se sabe cuál manda; una decide el Go y las demás son secundarias |
@@ -332,3 +334,4 @@ Cada vez que se explique un concepto nuevo con una frase así, se añade aquí.
 | Control humano en cada historia | "Construyo cada historia con un plan aprobado, pasos pequeños con puntos de control en los que la persona valida, avisos antes de commit y push, y todo lo que entra al repositorio pasa por una PR que ella revisa y fusiona." |
 | Piloto | "Durante el piloto no toco la herramienta ni el umbral: registro cada día lo fijado y llevo a la decisión datos, no conclusiones." |
 | Mantenimiento del proceso | "Trato mis propias reglas de trabajo como código: cada cambio va a un único sitio, se comprueba la coherencia con comandos y entra por una PR que reviso." |
+| Estado del proceso | "No dejo que el estado del proyecto dependa de la memoria: cada hito actualiza el roadmap en la misma PR, y una comprobación automática en GitHub lo exige." |

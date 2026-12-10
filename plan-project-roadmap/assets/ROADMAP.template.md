@@ -13,6 +13,8 @@ Reglas del proyecto: [CONSTITUTION.md](<ruta>)
 - **Próxima puerta:** <puerta 1 o 2, con fecha>
 - **Última actualización:** <AAAA-MM-DD>
 
+> Se actualiza al cerrar cada hito (puerta, spike, historia o fase), no solo en la replanificación. La Action `estado-del-proceso` lo comprueba en cada PR.
+
 ## Funcionalidades
 
 Orden por valor, riesgo y dependencias. Estados: `Idea` · `Discover` · `Brief` · `Spec` · `Backlog` · `Build` · `Piloto` · `Go` · `Revisar` · `Parar`.
