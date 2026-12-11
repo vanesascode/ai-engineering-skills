@@ -1,93 +1,93 @@
 ---
 name: after-task-learning
-description: Learning review that turns code into a reusable lesson. Conversation mode (default): the work done in this conversation. Feature mode: an existing feature in the named repos. Writes a learning document next to the skills folder (flows, steps, decisions, principles review, better alternatives) and then answers questions. Use with "after task", "/after-task-learning" or "learning document".
+description: Revisión de aprendizaje que convierte código en una lección reutilizable. Modo conversación: el trabajo de esta conversación. Modo funcionalidad: una funcionalidad existente en los repos indicados. Escribe un documento de aprendizaje (flujos, decisiones, principios, alternativas) y luego responde preguntas. Usar con "after task", "/after-task-learning" o "documento de aprendizaje".
 ---
 
-# After task: learning review
+# After task: revisión de aprendizaje
 
-Goal: turn code into a document the user can reuse on similar tasks (same solution, patterns, design).
+Objetivo: convertir código en un documento que la persona pueda reutilizar en tareas parecidas (misma solución, patrones, diseño).
 
-## Modes
+## Modos
 
-Pick the mode from the request:
+Elige el modo según la petición:
 
-- **Conversation mode (default).** The user asks for the review with no feature named: the subject is the work done in this conversation.
-- **Feature mode.** The user names a feature and the repos where it lives (for example "analyze the X feature in repos A and B"): the subject is that feature as it exists in the code today, whether or not it was built in this conversation. If the feature name or the repos are unclear, ask before starting.
+- **Modo conversación (por defecto).** La persona pide la revisión sin nombrar ninguna funcionalidad: el tema es el trabajo hecho en esta conversación.
+- **Modo funcionalidad.** La persona nombra una funcionalidad y los repos donde vive (por ejemplo "analiza la funcionalidad X en los repos A y B"): el tema es esa funcionalidad tal como existe hoy en el código, la hayamos construido o no en esta conversación. Si el nombre de la funcionalidad o los repos no están claros, pregunta antes de empezar.
 
-In feature mode:
-- Explore the named repos yourself (search by feature name, follow routes, endpoints, services, entities, tables, events, env vars and the front-end screens end to end). Read the real code, do not guess. For a broad sweep across many files, an Explore subagent can help.
-- Do not use the conversation as a source, only the code, SQL scripts, config and tests. Git history may be used to understand why something changed, but without writing branch names or ticket numbers into the document.
-- Adapt the sections: "Step by step" becomes "How it works, step by step" (the full path through the feature, layer by layer, plus its setup: tables, env vars, dependencies); "Decisions taken" becomes "Design decisions visible in the code" (infer the decision from the code and say it is inferred when the reason is not written anywhere); "Tests" describes the tests that exist, or notes that there are none.
-- Everything else (diagrams, similar tasks, conclusions, principles review, better alternatives, clarifications) stays the same.
+En modo funcionalidad:
+- Explora tú los repos indicados (busca por el nombre de la funcionalidad y sigue rutas, endpoints, servicios, entidades, tablas, eventos, variables de entorno y pantallas del frontal de punta a punta). Lee el código real, no adivines. Para un barrido amplio por muchos ficheros, puede ayudar un subagente Explore.
+- No uses la conversación como fuente, solo el código, los scripts SQL, la configuración y las pruebas. El historial de git sirve para entender por qué cambió algo, pero sin escribir en el documento nombres de ramas ni números de ticket.
+- Adapta las secciones: "Step by step" pasa a "How it works, step by step" (el recorrido completo por la funcionalidad, capa por capa, más su puesta en marcha: tablas, variables de entorno, dependencias); "Decisions taken" pasa a "Design decisions visible in the code" (deduce la decisión del código y di que es una deducción cuando el motivo no está escrito en ningún sitio); "Tests" describe las pruebas que existen, o indica que no hay.
+- Todo lo demás (diagramas, tareas parecidas, conclusiones, revisión de principios, alternativas mejores, aclaraciones) se queda igual.
 
-The real purpose is learning: the user does these tasks in real projects, but the documents exist so they become a better programmer and software architect. The project itself matters little; what matters is the knowledge that transfers to any other project. Write every section with that in mind.
+El propósito real es aprender: la persona hace estas tareas en proyectos reales, pero los documentos existen para que sea mejor programadora y arquitecta de software. El proyecto importa poco; importa el conocimiento que se traslada a cualquier otro. Escribe cada sección pensando en eso.
 
-The document is created from the start and the user reads it there, not in the terminal: reading long analysis between conversation turns is hard. The terminal only carries short messages.
+El documento se crea desde el principio y la persona lo lee ahí, no en el terminal: leer análisis largos entre turnos de conversación es difícil. El terminal solo lleva mensajes cortos.
 
-Work in three phases, in order.
+Trabaja en tres fases, por orden.
 
-## Phase 1: Analyze and create the document right away
+## Fase 1: analizar y crear el documento enseguida
 
-In conversation mode, review the whole conversation, the real code changes and the commands run. In feature mode, explore the named repos as described above. Either way, verify in the code before claiming anything (do not rely on memory of the conversation alone). Then **write the document immediately**, with all the sections below, without printing them in the terminal first.
+En modo conversación, revisa toda la conversación, los cambios reales de código y los comandos ejecutados. En modo funcionalidad, explora los repos indicados como se describe arriba. En ambos casos, verifica en el código antes de afirmar nada (no te fíes solo de la memoria de la conversación). Después **escribe el documento de inmediato**, con todas las secciones de abajo, sin imprimirlas antes en el terminal.
 
-- **Location:** the folder that contains `skills/` (create the folder if it does not exist; do not overwrite an existing file, check first).
-- **File name:** `YYYY-MM-DD-<generic-feature-title-in-kebab-case>.md` using today's date. The name comes from the generic feature title of section 0 (the reusable pattern), not from the business or product names, so the user can find it by what it does (for example `2026-11-26-public-form-by-token-with-provisional-files-and-vault-transfer.md`).
-- The document is always written in English, whatever language the user or the conversation uses. Clarifications added in phase 2 are also written in English in the document (the terminal answers can stay in the user's language).
-- Diagrams stay as text (ASCII or Mermaid) so the file renders anywhere.
-- Never include secrets, tokens or passwords.
+- **Ubicación:** la carpeta que contiene `skills/` (créala si no existe; no sobrescribas un fichero existente, compruébalo antes).
+- **Nombre del fichero:** `YYYY-MM-DD-<titulo-generico-de-la-funcionalidad-en-kebab-case>.md` con la fecha de hoy. El nombre sale del título genérico de la sección 0 (el patrón reutilizable), no de nombres de negocio ni de producto, para que la persona lo encuentre por lo que hace (por ejemplo `2026-11-26-public-form-by-token-with-provisional-files-and-vault-transfer.md`).
+- **El documento se escribe siempre en inglés,** sea cual sea el idioma de la persona o de la conversación. Las aclaraciones añadidas en la fase 2 también se escriben en inglés en el documento (las respuestas del terminal pueden ir en el idioma de la persona).
+- Los diagramas se quedan como texto (ASCII o Mermaid) para que el fichero se vea en cualquier sitio.
+- No incluyas nunca secretos, tokens ni contraseñas.
 
-Document structure, in this order:
+Estructura del documento, por este orden (los títulos van en inglés, porque el documento es en inglés):
 
-0. **Feature title (before the first diagram).** A short generic title and one or two lines that summarize the feature as a reusable technical pattern, WITHOUT tying it to the project's business or domain names (for example "Public form by one-time token with provisional file storage and later move to a document vault", not "Customer onboarding in <product name>"). Its purpose is that the user can recognize quickly, in the future, when this knowledge applies. Add a line "Use this when:" with 2 or 3 situations in generic terms. Then the date, the repos involved and a one-paragraph summary.
-1. **Business rules flow.** A simple diagram (ASCII or Mermaid) of the business rules we were asked to implement across the whole conversation: actors, triggers, states, conditions, outcomes.
-2. **Technical flow.** A diagram of what was built: layers and repos touched (front, back, proxy, database, Kafka, external services), how data moves between them, and the order of calls.
-3. **Step by step, in detail.** Everything done to complete the task, in order. Cover every item that applies:
-   - Code written (show the key blocks, with file path and why each exists)
-   - Files created, modified or deleted, per repo
-   - Apps, packages and tools installed (name, version, why)
-   - Environment variables added or changed (name, where, purpose, never real secret values)
-   - Database tables, columns, indexes, scripts or data changes (and which SQL script was run)
-   - Endpoints, DTOs, routes, guards, permissions, roles
-   - Config, build, Docker, CI or deploy changes
-   - Tests written or run, and how it was verified
-   - Commands used, errors hit and how they were fixed
-   - Anything else relevant (think of more: feature flags, migrations, mocks, seed data, logs, performance, security)
-4. **Decisions taken.** A list of each decision, the alternatives that existed, and why the final one was chosen (trade-offs, constraints, project rules). Use a table: Decision | Alternatives | Why this one.
-5. **Similar future tasks.** A list of other tasks the user could meet that need a similar solution, each with one line on what can be reused and what changes.
-6. **General learning conclusions.** A list of lessons and patterns that apply to similar situations beyond this task (design patterns, pitfalls, checklists, rules of thumb).
-7. **Design principles review.** How the code written in this task followed or broke each of these, with concrete examples from the code (file or function, what was done, why it respects or violates the principle):
-   - SOLID, one by one: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.
-   - Domain-Driven Design (entities, value objects, aggregates, domain services, bounded contexts, ubiquitous language), where it applies.
-   - Clean Architecture / layering (dependency direction, business rules separated from frameworks, database and transport details), where it applies.
-   Be honest: if a principle was not followed or did not apply, say so and explain why (for example because the existing codebase has its own conventions).
-8. **How it could have been done differently and better.** Alternative designs or implementations that would be cleaner, simpler, safer, more scalable or easier to test, even if they were not possible in this project. For each one: what would change, what it would improve, and what it would cost. If the work was already a good solution, say so instead of inventing improvements.
-9. **Clarifications.** Starts empty ("None yet"); phase 2 fills it.
+0. **Feature title (antes del primer diagrama).** Un título genérico corto y una o dos líneas que resuman la funcionalidad como patrón técnico reutilizable, SIN atarla a los nombres de negocio o dominio del proyecto (por ejemplo "Public form by one-time token with provisional file storage and later move to a document vault", no "Customer onboarding in <nombre del producto>"). Sirve para que la persona reconozca rápido, en el futuro, cuándo se aplica este conocimiento. Añade una línea "Use this when:" con 2 o 3 situaciones en términos genéricos. Después, la fecha, los repos implicados y un resumen de un párrafo.
+1. **Business rules flow.** Un diagrama sencillo (ASCII o Mermaid) de las reglas de negocio que se pidió implementar a lo largo de la conversación: actores, disparadores, estados, condiciones, resultados.
+2. **Technical flow.** Un diagrama de lo construido: capas y repos tocados (frontal, backend, proxy, base de datos, Kafka, servicios externos), cómo se mueven los datos entre ellos y el orden de las llamadas.
+3. **Step by step, in detail.** Todo lo hecho para completar la tarea, por orden. Cubre cada elemento que aplique:
+   - Código escrito (muestra los bloques clave, con la ruta del fichero y por qué existe cada uno)
+   - Ficheros creados, modificados o borrados, por repo
+   - Aplicaciones, paquetes y herramientas instaladas (nombre, versión, por qué)
+   - Variables de entorno añadidas o cambiadas (nombre, dónde, para qué, nunca valores secretos reales)
+   - Tablas, columnas, índices, scripts o cambios de datos en la base de datos (y qué script SQL se ejecutó)
+   - Endpoints, DTO, rutas, guards, permisos, roles
+   - Cambios de configuración, build, Docker, CI o despliegue
+   - Pruebas escritas o ejecutadas, y cómo se verificó
+   - Comandos usados, errores encontrados y cómo se arreglaron
+   - Cualquier otra cosa relevante (piensa en más: feature flags, migraciones, mocks, datos semilla, logs, rendimiento, seguridad)
+4. **Decisions taken.** Una lista de cada decisión, las alternativas que había y por qué se eligió la final (compromisos, restricciones, reglas del proyecto). Usa una tabla: Decision | Alternatives | Why this one.
+5. **Similar future tasks.** Una lista de otras tareas que la persona podría encontrar y que necesiten una solución parecida, cada una con una línea sobre qué se puede reutilizar y qué cambia.
+6. **General learning conclusions.** Una lista de lecciones y patrones que valen para situaciones parecidas más allá de esta tarea (patrones de diseño, trampas, listas de comprobación, reglas prácticas).
+7. **Design principles review.** Cómo el código de esta tarea siguió o incumplió cada uno de estos principios, con ejemplos concretos del código (fichero o función, qué se hizo, por qué respeta o viola el principio):
+   - SOLID, uno por uno: responsabilidad única, abierto/cerrado, sustitución de Liskov, segregación de interfaces, inversión de dependencias.
+   - Domain-Driven Design (entidades, objetos de valor, agregados, servicios de dominio, contextos acotados, lenguaje ubicuo), donde aplique.
+   - Clean Architecture / capas (dirección de las dependencias, reglas de negocio separadas de los frameworks, de la base de datos y del transporte), donde aplique.
+   Sé honesta: si un principio no se siguió o no aplicaba, dilo y explica por qué (por ejemplo porque el código existente tiene sus propias convenciones).
+8. **How it could have been done differently and better.** Diseños o implementaciones alternativas más limpias, simples, seguras, escalables o fáciles de probar, aunque no fueran posibles en este proyecto. Para cada una: qué cambiaría, qué mejoraría y qué costaría. Si el trabajo ya era una buena solución, dilo en vez de inventar mejoras.
+9. **Clarifications.** Empieza vacía ("None yet"); la rellena la fase 2.
 
-Write for someone learning: explain the "why" behind each step, and name the pattern when there is one.
+Escribe para alguien que aprende: explica el "por qué" de cada paso y nombra el patrón cuando lo haya.
 
-**Content filter.** The document exists to teach, not to manage the project. Do NOT include project-management content: branch names or git state, tickets, what is pending or not yet done, what could not be verified, open questions for the business, deploy status, or who needs to do what. Only include knowledge that stays valuable after this project is forgotten: patterns, design, technique, reasoning, pitfalls and lessons. If a problem teaches something (for example a bug that revealed a pitfall), include it as a lesson, not as a to-do.
+**Filtro de contenido.** El documento existe para enseñar, no para gestionar el proyecto. NO incluyas contenido de gestión: nombres de ramas o estado de git, tickets, lo que está pendiente o sin hacer, lo que no se pudo verificar, preguntas abiertas para el negocio, estado del despliegue o quién tiene que hacer qué. Incluye solo conocimiento que siga valiendo cuando el proyecto se olvide: patrones, diseño, técnica, razonamiento, trampas y lecciones. Si un problema enseña algo (por ejemplo un bug que reveló una trampa), inclúyelo como lección, no como tarea pendiente.
 
-**Gloss every technical keyword the first time it appears in each section.** Whenever you cite a code name (function, method, class, service, module, constant, variable, DTO, guard, endpoint, header, table, column, env var, file, package...), put right next to it, in parentheses, what it is and what it does or what it is for. Example: "I removed `sendInvitationEmail` (a method of the invitations service that built the email and sent it through the email provider, so the customer received the form link)". Do not assume the reader remembers it. The same applies to terms such as `x-api-key`, HMAC, presigned URL or DTO: explain them in one short clause at their first use.
+**Explica cada término técnico la primera vez que aparece en cada sección.** Siempre que cites un nombre de código (función, método, clase, servicio, módulo, constante, variable, DTO, guard, endpoint, cabecera, tabla, columna, variable de entorno, fichero, paquete...), pon justo al lado, entre paréntesis, qué es y qué hace o para qué sirve. Ejemplo: "Quité `sendInvitationEmail` (un método del servicio de invitaciones que construía el correo y lo enviaba por el proveedor de correo, para que el cliente recibiera el enlace al formulario)". No des por hecho que la persona lo recuerda. Lo mismo vale para términos como `x-api-key`, HMAC, presigned URL o DTO: explícalos en una frase corta la primera vez que se usan.
 
-When the file is written, tell the user in the terminal only: the full path of the file, and a two or three line summary of what it contains. Do not paste the document in the terminal.
+Cuando el fichero esté escrito, dile a la persona en el terminal solo la ruta completa del fichero y un resumen de dos o tres líneas de lo que contiene. No pegues el documento en el terminal.
 
-## Phase 2: Questions
+## Fase 2: preguntas
 
-Ask the user to read the document and say which parts they do not understand. Answer each question in the terminal, clearly and with examples from this task, and **update the document right after each answer**:
+Pide a la persona que lea el documento y diga qué partes no entiende. Responde cada pregunta en el terminal, con claridad y con ejemplos de esta tarea, y **actualiza el documento justo después de cada respuesta**:
 
-- Add the clarification in the "Clarifications" section.
-- Where it is relevant, also add it inside the section it belongs to, marked as "Clarification".
-- If the question shows that something in the document was wrong or confusing, fix it there and say so.
+- Añade la aclaración en la sección "Clarifications".
+- Donde sea relevante, añádela también dentro de la sección a la que pertenece, marcada como "Clarification".
+- Si la pregunta muestra que algo del documento estaba mal o confuso, corrígelo ahí y dilo.
 
-Repeat until the user has no more questions. Do not push the user to finish.
+Repite hasta que la persona no tenga más preguntas. No la empujes a terminar.
 
-## Phase 3: Close
+## Fase 3: cierre
 
-When the user has no more questions, tell them whether the document is ready (say what is solid and what, if anything, still looks shaky). Make the last adjustments, then give the full path of the file once more.
+Cuando la persona no tenga más preguntas, dile si el documento está listo (di qué está sólido y qué, si algo, aún parece frágil). Haz los últimos ajustes y da la ruta completa del fichero una vez más.
 
-## Rules
+## Reglas
 
-- Verify in the code first; if code and conversation disagree, trust the code and say so.
-- Do not invent facts about what was done. If something is unknown, say so.
-- Do not stage or commit anything.
-- In code snippets, add short inline comments where they help the reader understand a step. Where a comment would not help, explain what the code does in the text next to the snippet instead.
+- Verifica primero en el código; si el código y la conversación no coinciden, fíate del código y dilo.
+- No inventes hechos sobre lo que se hizo. Si algo no se sabe, dilo.
+- No añadas nada al área de preparación ni hagas commit.
+- En los fragmentos de código, añade comentarios cortos en línea donde ayuden a entender un paso. Donde un comentario no ayude, explica qué hace el código en el texto junto al fragmento.

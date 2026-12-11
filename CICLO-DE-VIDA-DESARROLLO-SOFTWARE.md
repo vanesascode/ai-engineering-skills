@@ -222,6 +222,7 @@ La idea de fondo: el agente propone y ejecuta, la persona decide en cada punto d
 | maintain-skills | `coherence-checks.md` | Tras cada cambio a las skills y en la auditoría | Comandos de coherencia: rotas, huérfanos, tamaños, términos, contradicciones, ciclo |
 | plan-backlog | `repo-and-board.md` | Al crear repositorio, subir documentos y crear el tablero | Reparto agente y persona, y orden |
 | specify | `spec-versioning.md` | Antes de modificar un documento aprobado | Cómo se conserva la versión anterior |
+| specify | `delta-mode.md` | Mejora acotada sobre algo ya especificado | Pasos del delta de una página y qué hacer al fusionar |
 | review-code | `analysis-checklist.md`, `scope-and-quality-bar.md`, `comment-format.md` | Al revisar un diff | Qué buscar, qué reportar, formato |
 
 ## 5. Conceptos que conviene saber explicar
