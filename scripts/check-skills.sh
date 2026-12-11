@@ -50,4 +50,7 @@ fi
 
 echo
 echo "Resultado: $errores errores, $avisos avisos"
+if [ "$avisos" -gt 0 ]; then
+  echo "Recomendación: hay avisos. Pide al agente que ejecute la skill maintain-skills para decidir qué recortar o corregir."
+fi
 [ "$errores" -eq 0 ]
