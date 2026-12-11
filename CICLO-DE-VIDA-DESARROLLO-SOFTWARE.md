@@ -124,7 +124,7 @@ Cada ficha responde: qué pregunta resuelve, qué se decide, qué se crea, qué 
   - **Qué lo hace más grande de lo que parece** (riesgos ocultos con salida recomendada).
   - **Capacidad:** horas comprometidas por días de la ventana; lo que no cabe se **recorta** (la fecha no se alarga).
   - **Sprints** con objetivo, revisión y retrospectiva.
-- **Se crea:** `BACKLOG.md`; el repositorio con los documentos subidos antes de codificar (sin `archive/`: el historial de git); incidencias en el tablero. Reparto: el agente crea repo e incidencias; la persona crea proyecto e hitos.
+- **Se crea:** `BACKLOG.md`; el repositorio con los documentos subidos antes de codificar (sin `archive/`: el historial de git); incidencias en el tablero. Reparto: el agente crea repo e incidencias; la persona crea proyecto e hitos y **protege la rama principal** nada más crear el repo (importante: es lo que convierte "todo por PR" de instrucción en regla del servidor). Los checks de las Actions se añaden a esa regla cuando ya han corrido una vez. En cuentas gratuitas la protección no existe en repos privados. También **permisos de Claude Code** (`settings.json`): `ask` en commit y push en el repo, `deny` de fusionar PR, forzar push y `--no-verify` en la configuración personal; la herramienta los aplica, no el agente.
 - **Se revisa:** todo criterio de la spec está en alguna historia y ninguna inventa alcance; la suma cabe en la capacidad; permiso antes de crear nada en el tablero.
 - **References:** esta skill no tiene `references/`; usa `BACKLOG.template.md`.
 - **Frase de entrevista:** "Historias verticales ordenadas por riesgo y por el momento crítico; si no cabe, recorto alcance, no fecha."
@@ -137,13 +137,13 @@ Pregunta: ¿Se hizo lo especificado, sin sorpresas, y se puede demostrar?
 |---|---|---|---|---|
 | 1. Antes de escribir | Leer `CLAUDE.md`, copiar la implementación más parecida; los documentos ya están en el repo | Seguir el patrón existente salvo razón escrita | — | `code-and-layers.md` |
 | 2. Plan (siempre, y se aprueba) | Plan corto en `PLAN-ACTUAL.md`: pasos pequeños, **puntos de control**, criterios, decisiones, qué podría crecer | Alcance y decisiones con recomendación | `PLAN-ACTUAL.md` con casillas | `manual-review.md` (puntos de control); plantilla `plan.template.md` |
-| 3. Escribir | Pasos de unas 100 líneas, probables por sí solos; código corto y simple, sin comentarios nuevos | Nombres del dominio, cada lógica en su capa | Código | `code-and-layers.md`, `clean-code-heuristics.md` (olores y heurísticas del libro *Clean Code*) |
+| 3. Escribir | Pasos de unas 100 líneas, probables por sí solos, agrupados en **tramos del tamaño de un commit**: tras cada tramo se para y se pregunta por su commit, sin encadenarlos; código corto y simple, sin comentarios nuevos | Nombres del dominio, cada lógica en su capa | Código | `code-and-layers.md`, `clean-code-heuristics.md` (olores y heurísticas del libro *Clean Code*) |
 | 4. Errores y seguridad | Validar en los bordes; timeouts; idempotencia; secretos fuera del código; permisos en el servidor | Si un fallo bloquea o solo avisa | — | `errors-and-security.md` |
 | 5. Probar y validar | Un criterio de aceptación equivale a una prueba; lint, tipos y build; **los checks no se saltan** | Si una prueba antigua se pone roja: es una regla que cambió, se pregunta | Pruebas | `testing-and-validation.md`, `quality-gates.md`, y `ui-fidelity.md` si hay pantalla (medir contra el diseño, tres anchos, barras finas, fuentes) |
 | 5a. Revisión crítica | Preguntas con evidencia: patrón y alcance, dónde falla, suposiciones, qué sobraría, mapa de zonas sensibles, secretos, casos límite con salida real, diff en 5 líneas, **segunda opinión: un agente limpio pasa `review-code`** y deja comentarios `REVIEW CLAUDE` y una tabla para que la persona los revise después | Qué se arregla y qué se descarta lo decide la persona al revisarlos | `review/<historia>-critica.md` y `review/<historia>-review-code.md` | `critical-review.md` y su plantilla |
 | 5b. QA manual | Guion para que la persona pruebe lo que los tests no ven | — (la persona anota "bien" o qué falla) | `review/<historia>.md` | `manual-review.md`, plantilla `review.template.md` |
 | 6. Informe final | Solo lo comprobado, y lo que NO se pudo comprobar | Decisiones y trade-offs | Informe | `final-report.template.md` |
-| 7. Cierre | Preguntar si preparar los mensajes de commit; commit y push solo con aprobación | — | Mensajes de commit, PR | `commit-and-publish.md` |
+| 7. Cierre | Tras cada tramo, preguntar si preparar su commit; un hook de Claude Code pregunta antes de cada commit con código si se hizo la revisión crítica y la segunda opinión; commit y push solo con aprobación | — | Mensajes de commit, PR | `commit-and-publish.md` |
 | 8. README (al cerrar proyecto o hito) | README visual: antes y después, GIF ligero, decisiones | Estilo visual (2 o 3 direcciones) | README | `readme-showcase.md` |
 
 **Cómo se vive una historia de principio a fin.** La columna de la derecha es un **ejemplo: app de entrevistas** (SP1, el spike del editor); lo demás es el método general.
@@ -240,10 +240,14 @@ La idea de fondo: el agente propone y ejecuta, la persona decide en cada punto d
 | Un único dueño por dato | Una sola pieza escribe cada dato; las demás lo leen |
 | Idempotencia | Repetir una operación no duplica sus efectos |
 | Calidad que no se salta (quality gates) | Lint, tipos y pruebas mandan; no se apagan ni se debilitan |
-| Segunda opinión cruzada | Un revisor con contexto limpio y solo el diff, cuyo único papel es criticar |
+| Segunda opinión cruzada | Un revisor con contexto limpio y solo el diff, cuyo único papel es criticar. Como tiene acceso al repo, se le prohíbe abrir las conclusiones de quien construyó, se le pide la lista de ficheros que abrió y se descarta la revisión si abrió alguno; en riesgo alto, trabaja en una copia aislada donde esos ficheros no existen |
 | Modo delta | Para una mejora pequeña, un fichero con solo lo que cambia, aprobado antes de programar |
 | Hook | Regla mecánica que ejecuta el sistema (no el agente) y puede bloquear: de git (al hacer commit) o de Claude Code (antes o después de una herramienta) |
+| Decisiones acompañadas | Las decisiones que son de la persona se explican en llano, de una en una: qué se decide, opciones con su coste, recomendación y pregunta cerrada; si surge una duda se contesta y se repregunta, y si un dato desmiente algo dicho antes se corrige y se vuelve a elegir |
 | Estado del proceso | El roadmap se actualiza en cada hito, no al final; una GitHub Action en el repositorio hace fallar la PR que lo deja atrás, así el estado no depende de acordarse |
+| Rama principal protegida | Regla del servidor (PR obligatoria, checks obligatorios, sin excepción para administradores) que se activa al crear el repo; a diferencia de una instrucción a un agente, no se puede saltar. Los checks se añaden cuando ya han corrido una vez |
+| Preguntas antes del commit | Hook de Claude Code que, antes de un `git commit` con cambios de código, pregunta si se hizo la revisión crítica y, ya hecha, si se hace la segunda opinión. Pregunta, no bloquea, y convive con construir por tramos: el agente para tras cada tramo del tamaño de un commit y espera la respuesta |
+| Permisos de Claude Code | Fichero `settings.json` con reglas `ask` (preguntar siempre) y `deny` (nunca) que aplica la herramienta antes de ejecutar; convierte "no hagas commit sin permiso" de instrucción en control. En el repo (commit y push) y en la configuración personal (fusionar, forzar, saltar hooks) |
 | Mantenimiento de las skills | Cada regla en un solo sitio, buscada antes de escribirla y comprobada con chequeos de coherencia (los mecánicos, en un hook de commit que bloquea); así el proceso no se degrada a base de parches |
 | Fechas fijas, alcance variable | Si no cabe, se recorta alcance; la fecha no se alarga |
 | Una sola métrica principal | Si hay varias y apuntan a lados distintos, no se sabe cuál manda; una decide el Go y las demás son secundarias |
@@ -335,3 +339,4 @@ Cada vez que se explique un concepto nuevo con una frase así, se añade aquí.
 | Piloto | "Durante el piloto no toco la herramienta ni el umbral: registro cada día lo fijado y llevo a la decisión datos, no conclusiones." |
 | Mantenimiento del proceso | "Trato mis propias reglas de trabajo como código: cada cambio va a un único sitio, se comprueba la coherencia con comandos y entra por una PR que reviso." |
 | Estado del proceso | "No dejo que el estado del proyecto dependa de la memoria: cada hito actualiza el roadmap en la misma PR, y una comprobación automática en GitHub lo exige." |
+| Decisiones acompañadas | "Las decisiones que son del negocio no las tomo yo: las explico en llano, una a una, con opciones, coste y recomendación, y registro lo elegido con su fecha; si encuentro un dato que contradice lo que dije, lo corrijo antes de que decida." |

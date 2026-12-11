@@ -20,7 +20,8 @@ Léelo al montar el esqueleto de un proyecto (primera historia) y cuando una reg
 | No hacer commit con `REVIEW CLAUDE` | Git | Busca el marcador y bloquea (ver `critical-review.md`, sección 4) |
 | Los checks no se saltan | Git | Ejecuta lint, tipos y pruebas; si fallan, no hay commit |
 | Nada va directo a la rama principal | Git (`pre-push`) | Bloquea el push a `main`; todo entra por PR |
-| No hacer commit ni push sin aprobación | Claude Code, antes de la herramienta | Pide confirmación antes de `git commit` o `git push` |
+| No hacer commit ni push sin aprobación | Claude Code, permisos (`ask`) | Pide confirmación antes de `git commit` o `git push`; plantilla en `plan-backlog/assets/claude-settings.json.template` |
+| Preguntar por las revisiones antes de un commit con código | Claude Code, antes de la herramienta (`Bash` y `PowerShell`) | Antes de `git commit`: si hay cambios de código y no hay revisión crítica terminada, pregunta si se hace; si la hay y falta la segunda opinión, pregunta si se hace (obligatoria si el cambio pasa de unas 200 líneas). Plantilla en `assets/commit-review-prompt.mjs` con su prueba; se copia a `scripts/` y se ajusta `CODE_PATTERNS`; el hook se añade a `.claude/settings.json` (`PreToolUse`, comando `node "$CLAUDE_PROJECT_DIR/scripts/commit-review-prompt.mjs"`). Pregunta, no bloquea; no recuerda la respuesta |
 | No debilitar un check para que pase | Claude Code, antes de la herramienta | Avisa o bloquea al editar la configuración de lint, tipos o pruebas |
 | No escribir código antes de la orden | Claude Code, antes de la herramienta | Bloquea escrituras fuera de `docs/` hasta que exista un fichero de aprobación |
 | Formato y lint tras cada edición | Claude Code, después de la herramienta | Ejecuta el formateador sobre el fichero editado |
@@ -38,4 +39,4 @@ Léelo al montar el esqueleto de un proyecto (primera historia) y cuando una reg
 
 ## Cuándo se crean
 
-Los dos primeros (ficheros sensibles y `REVIEW CLAUDE`) y el de checks, en la historia del esqueleto andante, junto con `check`. Los de Claude Code, cuando la persona los pida: son comodidad y refuerzo, no sustituyen a los de git.
+Los dos primeros (ficheros sensibles y `REVIEW CLAUDE`) y el de checks, en la historia del esqueleto andante, junto con `check`. Los de Claude Code, cuando la persona los pida: son comodidad y refuerzo, no sustituyen a los de git. Se ofrece en esa misma historia el de preguntas antes del commit (revisión crítica y segunda opinión). Tras instalarlo, hay que recargar los hooks (`/hooks` o reiniciar), porque Claude Code no vigila una carpeta `.claude/` creada con la sesión ya abierta; y se prueba con un commit real en el estado que debe preguntar.
