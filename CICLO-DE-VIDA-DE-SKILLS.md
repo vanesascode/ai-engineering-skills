@@ -134,6 +134,9 @@ Todo cambio pasa por `maintain-skills`:
       ├─ Action `check-skills` en este repositorio: las comprobaciones mecánicas corren en cada PR
       │  (puesta en marcha en el README, apartado "En GitHub")
       │
+      ├─ Auditoría de los avisos de tamaño: `specify` pasa de 2.544 a menos de 2.000 palabras
+      │  (el modo delta a una reference), descriptions recortadas y `after-task-learning` en español
+      │
       └─ Reestructuración de `build-implementation` (de 2.314 a unas 1.700 palabras),
          con el detalle del plan en una reference propia
 ```
@@ -157,7 +160,6 @@ Una forma de leer estas skills es como un **harness** alrededor de un agente de 
 ## 7. Qué viene
 
 Pendiente, por orden de valor:
-1. **Probar en vivo** los permisos `ask` y el hook de preguntas antes del commit, y recoger lo que se vea.
+1. **Probar en vivo** los permisos `ask` y el hook de preguntas antes del commit, y recoger lo que se vea. Primera prueba (2026-12-11, `git commit --dry-run` directo y con `-C`, en modo automático y en la sesión donde se creó `.claude/settings.json`): no apareció ninguna pregunta. Causa sin determinar (modo automático, o el fichero no se cargó). Falta repetirla en una sesión nueva y en modo normal, y probar el hook en la app.
 2. **Observabilidad:** poder ver qué hizo el agente y cuánto costó.
 3. **Automejora:** que un fallo repetido llegue a las skills sin depender de que alguien se acuerde de pedirlo.
-4. **Recortar** las skills que aún pasan del presupuesto de tamaño y las descripciones largas.
