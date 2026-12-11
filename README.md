@@ -88,3 +88,7 @@ discover-problem-definition ─► plan-project-roadmap (crear) ─► plan-pilo
 - **Repositorio.** Se publicó como repositorio propio e independiente de cualquier proyecto (primer commit, 2026-12-10), para llevar el historial de cambios con git.
 - **Primera auditoría.** Al añadir reglas una a una, las skills habían crecido a base de parches: reglas repetidas en varias skills que ya no coincidían, numeración de fases incoherente, preferencias personales escritas como reglas universales, restos de proyectos concretos y `SKILL.md` demasiado largos. Una revisión completa consolidó los principios comunes en `AGENT-PROCESS-GUIDE.md`, movió los procedimientos largos a `references/`, separó las preferencias en la guía de cada proyecto y añadió las skills que faltaban en el ciclo (`run-pilot`).
 - **Para que no vuelva a pasar.** Desde entonces, todo cambio a las skills pasa por `maintain-skills` (una regla, un sitio, búsqueda de copias, coherencia comprobada y PR), y el hook de commit bloquea lo que se puede comprobar con un comando.
+
+## Licencia
+
+Este repositorio está bajo la licencia [Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0)](LICENSE). Puedes leerlo, usarlo y adaptarlo citando a su autora, pero no venderlo ni usarlo con fines comerciales. El texto completo está en [`LICENSE`](LICENSE).
