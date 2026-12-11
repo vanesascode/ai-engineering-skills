@@ -8,6 +8,7 @@ Skills para llevar un proyecto de software de la idea a la entrega, con decision
 |---|---|
 | Saber **qué skill toca** y qué documento crea cada una (para agentes) | [`AGENT-PROCESS-GUIDE.md`](AGENT-PROCESS-GUIDE.md) |
 | **Entender y explicar** el ciclo de vida completo: qué se decide, qué se crea, qué se revisa y dónde se usa cada reference | [`CICLO-DE-VIDA-DESARROLLO-SOFTWARE.md`](CICLO-DE-VIDA-DESARROLLO-SOFTWARE.md) |
+| **Entender cómo evolucionan estas skills**: el bucle de mejora, la escalera de control y la historia de los cambios | [`CICLO-DE-VIDA-DE-SKILLS.md`](CICLO-DE-VIDA-DE-SKILLS.md) |
 
 ## Al clonar: activar el hook de coherencia
 

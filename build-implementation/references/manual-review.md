@@ -30,7 +30,7 @@ Cuando la historia está terminada y sus tests automáticos pasan, escribe un gu
 - **Durante el sprint** los guiones viven en `docs/<feature>/review/<historia>.md`.
 - **Al cerrar el sprint**, anota el resultado de cada historia en la tabla "Revisión y retrospectiva por sprint" de `BACKLOG.md` (qué criterios se cumplen, qué falló y se corrigió).
 - **Después, archívalos** en `docs/<feature>/review/archive/<sprint>/`: no se borran, porque son la prueba de que se hizo QA, pero salen de la carpeta de trabajo. El archivo es de solo lectura y no es fuente de verdad.
-- **`PLAN-ACTUAL.md` no se archiva** (ver el paso 6 de `SKILL.md`): es único y se sobrescribe en cada historia; el historial de git guarda las versiones anteriores.
+- **`PLAN-ACTUAL.md` no se archiva** (ver `plan-actual.md`): es único y se sobrescribe en cada historia; el historial de git guarda las versiones anteriores.
 
 ## Reglas
 
