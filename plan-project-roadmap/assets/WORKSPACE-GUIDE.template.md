@@ -44,4 +44,5 @@ Flujo entre repos: <una línea, ej. front -> proxy -> back>
 - Nombre del rol en las historias: <por ejemplo "usuaria">; nunca el nombre de una persona.
 - Unidad de estimación: <horas | puntos | tallas>.
 - Idioma de los documentos y de los mensajes de commit: <idioma>.
+- Idioma del código (identificadores, rutas de API, claves JSON, mensajes de error, nombres de ficheros y de pruebas): <inglés por defecto>, aunque la conversación y los documentos sean en otro idioma. Los textos que ve la persona en la interfaz son producto: se deciden con ella.
 - No hagas commit ni push sin que se te pida o se apruebe (ver `build-implementation`). Todo push va a una rama con una PR que la persona revisa y fusiona: nunca push directo a la rama principal y nunca fusiones tú.

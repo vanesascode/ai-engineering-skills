@@ -8,6 +8,7 @@ Skills para llevar un proyecto de software de la idea a la entrega, con decision
 |---|---|
 | Saber **qué skill toca** y qué documento crea cada una (para agentes) | [`AGENT-PROCESS-GUIDE.md`](AGENT-PROCESS-GUIDE.md) |
 | **Entender y explicar** el ciclo de vida completo: qué se decide, qué se crea, qué se revisa y dónde se usa cada reference | [`CICLO-DE-VIDA-DESARROLLO-SOFTWARE.md`](CICLO-DE-VIDA-DESARROLLO-SOFTWARE.md) |
+| **Entender cómo evolucionan estas skills**: el bucle de mejora, la escalera de control y la historia de los cambios | [`CICLO-DE-VIDA-DE-SKILLS.md`](CICLO-DE-VIDA-DE-SKILLS.md) |
 
 ## Al clonar: activar el hook de coherencia
 
@@ -34,6 +35,20 @@ Se ejecuta una sola vez, dentro de la carpeta del clon, y queda guardado en la c
 **Sin hacer commit.** Para pasar las comprobaciones a mano: `bash scripts/check-skills.sh`.
 
 **Límites.** El hook solo comprueba lo mecánico: no sabe si una regla está en el sitio correcto o contradice otra (eso lo hace la skill `maintain-skills`). Y no se debe saltar con `git commit --no-verify`: si bloquea, se arregla la causa.
+
+## En GitHub: la Action y su secreto
+
+La Action `.github/workflows/check-skills.yml` ejecuta `scripts/check-skills.sh` en cada PR y en cada push a `main`. Necesita dos cosas que se hacen en GitHub, una vez por repositorio, y no viajan con el código:
+
+1. **El secreto con los términos prohibidos.** `.skills-banned-terms` no se sube, así que GitHub no tiene la lista; el secreto se la da sin publicarla.
+   - Settings → Secrets and variables → Actions → New repository secret.
+   - Nombre: `SKILLS_BANNED_TERMS`, exactamente así.
+   - Valor: el contenido completo de `.skills-banned-terms`, un término por línea.
+   - Add secret.
+   - GitHub no vuelve a mostrar el valor: si cambias la lista, sustituye el secreto entero con el contenido nuevo.
+2. **El check obligatorio en la protección de `main`.** Settings → Branches → la regla de `main` → Require status checks to pass → añade `check-skills`. Solo aparece en el buscador después de haber corrido una vez.
+
+**Comprobar que funciona.** Abre el job `check-skills` de una PR: el paso "Restore banned terms" no debe mostrar ningún aviso amarillo, y la sección "Términos prohibidos" del paso "Run check-skills" no debe decir que falta el fichero. Si el aviso aparece, el secreto no existe o el nombre es distinto; mientras tanto el check pasa, pero sin comprobar términos.
 
 ## El orden
 

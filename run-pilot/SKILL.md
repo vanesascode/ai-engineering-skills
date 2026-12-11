@@ -1,6 +1,6 @@
 ---
 name: run-pilot
-description: Piloto. Entre Build y la puerta 2 del pilot brief. Comprueba que todo está listo para arrancar (línea base medida, métrica que se registra, kill-switch, cauce de feedback, techo de coste), lleva el registro diario durante la ventana de observación, vigila los límites y prepara los datos para decidir Go, Revisar o Parar. Cargar cuando la construcción del piloto haya terminado, o cuando pidan "arrancar el piloto", "registro del piloto", "cómo va el piloto" o "preparar la puerta 2". No cambia la herramienta ni decide el resultado.
+description: Piloto. Entre Build y la puerta 2 del pilot brief. Comprueba que todo está listo para arrancar, lleva el registro diario, vigila los límites y prepara los datos para decidir Go, Revisar o Parar. Cargar al terminar la construcción del piloto, o con "arrancar el piloto", "cómo va el piloto" o "preparar la puerta 2". No cambia la herramienta ni decide el resultado.
 ---
 
 # Piloto: arrancar, observar y preparar la decisión

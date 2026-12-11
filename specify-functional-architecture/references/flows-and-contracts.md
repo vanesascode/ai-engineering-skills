@@ -14,6 +14,13 @@ Para cada flujo, desde el disparador hasta el cierre:
 | Paso | Componente | Acción | Si falla |
 |---|---|---|---|
 
+## Acciones sin definir
+
+Cada acción de la persona que aparece en el alcance, en los wireframes o en una métrica (por ejemplo "crear un enlace", "quitar", "exportar") tiene su flujo, una regla y un criterio de aceptación. Nada se nombra sin definir cómo se hace.
+
+- Un elemento descrito con un adjetivo ("barra de formato mínima", "gestión de secciones") se enumera: qué botones o acciones tiene, dónde está y qué se guarda.
+- Antes de prometer un formato, pregunta qué limita el formato de guardado (por ejemplo, Markdown no tiene color ni tamaño).
+
 ## Contratos e integraciones
 
 Por cada conexión entre componentes documenta:
