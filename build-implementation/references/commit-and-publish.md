@@ -1,10 +1,10 @@
 # Cierre: mensajes de commit y publicación
 
-Léelo **al final**, cuando el código, las pruebas, el informe final y la documentación ya están hechos. Nada de esto se hace sin que la persona lo pida.
+Léelo **al terminar cada tramo** de la historia (un tramo es lo que tiene sentido como un commit: servidor, interfaz, calidad, documentación…), con su código y sus pruebas hechos. La documentación y el informe final entran en el último tramo. Nada de esto se hace sin que la persona lo pida.
 
 ## 1. Preguntar antes de empezar
 
-Cuando todo lo anterior esté listo, pregunta: **"¿Te preparo ya los mensajes de commit o quieres seguir revisando?"** Si quiere seguir revisando, para. No hagas `git add`, commit ni push.
+Al terminar el tramo, pregunta: **"¿Te preparo ya el commit de este tramo o quieres seguir revisando?"** Si quiere seguir revisando, para. No hagas `git add`, commit ni push, y no empieces el tramo siguiente. Una historia = una rama y una PR, con un commit por tramo; el push y la PR se ofrecen al cerrar el último tramo.
 
 Si el repo ya tiene su propia skill de formato de commits (por ejemplo `formato-mensajes-commit`), **esa manda** sobre este formato: sus nombres de repos, su orden y sus reglas.
 

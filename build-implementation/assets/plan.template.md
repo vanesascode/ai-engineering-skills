@@ -26,6 +26,8 @@ Historia: <ID y título> · Estado: <borrador | aprobado (persona, AAAA-MM-DD) |
 |---|---|---|---|
 | <tema> | <A / B> | <cuál y por qué> | <pendiente | opción, AAAA-MM-DD> |
 
+> Las decisiones se toman con la persona de una en una, explicadas en llano (ver `AGENT-PROCESS-GUIDE.md`, "Decisiones que requieren criterio"). La columna "Elegido" se rellena al decidir, no antes.
+
 ## Qué podría hacerlo más grande de lo que parece
 
 <complicaciones ocultas, casos límite, dependencias, trabajo extra>
