@@ -1,0 +1,33 @@
+name: Check skills
+
+# Runs the mechanical coherence checks on every pull request.
+# No `paths` filter on purpose: a required check that is skipped by a filter never reports and blocks the merge.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      # The banned-terms list is not versioned (it is in .gitignore). If the repository has a
+      # secret named SKILLS_BANNED_TERMS (one term per line), it is written to the file the script reads.
+      - name: Restore banned terms
+        env:
+          BANNED_TERMS: ${{ secrets.SKILLS_BANNED_TERMS }}
+        run: |
+          if [ -n "$BANNED_TERMS" ]; then
+            printf '%s\n' "$BANNED_TERMS" > .skills-banned-terms
+          else
+            echo "::warning::Secret SKILLS_BANNED_TERMS is not set: the banned terms check is NOT running in CI."
+          fi
+
+      - name: Run check-skills
+        run: bash scripts/check-skills.sh

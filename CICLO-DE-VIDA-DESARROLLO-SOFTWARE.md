@@ -136,7 +136,7 @@ Pregunta: ¿Se hizo lo especificado, sin sorpresas, y se puede demostrar?
 | Paso | Qué ocurre | Qué se decide | Qué se crea o revisa | Reference |
 |---|---|---|---|---|
 | 1. Antes de escribir | Leer `CLAUDE.md`, copiar la implementación más parecida; los documentos ya están en el repo | Seguir el patrón existente salvo razón escrita | — | `code-and-layers.md` |
-| 2. Plan (siempre, y se aprueba) | Plan corto en `PLAN-ACTUAL.md`: pasos pequeños, **puntos de control**, criterios, decisiones, qué podría crecer | Alcance y decisiones con recomendación | `PLAN-ACTUAL.md` con casillas | `manual-review.md` (puntos de control); plantilla `plan.template.md` |
+| 2. Plan (siempre, y se aprueba) | Plan corto en `PLAN-ACTUAL.md`: pasos pequeños, **puntos de control**, criterios, decisiones, qué podría crecer | Alcance y decisiones con recomendación | `PLAN-ACTUAL.md` con casillas | `plan-actual.md`, `manual-review.md` (puntos de control); plantilla `plan.template.md` |
 | 3. Escribir | Pasos de unas 100 líneas, probables por sí solos, agrupados en **tramos del tamaño de un commit**: tras cada tramo se para y se pregunta por su commit, sin encadenarlos; código corto y simple, sin comentarios nuevos | Nombres del dominio, cada lógica en su capa | Código | `code-and-layers.md`, `clean-code-heuristics.md` (olores y heurísticas del libro *Clean Code*) |
 | 4. Errores y seguridad | Validar en los bordes; timeouts; idempotencia; secretos fuera del código; permisos en el servidor | Si un fallo bloquea o solo avisa | — | `errors-and-security.md` |
 | 5. Probar y validar | Un criterio de aceptación equivale a una prueba; lint, tipos y build; **los checks no se saltan** | Si una prueba antigua se pone roja: es una regla que cambió, se pregunta | Pruebas | `testing-and-validation.md`, `quality-gates.md`, y `ui-fidelity.md` si hay pantalla (medir contra el diseño, tres anchos, barras finas, fuentes) |
@@ -212,6 +212,7 @@ La idea de fondo: el agente propone y ejecuta, la persona decide en cada punto d
 | build | `quality-gates.md` | Cuando un check falla | Qué no se hace nunca y qué se hace |
 | build | `ui-fidelity.md` | Si hay pantalla | Fidelidad al diseño, responsive, fuentes |
 | build | `critical-review.md` | Tras los tests, antes del QA | Preguntas con evidencia y segunda opinión |
+| build | `plan-actual.md` | Al escribir el plan y al cerrarlo | Qué lleva `PLAN-ACTUAL.md`, cómo se presenta y qué hacer con él al cerrar |
 | build | `manual-review.md` | Plan y cierre de historia | Puntos de control y QA de la persona |
 | build | `commit-and-publish.md` | Al final | Mensajes de commit, PR y publicación |
 | build | `hooks.md` | Al montar el esqueleto y cuando una regla se incumple | Qué reglas se automatizan con hooks y cuáles se dejan al criterio |
