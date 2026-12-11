@@ -131,6 +131,9 @@ Todo cambio pasa por `maintain-skills`:
       │           · preguntas antes del commit, y construir por tramos del tamaño de un commit
       │           · revisor sin acceso a las conclusiones de quien construyó
       │
+      ├─ Action `check-skills` en este repositorio: las comprobaciones mecánicas corren en cada PR
+      │  (puesta en marcha en el README, apartado "En GitHub")
+      │
       └─ Reestructuración de `build-implementation` (de 2.314 a unas 1.700 palabras),
          con el detalle del plan en una reference propia
 ```
@@ -157,5 +160,4 @@ Pendiente, por orden de valor:
 1. **Probar en vivo** los permisos `ask` y el hook de preguntas antes del commit, y recoger lo que se vea.
 2. **Observabilidad:** poder ver qué hizo el agente y cuánto costó.
 3. **Automejora:** que un fallo repetido llegue a las skills sin depender de que alguien se acuerde de pedirlo.
-4. **Action de este repositorio:** escrita (`.github/workflows/check-skills.yml`), pendiente de añadir el secreto `SKILLS_BANNED_TERMS` y el check `check-skills` a la protección de la rama tras su primera ejecución.
-5. **Recortar** las skills que aún pasan del presupuesto de tamaño y las descripciones largas.
+4. **Recortar** las skills que aún pasan del presupuesto de tamaño y las descripciones largas.
