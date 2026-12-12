@@ -52,6 +52,7 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 - [ ] Llamadas externas con timeout, sin `catch` vacíos ni efectos secundarios ocultos; auditoría e historial según la spec.
 - [ ] Dependencias, APIs y modelos nuevos: versión actual comprobada en la fuente oficial y fijada.
 - [ ] Estado actualizado: la historia en el tablero o `BACKLOG.md` (la PR lleva `Closes #N`) y el "Estado actual" de `ROADMAP.md`.
+- [ ] El "Estado actual" no anticipa la fusión de su propia PR (ver "Estado del proceso" en `../AGENT-PROCESS-GUIDE.md`).
 - [ ] La documentación afectada está actualizada (sobre todo si el código contradecía lo escrito).
 - [ ] Se construyó por tramos del tamaño de un commit y tras cada uno se preguntó por su commit; nada se ha commiteado ni publicado sin aprobación.
 

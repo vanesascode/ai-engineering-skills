@@ -12,6 +12,7 @@ Un único fichero, `docs/<feature>/PLAN-ACTUAL.md`, desde `assets/plan.template.
 - Pasos pequeños y probables por sí solos (los de `BACKLOG.md` si existen), con sus archivos, repos y capas. Los de efecto visible van marcados como **punto de control** (→ `manual-review.md`).
 - Decisiones que requieren el criterio de la persona, con tu recomendación.
 - Qué podría hacerlo más grande de lo que parece.
+- Un último bloque, "Tras la fusión", con dos casillas (PR fusionada y estado corregido). Va siempre, aunque la historia sea pequeña.
 
 ## Cómo se presenta
 
@@ -24,5 +25,6 @@ Un único fichero, `docs/<feature>/PLAN-ACTUAL.md`, desde `assets/plan.template.
 ## Al cerrar (paso 6)
 
 - Pasa al informe final lo que importe: decisiones tomadas y cambios del plan.
-- **No vacíes `PLAN-ACTUAL.md` al cerrar:** déjalo con todas las casillas marcadas para que la persona lo repase. Se vacía o se borra al empezar el plan de la historia siguiente, o cuando la persona confirme que no lo necesita.
+- **Las casillas de "Tras la fusión" quedan sin marcar** hasta que la PR se fusione. Al empezar la historia siguiente, antes de sobrescribir el plan, si siguen sin marcar, comprueba la PR en GitHub: si está fusionada, marca las casillas y corrige el estado (una corrección mínima); si sigue abierta, díselo a la persona.
+- **No vacíes `PLAN-ACTUAL.md` al cerrar:** déjalo con todas las casillas marcadas, salvo las de "Tras la fusión", para que la persona lo repase. Se vacía o se borra al empezar el plan de la historia siguiente, o cuando la persona confirme que no lo necesita.
 - Los planes no se archivan ni se acumulan: el historial de git guarda las versiones anteriores. Los guiones de revisión manual sí se conservan (→ `manual-review.md`, sección 3).
