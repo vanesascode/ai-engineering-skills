@@ -308,7 +308,7 @@ Lo de criterio (¿buena decisión de diseño?, ¿bien explicado?) se queda en la
 **En una frase**
 > "Trabajo con desarrollo guiado por especificación, con puertas de decisión para validar la hipótesis antes y después de construir, y entrega en historias verticales con prácticas de Scrum ligero y XP. Como construyo con un agente de IA, la especificación y la revisión con evidencia son lo que me da el control."
 
-**Cuándo es obligatoria la segunda opinión** (paso 5a de Build): si la historia toca seguridad o privacidad, escritura o persistencia de datos, llamadas externas o IA, o si el diff pasa de unas 200 líneas. En el resto se ofrece. El límite de 200 líneas es orientativo y se puede ajustar.
+**Cuándo es obligatoria la segunda opinión** (paso 5a de Build): si la historia toca seguridad o privacidad, escritura o persistencia de datos, llamadas externas o IA, o si el diff pasa de unas 200 líneas. En el resto se ofrece. El límite de 200 líneas es orientativo y se puede ajustar. En un tramo crítico, la segunda opinión se propone antes del commit de ese tramo, no al final.
 
 ## 8. Conceptos
 
