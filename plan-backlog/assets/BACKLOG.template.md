@@ -4,7 +4,7 @@ Fecha: <AAAA-MM-DD> · Responsable: <persona> · Estado: <borrador | aprobado>
 Basado en: <SPEC.md>, <ARCHITECTURE.md> y <PILOT-BRIEF.md>
 Tablero: <enlace y herramienta | "ninguno: este archivo es la fuente">
 
-> Instrucciones: sustituye cada <...>. Si hay tablero, él manda sobre el estado y esta tabla conserva IDs y enlaces. Borra estas notas al terminar.
+> Instrucciones: sustituye cada <...>. El estado de cada historia lo lleva el tablero (incidencia abierta o cerrada); esta tabla guarda IDs y enlaces. Sin tablero, añade una columna Estado y actualízala al cerrar cada historia. Borra estas notas al terminar.
 
 ## Capacidad
 
@@ -28,9 +28,9 @@ Ventana de construcción: <inicio> a <fin> (del brief §3) · Horas comprometida
 
 Orden: esqueleto, momento crítico, medición de la métrica principal, lo más arriesgado, el resto.
 
-| ID | Historia (Como… quiero… para…) | Criterios de aceptación (SPEC) | Depende de | Tamaño | Estado | Tablero |
-|---|---|---|---|---|---|---|
-| H1 | <historia> | <A1, A2 en Dado/Cuando/Entonces> | — | <talla o puntos> | <pendiente / en curso / hecha> | <enlace o ID> |
+| ID | Historia (Como… quiero… para…) | Criterios de aceptación (SPEC) | Depende de | Tamaño | Tablero |
+|---|---|---|---|---|---|
+| H1 | <historia> | <A1, A2 en Dado/Cuando/Entonces> | — | <talla o puntos> | <enlace o ID> |
 
 ## Qué podría hacerlo más grande de lo que parece
 
@@ -62,6 +62,6 @@ Lo que no cabe en la capacidad. También se anota en `ROADMAP.md`.
 
 ## Revisión y retrospectiva por sprint
 
-| Sprint | Revisión (qué criterios se cumplen; enlaza los guiones `review/<historia>.md` de `build-implementation`, que se archivan en `review/archive/<sprint>/` al cerrar el sprint) | Qué funcionó | Qué no | Qué cambiar |
+| Sprint | Revisión (qué criterios se cumplen; enlaza los guiones `review/<historia>-revision-manual.md` de `build-implementation`, que se archivan en `review/archive/<sprint>/` al cerrar el sprint) | Qué funcionó | Qué no | Qué cambiar |
 |---|---|---|---|---|
 | S1 | <resultado> | <...> | <...> | <...> |
