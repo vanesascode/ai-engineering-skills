@@ -33,7 +33,7 @@ description: Revisión de un cambio (diff, commit, rama o PR) en cualquier proye
 ## Cuando la usa `build-implementation` como segunda opinión (paso 5a)
 
 - **Contexto limpio:** quien revisa recibe solo el diff y los criterios de aceptación de la historia, no las conclusiones de quien construyó. Su único papel es criticar. No abre el plan de la historia ni la revisión crítica de quien construyó (ficheros que sí están en el repo), y al terminar lista los ficheros que abrió para que `build-implementation` lo compruebe (detalle y qué hacer si abrió alguno en `build-implementation/references/critical-review.md`, sección 4).
-- **Dónde deja el resumen:** `docs/<feature>/review/<historia>-review-code.md` (o donde indique la persona), con los comentarios `REVIEW CLAUDE` en el código.
+- **Dónde deja el resumen:** `docs/<feature>/review/<historia>-revision-codigo.md` (o donde indique la persona), con los comentarios `REVIEW CLAUDE` en el código.
 - **Después no hace nada más:** no arregla, no borra comentarios, no marca hallazgos como resueltos. La persona los revisa cuando quiera y decide.
 - **Antes del commit:** los marcadores deben haberse retirado (lo comprueba `build-implementation` y, si existe, el hook de commit).
 

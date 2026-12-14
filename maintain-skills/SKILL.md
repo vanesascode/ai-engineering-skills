@@ -15,6 +15,7 @@ description: Cambiar las propias skills sin parches. Cada vez que la persona pid
 Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta skill, además:
 
 - **Una regla, un sitio.** Antes de escribir, busca si ya existe. Si existe, se edita ahí; si está repetida, se consolida en un sitio y los demás apuntan a él.
+- **Redacción directa.** Cada regla dice qué hacer ahora, en frases cortas y en positivo, para quien la lee por primera vez. Sin referencias al pasado ("ya no", "antes", "aquí no se copia") ni explicaciones de lo que se quitó: eso es el historial de git y la descripción de la PR.
 - **Genérico.** Las skills sirven para cualquier proyecto. Nada de nombres de empresas, productos, repos, personas o clientes. Los ejemplos de un proyecto real van marcados como ejemplo.
 - **Lo de un proyecto no es una skill.** Una preferencia de una persona o una regla de un proyecto va a la guía raíz de ese proyecto (sección "Preferencias de trabajo"), no a la skill.
 - **Lo mecánico, a un hook.** Si la regla se puede comprobar con un comando y no admite excepciones, propón además un hook (`build-implementation/references/hooks.md`).
@@ -60,4 +61,5 @@ Además de cada cambio, revisa todo el repositorio de skills cuando la persona l
 - Meter procedimientos largos en `SKILL.md` en lugar de en `references/`.
 - Dar el cambio por bueno sin ejecutar las comprobaciones.
 - Arreglar de paso otras cosas que nadie pidió.
+- Escribir la regla comentando lo que cambió respecto a la versión anterior, en vez de describir cómo es ahora.
 - Subir una rama con varios commits, o fusionar la principal en ella antes de subir en lugar de rebasar.

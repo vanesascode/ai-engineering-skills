@@ -24,7 +24,8 @@ Mira primero los cambios reales (`git status` y `git diff` de cada repo con camb
 
 **Mensaje de commit:** `<TICKET> <Área>: <qué cambia>`, una línea, sin punto final. El ticket sale del nombre de la rama. Idioma: el de la persona.
 
-**Descripción de la PR (siempre la misma estructura):**
+**Descripción de la PR (siempre la misma estructura).** Sale del informe final (paso 6 de `SKILL.md`): reutiliza sus apartados (qué se hizo, cómo se verificó, qué no se pudo comprobar) con esta estructura.
+
 
 ```markdown
 #### Qué cambia
@@ -70,6 +71,7 @@ Si acepta, **antes de ejecutar** enseña exactamente: repo, rama, **lista de fic
 
 - Añade solo los ficheros de esta historia, **uno a uno**. Nunca `git add .` ni `git add -A`.
 - No incluyas secretos ni ficheros de entorno (`.env`, credenciales).
+- **Crear una rama, cambiar de rama o abrir una copia de trabajo aparte (`git worktree`) se pregunta antes**, diciendo cuál, desde dónde y por qué. Con cambios sin commit en la rama actual, di qué pasará con ellos.
 - No hagas push a la rama principal ni a una rama protegida; no uses `--force`; no saltes hooks. Si un hook falla, arregla la causa y crea un commit nuevo.
 - **Antes de hacer push, mira si la rama ya tiene una PR y en qué estado** (abierta, fusionada o cerrada), con la herramienta, no de memoria. Si está fusionada o cerrada, no empujes a esa rama: crea una rama nueva desde la principal actualizada y abre una PR nueva. Una rama, una PR.
 - **Antes de abrir o actualizar una PR, haz `git fetch` y mira con la herramienta si la rama destino ha avanzado y qué otras PR hay abiertas contra ella.** Si ha avanzado, trae la rama destino a la tuya antes del push. Si hay otras PR abiertas, avisa en el mismo mensaje de cuáles quedarán «out-of-date» cuando se fusione otra y en qué orden conviene fusionarlas. Explica que «out-of-date» no es un conflicto: la rama solo va por detrás, y el arreglo es traer la rama destino («Update branch» o un merge local, que se sube con su permiso), nunca con `--force` ni con rebase de una rama ya subida.

@@ -9,6 +9,7 @@ Fecha: <AAAA-MM-DD> · Revisa: <persona> · Estado: <pendiente | en curso | cerr
 - Comando: `<comando>`
 - Datos de ejemplo: <cómo cargarlos, o "ninguno">
 - Requisitos: <clave de la API, tamaño de ventana, navegador>
+- Guion de prueba (si hace falta): `<historia>-guion-de-prueba.md` con datos inventados; cómo cargarlo, cómo borrarlo y qué filas lo usan: <...>
 
 ## Ya cubierto por tests automáticos (no hace falta repetirlo)
 

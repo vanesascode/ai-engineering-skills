@@ -151,7 +151,7 @@ Una forma de leer estas skills es como un **harness** alrededor de un agente de 
 |---|---|---|
 | Contexto | `CLAUDE.md`, guía común, `SKILL.md`, plantillas y memoria | Sólido |
 | Flujo de trabajo | El pipeline de fases y, dentro de Build, plan, tramos, revisión y cierre | Sólido |
-| Estado | `PLAN-ACTUAL.md`, `BACKLOG.md`, "Estado actual" del roadmap y una Action que lo vigila | Sólido |
+| Estado | El tablero para cada historia, "Estado actual" del roadmap y una Action que lo vigila en las PR que cierran una historia | Sólido |
 | Subagentes | Segunda opinión con contexto limpio | Parcial: el aislamiento del revisor es una detección, no un bloqueo |
 | Permisos | Aprobación de la persona, hooks, permisos de Claude Code y protección de la rama | En curso: los permisos y el hook de preguntas están sin probar en vivo |
 | Observabilidad | Registro, revisiones guardadas, historial de git y checks de cada PR | Débil: no se ve qué hizo el agente ni cuánto costó |
