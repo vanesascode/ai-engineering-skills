@@ -4,7 +4,7 @@
 
 ## Por dónde empezar
 
-1. Lee [`ROADMAP.md`](<ruta>), bloque "Estado actual": dice qué funcionalidad está en curso y **qué skill toca ahora**.
+1. Lee [`ROADMAP.md`](<ruta>), bloque "Estado actual": dice qué funcionalidad está en curso y **qué skill toca ahora**. Es una pista, no la verdad: antes de responder "qué sigue", compruébalo contra el tablero y `origin/main` (ver "Estado del proceso" en `AGENT-PROCESS-GUIDE.md`).
 2. Lee [`CONSTITUTION.md`](<ruta>): reglas que no se rompen.
 3. Si no sabes en qué orden se usan las skills o qué crea cada una, lee [`AGENT-PROCESS-GUIDE.md`](<ruta a skills/AGENT-PROCESS-GUIDE.md>).
 4. Lee los documentos de la funcionalidad en curso: <carpeta, ej. `docs/<feature>/`>.
