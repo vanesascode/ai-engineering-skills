@@ -13,7 +13,7 @@ Reglas del proyecto: [CONSTITUTION.md](<ruta>)
 - **Próxima puerta:** <puerta 1 o 2, con fecha>
 - **Última actualización:** <AAAA-MM-DD>
 
-> Se actualiza al cerrar cada hito (puerta, spike, historia o fase), no solo en la replanificación. La Action `estado-del-proceso` lo comprueba en cada PR.
+> Se actualiza al cerrar cada hito (puerta, spike, historia o fase), no solo en la replanificación. Recoge hitos: el estado de las PR lo dicen el tablero y GitHub. La Action `estado-del-proceso` lo comprueba en las PR que cierran una historia o tocan el backlog.
 
 ## Funcionalidades
 
