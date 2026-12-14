@@ -24,7 +24,8 @@ Mira primero los cambios reales (`git status` y `git diff` de cada repo con camb
 
 **Mensaje de commit:** `<TICKET> <Área>: <qué cambia>`, una línea, sin punto final. El ticket sale del nombre de la rama. Idioma: el de la persona.
 
-**Descripción de la PR (siempre la misma estructura):**
+**Descripción de la PR (siempre la misma estructura).** Sale del informe final (paso 6 de `SKILL.md`): reutiliza sus apartados (qué se hizo, cómo se verificó, qué no se pudo comprobar) con esta estructura.
+
 
 ```markdown
 #### Qué cambia
