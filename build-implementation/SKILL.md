@@ -16,7 +16,7 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 ## Reglas de construcción
 
 - **Preferencias del proyecto.** Las del `CLAUDE.md` o `AGENTS.md` del proyecto y de cada repo mandan sobre esta skill. Si no dicen nada, por defecto: todo el código en inglés (identificadores, rutas de API, claves JSON, mensajes de error, nombres de ficheros y de pruebas) aunque la conversación sea en otro idioma, sin comentarios nuevos (y sin tocar los que ya existían), claves de traducción nuevas en todos los idiomas del repo, y documentación breve y sin emojis.
-- **Git.** Ni `git add .` ni commit ni push sin aprobación (paso 7). Todo push va a una rama con una PR que la persona revisa y fusiona; tú nunca fusionas ni empujas a la rama principal.
+- **Git.** Ni `git add .` ni commit ni push sin aprobación (paso 7). Crear una rama, cambiar de rama o abrir una copia de trabajo aparte (`git worktree`) también se pregunta antes: di cuál y por qué, y espera el sí. Todo push va a una rama con una PR que la persona revisa y fusiona; tú nunca fusionas ni empujas a la rama principal.
 - **Versiones al día.** Antes de instalar o usar una librería, una API o un modelo de IA, comprueba su versión estable y su documentación oficial, no tu memoria (sobre todo en APIs de IA). No uses APIs obsoletas, fija la versión instalada y no actualices dependencias existentes salvo petición. Si no puedes comprobarlo, dilo.
 - **Código corto y simple.** Lo mínimo que cumpla la historia: valida en los bordes y confía dentro, sin parámetros opcionales, capas ni configuración "por si acaso", sin envolver lo que ya funciona.
 - **Pasos pequeños.** Escribe un paso que se pueda probar solo, pruébalo y sigue. Unas 100 líneas es una referencia, no un límite; si un paso crece tanto que no se puede probar ni depurar de una vez, divídelo.
@@ -71,7 +71,7 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 - Tragarse errores de sistemas externos.
 - Declarar "hecho" o "ya funciona" sin ejecutar nada ni dar evidencia, o responder a la revisión crítica con motivos vagos en vez de rutas, líneas y salidas reales.
 - Ampliar el alcance "ya que estoy", o rellenar de validaciones y comprobaciones que nadie pidió.
-- Hacer commit o push sin que se haya aprobado el mensaje.
+- Hacer commit o push sin que se haya aprobado el mensaje, o crear o cambiar de rama sin preguntar.
 - Acoplar la lógica o sus pruebas al diseño: clases CSS en las pruebas, colores en el código, medidas que dependen del estilo.
 - Dejar que una PR quede «out-of-date» sin avisar antes.
 - Usar de memoria una versión o una API de una librería sin comprobarla.
