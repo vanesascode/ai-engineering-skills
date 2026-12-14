@@ -54,6 +54,8 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 - [ ] Estado actualizado: la historia en el tablero o `BACKLOG.md` (la PR lleva `Closes #N`) y el "Estado actual" de `ROADMAP.md`.
 - [ ] El "Estado actual" no anticipa la fusión de su propia PR (ver "Estado del proceso" en `../AGENT-PROCESS-GUIDE.md`).
 - [ ] La documentación afectada está actualizada (sobre todo si el código contradecía lo escrito).
+- [ ] La lógica y sus pruebas no dependen del diseño (sin CSS, colores, clases ni medidas del estilo), salvo que el `CLAUDE.md` del repo diga otra cosa.
+- [ ] Antes de publicar, miré si la rama destino había avanzado y avisé de qué PR abiertas quedarían «out-of-date» y en qué orden fusionarlas.
 - [ ] Se construyó por tramos del tamaño de un commit y tras cada uno se preguntó por su commit; nada se ha commiteado ni publicado sin aprobación.
 
 **Según el caso**
@@ -71,6 +73,8 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 - Declarar "hecho" o "ya funciona" sin ejecutar nada ni dar evidencia, o responder a la revisión crítica con motivos vagos en vez de rutas, líneas y salidas reales.
 - Ampliar el alcance "ya que estoy", o rellenar de validaciones y comprobaciones que nadie pidió.
 - Hacer commit o push sin que se haya aprobado el mensaje.
+- Acoplar la lógica o sus pruebas al diseño: clases CSS en las pruebas, colores en el código, medidas que dependen del estilo.
+- Dejar que una PR quede «out-of-date» sin avisar antes.
 - Usar de memoria una versión o una API de una librería sin comprobarla.
 - Generar bloques grandes de código sin probar cada paso.
 - Pasar a la segunda opinión tus propias conclusiones (las confirmará) o aceptar sus hallazgos sin verificarlos en el código.

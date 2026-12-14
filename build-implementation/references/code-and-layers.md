@@ -22,6 +22,8 @@ Léelo antes de escribir o modificar código.
 - Lógica de negocio separada de controladores HTTP, acceso a datos y UI.
 - El controlador valida la entrada y delega; la regla vive en el servicio o caso de uso.
 - Las reglas de negocio no se duplican entre front y back: el back decide, el front refleja.
+- **La lógica no se acopla al diseño.** No importa CSS ni nombra colores, tokens o clases, y no depende de medidas que solo existen por cómo se ve (por ejemplo `offsetTop`, que cambia si cambia el CSS): el diseño es una capa que se puede sustituir sin tocar la lógica. Los componentes reciben datos ya calculados y los pintan. Si un detalle estético obligaría a acoplarse, se sacrifica el detalle.
+- **Las pruebas tampoco se acoplan al diseño.** Seleccionan por rol, atributos semánticos (`aria-*`) o `data-testid`, nunca por clases CSS ni por la etiqueta que el diseño haya elegido, y ninguna comprueba colores, tamaños ni lee hojas de estilo. Si un cambio de diseño rompe una prueba, la prueba estaba mal puesta. Lo que el `CLAUDE.md` del repo diga sobre esto manda.
 - Un proxy no contiene lógica; si hace falta lógica, va a donde corresponde.
 - Antes de crear una pieza nueva, comprueba si ya existe un servicio o helper con esa responsabilidad.
 
