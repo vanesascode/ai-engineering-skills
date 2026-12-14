@@ -14,7 +14,7 @@ Una historia se divide en pasos pequeños y probables por sí solos (plan, paso 
 
 ## 2. QA al cerrar la historia
 
-Cuando la historia está terminada y sus tests automáticos pasan, escribe un guion de revisión en `docs/<feature>/review/<historia>.md` (copia `assets/review.template.md`).
+Cuando la historia está terminada y sus tests automáticos pasan, escribe un guion de revisión en `docs/<feature>/review/<historia>-revision-manual.md` (copia `assets/review.template.md`).
 
 - **Una fila por criterio de aceptación** de la historia: dónde entrar, qué hacer, qué debería ver, criterio `A#`, resultado (bien / mal) y notas de la persona.
 - **Recorrido de punta a punta**, en el orden que seguiría una persona real, que incluye lo que ya se comprobó en los puntos de control (no hace falta repetirlos uno a uno; sí el camino completo).
@@ -27,7 +27,7 @@ Cuando la historia está terminada y sus tests automáticos pasan, escribe un gu
 
 ## 3. Qué se hace con los guiones al cerrar el sprint
 
-- **Durante el sprint** los guiones viven en `docs/<feature>/review/<historia>.md`.
+- **Durante el sprint** los guiones viven en `docs/<feature>/review/<historia>-revision-manual.md`.
 - **Al cerrar el sprint**, anota el resultado de cada historia en la tabla "Revisión y retrospectiva por sprint" de `BACKLOG.md` (qué criterios se cumplen, qué falló y se corrigió).
 - **Después, archívalos** en `docs/<feature>/review/archive/<sprint>/`: no se borran, porque son la prueba de que se hizo QA, pero salen de la carpeta de trabajo. El archivo es de solo lectura y no es fuente de verdad.
 - **`PLAN-ACTUAL.md` no se archiva** (ver `plan-actual.md`): es único y se sobrescribe en cada historia; el historial de git guarda las versiones anteriores.

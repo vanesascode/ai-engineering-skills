@@ -62,6 +62,6 @@ Lo que no cabe en la capacidad. También se anota en `ROADMAP.md`.
 
 ## Revisión y retrospectiva por sprint
 
-| Sprint | Revisión (qué criterios se cumplen; enlaza los guiones `review/<historia>.md` de `build-implementation`, que se archivan en `review/archive/<sprint>/` al cerrar el sprint) | Qué funcionó | Qué no | Qué cambiar |
+| Sprint | Revisión (qué criterios se cumplen; enlaza los guiones `review/<historia>-revision-manual.md` de `build-implementation`, que se archivan en `review/archive/<sprint>/` al cerrar el sprint) | Qué funcionó | Qué no | Qué cambiar |
 |---|---|---|---|---|
 | S1 | <resultado> | <...> | <...> | <...> |
