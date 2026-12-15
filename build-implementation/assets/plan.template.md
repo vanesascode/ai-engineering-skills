@@ -20,6 +20,16 @@ Historia: <ID y título> · Estado: <borrador | aprobado (persona, AAAA-MM-DD) |
 |---|---|---|---|---|
 | 1 | <qué se hace> | <archivos, capa> | <no | sí: qué probar> | [ ] |
 
+## Documentos de revisión de la historia
+
+| Documento | Ruta | Estado |
+|---|---|---|
+| Revisión crítica | `docs/<feature>/review/<historia>-revision-critica.md` | <pendiente | borrador | hecha> |
+| Segunda opinión (informe de `review-code`) | `docs/<feature>/review/<historia>-revision-codigo.md` | <pendiente | hecha> |
+| Revisión manual | `docs/<feature>/review/<historia>-revision-manual.md` | <pendiente | en curso | cerrada> |
+
+> Al aprobarse el plan se crean la revisión crítica y la manual desde sus plantillas (nacen en «pendiente»); el informe de la segunda opinión se crea al recibirlo. Cada estado se actualiza al avanzar.
+
 ## Decisiones que son tuyas
 
 | Decisión | Opciones con pros y contras | Recomendación | Elegido |

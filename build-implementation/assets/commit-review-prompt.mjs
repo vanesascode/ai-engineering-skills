@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Claude Code PreToolUse hook: before a `git commit` that includes code changes, ask the person
-// whether the critical review and the second opinion have been done (build-implementation, step 5a).
+// whether the critical review, the second opinion and the manual review script exist (build-implementation, steps 5a and 5b).
 //
 //   1. Code changed and no finished `*-revision-critica.md` among the changes -> ask about the critical review.
 //   2. Critical review finished but no `*-revision-codigo.md`            -> ask about the second opinion.
-//   3. Both there (or no code changes)                                 -> say nothing.
+//   3. Both there but no `*-revision-manual.md`                         -> ask about the manual review script.
+//   4. All three there (or no code changes)                             -> say nothing.
 //
 // It asks (permissionDecision "ask"); the person decides. The prompts are in Spanish on purpose:
 // they are read by the person, not by the program. Copy this file to the project's scripts/ folder and
@@ -28,6 +29,7 @@ export const CODE_PATTERNS = [/^server\/src\//, /^web\/src\//, /^scripts\//];
 export const BIG_DIFF_LINES = 200;
 const CRITICAL_SUFFIX = "-revision-critica.md";
 const REVIEW_SUFFIX = "-revision-codigo.md";
+const MANUAL_SUFFIX = "-revision-manual.md";
 const REQUIRED_SECTIONS = [1, 7];
 
 export function isGitCommit(command) {
@@ -80,6 +82,12 @@ export function commitQuestion({ changed, lines, criticalProblems }) {
     return [
       "La revisión crítica está hecha. Falta la segunda opinión con otro agente (skill `review-code`)." + mandatory,
       "¿La hacemos ahora? Responde NO para cancelar el commit y hacerla; responde SÍ para seguir sin ella.",
+    ].join("\n");
+  }
+  if (!changed.some((file) => file.endsWith(MANUAL_SUFFIX))) {
+    return [
+      "La revisión crítica y la segunda opinión están hechas. Falta el guion de revisión manual (un `*-revision-manual.md` en `docs/.../review/`).",
+      "¿Lo escribimos ahora? Responde NO para cancelar el commit y escribirlo; responde SÍ para seguir sin él (por ejemplo, en un commit intermedio).",
     ].join("\n");
   }
   return null;
