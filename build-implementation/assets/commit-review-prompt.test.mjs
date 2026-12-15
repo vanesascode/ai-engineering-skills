@@ -5,6 +5,7 @@ import { commitQuestion, criticalReviewProblems, isGitCommit } from "./commit-re
 const DONE = "# Revisión crítica\n\n## 1. Patrón\nImité `<ruta>` y Promise<string>.\n\n## 7. Dónde falla\nnada.\n\nSegunda opinión: no aplica.\n";
 const CRITICAL = "docs/review/s1-revision-critica.md";
 const REVIEW = "docs/review/s1-revision-codigo.md";
+const MANUAL = "docs/review/s1-revision-manual.md";
 const ok = { [CRITICAL]: [] };
 
 test("recognises git commit in different shapes and ignores other commands", () => {
@@ -51,9 +52,15 @@ test("critical review done, no second opinion: asks about it, mandatory when the
   assert.match(big, /450/);
 });
 
-test("both reviews present: nothing to ask", () => {
+test("both reviews present but no manual review script: asks about it", () => {
+  const question = commitQuestion({ changed: ["server/src/a.py", CRITICAL, REVIEW], lines: 999, criticalProblems: ok });
+  assert.match(question, /revisión manual/);
+  assert.match(question, /NO para cancelar/);
+});
+
+test("all three documents present: nothing to ask", () => {
   assert.equal(
-    commitQuestion({ changed: ["server/src/a.py", CRITICAL, REVIEW], lines: 999, criticalProblems: ok }),
+    commitQuestion({ changed: ["server/src/a.py", CRITICAL, REVIEW, MANUAL], lines: 999, criticalProblems: ok }),
     null,
   );
 });
