@@ -11,6 +11,7 @@ Un único fichero, `docs/<feature>/PLAN-ACTUAL.md`, desde `assets/plan.template.
 - Criterios de aceptación y cómo se comprueba cada uno.
 - Pasos pequeños y probables por sí solos (los de `BACKLOG.md` si existen), con sus archivos, repos y capas. Los de efecto visible van marcados como **punto de control** (→ `manual-review.md`).
 - Decisiones que requieren el criterio de la persona, con tu recomendación.
+- Los tres documentos de revisión de la historia (crítica, informe de la segunda opinión y manual), con su ruta y su estado. Al aprobarse el plan, crea la revisión crítica y la manual desde sus plantillas; el informe de la segunda opinión se crea al recibirlo.
 - Qué podría hacerlo más grande de lo que parece.
 
 ## Cómo se presenta
