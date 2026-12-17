@@ -1,60 +1,82 @@
 # Revisión crítica: <historia>
 
-Fecha: <AAAA-MM-DD> · Historia: <ID y título> · Diff: <rama o commit>
+Fecha: <AAAA-MM-DD> · Historia: <ID y título> · Diff: <rama o commit> · Segunda opinión: <no aplica: motivo | hecha, n hallazgos, en `<historia>-revision-codigo.md`>
 
-> Instrucciones: responde cada pregunta con evidencia (ruta y línea, o salida real), en pocas líneas. Lo que no aplique, una línea: "No aplica: <motivo>". Un cambio trivial solo lleva la sección 1. Cada sección describe el estado actual del código: lo que arreglas sale de las secciones 6 y 7 y queda en una línea "Resuelto: …" al final de la sección. Se guarda en `docs/<feature>/review/<historia>-revision-critica.md`; el informe final lo enlaza. Detalle en `references/critical-review.md`.
+> Se rellena con evidencia (ruta y línea, o salida real), en pocas líneas. Lo que no aplique, una línea: «No aplica: motivo». Un cambio trivial solo lleva la pregunta 1. Describe el estado actual del código: lo que se arregla queda en una línea «Resuelto: …» dentro de su hallazgo. Se guarda en `docs/<feature>/review/<historia>-revision-critica.md`; el informe final lo enlaza. Detalle en `references/critical-review.md`.
 
-## 1. ¿Sigue los patrones del repo y las normas de código limpio?
+## 🚦 Resumen
 
-- Archivo parecido que imité: <ruta>
-- Patrón nuevo que introduje (y por qué): <ninguno | cuál>
+```
+🔴 Abiertos: <n>     🟡 Por decidir: <n>     🟢 Resueltos: <n>
+```
 
-## 2. ¿Cambió más de lo pedido?
+## 1️⃣ Hallazgos y cómo probarlos
 
-| Archivo | Nuevo o modificado | Responsabilidad |
-|---|---|---|
-| <ruta> | <n/m> | <una frase> |
+Cada hallazgo dice **qué falla**, **dónde**, **cómo lo ves fallar tú** y **en qué estado está**. Si no se puede probar a mano, lo dice y explica por qué. Sin hallazgos: «No hay hallazgos abiertos».
 
-Fuera de lo pedido (y por qué): <ninguno | lista>. Duplicados o lógica mezclada: <ninguno | cuáles y qué hice>
+### Hallazgo 1: <título corto> · 🔴 abierto | 🟡 por decidir | 🟢 resuelto
 
-## 3. ¿Qué alternativas descartó y por qué?
+**Qué pasa:** <una frase, en llano>
 
-- <alternativa descartada: por qué se eligió la otra opción>
+```
+<mini dibujo del antes y el después, si ayuda>
+```
 
-## 4. ¿Hay casos límite probados?
+- 📍 **Dónde:** `<ruta:línea>`
+- ⚠️ **Por qué importa:** <una frase: qué se rompe o se pierde>
+- 🧪 **Cómo lo pruebas tú:** <o «No se puede probar a mano: motivo»>
+    1. <una acción>
+    2. <una acción>
 
-| Caso | Prueba o comando | Salida real (resumen) |
-|---|---|---|
-| Entrada vacía | <...> | <...> |
-| Datos corruptos | <...> | <...> |
-| Fallo de red o timeout | <...> | <...> |
-| Permisos insuficientes | <...> | <...> |
+    ➜ Si falla ves: <síntoma>. Si está bien ves: <resultado correcto>
+- 🤖 **Prueba automática:** `<comando>` (`<archivo de prueba>`) · en rojo antes del arreglo: sí | no
+- 🔧 **Estado:** abierto | por decidir: <qué decide la persona> | **Resuelto:** <qué se cambió, ruta:línea>
 
-## 5. ¿Es lo más simple?
+> Un hallazgo por problema, de más a menos grave. Las pruebas no gastan dinero ni crean datos en plataformas.
 
-Si tuviera que dejarlo en la mitad de código, sobraría: <qué>
+## 2️⃣ Las 7 preguntas
 
-## 6. ¿Cumple las reglas de seguridad y errores?
+Una línea de respuesta con evidencia cada una. Lo que sale mal pasa a un hallazgo de arriba.
 
-| Zona sensible (autenticación, permisos, dinero, datos personales o privados, escritura de datos, llamada externa) | Archivo:línea | Qué hace |
-|---|---|---|
-| <zona> | <ruta:línea> | <una frase> |
+### 1. ¿Sigue los patrones del repo y las normas de código limpio?
 
-- Dónde se valida y limpia lo que viene de fuera: <ruta:línea>
-- Secretos que usa el flujo y cómo se comprobó que no salen en registros, errores ni interfaz: <comprobación y resultado>
+- **Imité:** `<ruta>`
+- **Patrón nuevo (y por qué):** <ninguno | cuál>
 
-## 7. ¿Dónde falla y qué suposiciones oculta?
+### 2. ¿Cambió más de lo pedido?
 
-Solo lo que sigue abierto: escenario o límite exacto (memoria, tiempo, concurrencia, vacíos, tamaño) y suposiciones (formato, nulos, zona horaria, codificación, saltos de línea, variables de entorno sin validar).
+- `<ruta>` · <nuevo | modificado> · <una frase de responsabilidad>
+- **Fuera de lo pedido:** <ninguno | qué y por qué> · **Duplicados o lógica mezclada:** <ninguno | cuáles y qué hice>
+
+### 3. ¿Qué alternativas descartó y por qué?
+
+- <alternativa descartada → por qué se eligió la otra>
+
+### 4. ¿Hay casos límite probados?
+
+- **Entrada vacía:** `<prueba o comando>` ➜ <salida real, resumen>
+- **Datos corruptos:** `<prueba o comando>` ➜ <salida real, resumen>
+- **Fallo de red o timeout:** `<prueba o comando>` ➜ <salida real, resumen>
+- **Permisos insuficientes:** `<prueba o comando>` ➜ <salida real, resumen>
+
+### 5. ¿Es lo más simple?
+
+- Si tuviera que dejarlo en la mitad de código, sobraría: <qué>
+
+### 6. ¿Cumple las reglas de seguridad y errores?
+
+- **Zonas sensibles** (autenticación, permisos, dinero, datos personales o privados, escritura de datos, llamada externa): `<ruta:línea>` · <qué hace>
+- **Dónde se valida y limpia lo que viene de fuera:** `<ruta:línea>`
+- **Secretos del flujo y cómo se comprobó que no salen en registros, errores ni interfaz:** <comprobación y resultado>
+
+### 7. ¿Dónde falla y qué suposiciones oculta?
+
+Solo lo que sigue abierto (si falla de verdad, es un hallazgo de arriba): límites (memoria, tiempo, concurrencia, vacíos, tamaño) y suposiciones (formato, nulos, zona horaria, codificación, saltos de línea, variables de entorno sin validar).
 
 - <fallo o suposición y qué pasa>
 
----
+## 3️⃣ Antes de fusionar (para ti, 3 minutos)
 
-Segunda opinión (obligatoria si toca seguridad o privacidad, datos, llamadas externas o IA, o el diff supera unas 200 líneas): <no aplica: motivo | hecha por <revisor>, <n> hallazgos; el resultado está en su propio documento>
-
-## Regla de 3 minutos antes de fusionar (para la persona)
-
-1. Leer solo: esquema de datos y tipos, contratos de la API, pruebas y el mapa de la sección 6.
-2. Ejecutar (o pedir el registro real) de las pruebas y de un caso de error provocado a propósito.
+1. Lee solo: esquema de datos y tipos, contratos de la API, pruebas y las zonas sensibles de la pregunta 6.
+2. Ejecuta (o pide el registro real) las pruebas y un caso de error provocado a propósito: los de los hallazgos de arriba sirven.
 3. Si el agente no explica por qué escribió algo, se borra y se pide más simple.
