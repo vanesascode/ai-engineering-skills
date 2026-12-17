@@ -21,6 +21,8 @@ Archivos tocados: <lista>
 
 Criterios de aceptación cubiertos: <A1, A2...>
 
+Horas reales (de `node scripts/hours.mjs`): <h, o «sin medir»> frente a <h estimadas>
+
 ## Qué NO se pudo comprobar
 
 <qué y por qué (falta entorno, credenciales, etc.)>
