@@ -103,6 +103,7 @@ Además, al cerrar `specify-functional-architecture` hay aprobaciones separadas:
 | `PILOT-BRIEF.md` | `specify-functional-architecture` (alcance, métrica, límites), `plan-backlog` (ventana y capacidad) |
 | `SPEC.md` y `ARCHITECTURE.md` | `plan-backlog`, `build-implementation` |
 | `BACKLOG.md` | `build-implementation` (la historia en curso) |
+| `docs/HORAS.md` | `build-implementation` (anota las horas reales al cerrar cada historia), `plan-project-roadmap` (replanificar) |
 | `PILOT-LOG.md` | `plan-pilot-brief` (modo cierre), `plan-project-roadmap` (replanificar) |
 
 ## Skills fuera del pipeline

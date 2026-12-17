@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { commitQuestion, criticalReviewProblems, isGitCommit } from "./commit-review-prompt.mjs";
 
-const DONE = "# Revisión crítica\n\n## 1. Patrón\nImité `<ruta>` y Promise<string>.\n\n## 7. Dónde falla\nnada.\n\nSegunda opinión: no aplica.\n";
+const DONE =
+  "# Revisión crítica\n\nFecha: 2026-01-01 · Segunda opinión: no aplica: cambio trivial\n\n## 1️⃣ Hallazgos y cómo probarlos\nImité `<ruta>` y Promise<string>.\n\n## 2️⃣ Las 7 preguntas\nnada.\n\n## 3️⃣ Antes de fusionar\nnada.\n";
 const CRITICAL = "docs/review/s1-revision-critica.md";
 const REVIEW = "docs/review/s1-revision-codigo.md";
 const MANUAL = "docs/review/s1-revision-manual.md";
@@ -20,7 +21,8 @@ test("recognises git commit in different shapes and ignores other commands", () 
 test("a finished review has no problems; placeholders and missing sections are reported", () => {
   assert.deepEqual(criticalReviewProblems(DONE), []);
   assert.equal(criticalReviewProblems(DONE + "Fecha: <AAAA-MM-DD>").length, 1);
-  assert.equal(criticalReviewProblems("## 1. Patrón\n").length, 2);
+  assert.equal(criticalReviewProblems("## 1️⃣ Hallazgos\n").length, 3); // sections 2 and 3, and the second-opinion field
+  assert.equal(criticalReviewProblems(DONE.replace(/Segunda opinión:/, "Otra cosa:")).length, 1);
 });
 
 test("no code changes: nothing to ask", () => {
@@ -37,10 +39,10 @@ test("unfinished critical review: asks to finish it and names the problem", () =
   const question = commitQuestion({
     changed: ["web/src/a.ts", CRITICAL],
     lines: 10,
-    criticalProblems: { [CRITICAL]: ["falta la sección 7"] },
+    criticalProblems: { [CRITICAL]: ["falta la sección 3️⃣"] },
   });
   assert.match(question, /no está terminada/);
-  assert.match(question, /falta la sección 7/);
+  assert.match(question, /falta la sección 3/);
 });
 
 test("critical review done, no second opinion: asks about it, mandatory when the diff is big", () => {
