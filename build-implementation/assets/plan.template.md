@@ -7,11 +7,11 @@ Historia <ID> (incidencia #<N>) · Estado: <borrador | pendiente de aprobación 
 **Qué se quiere:** <una frase, en llano: qué podrá hacer la persona al terminar>
 
 **Qué entra y qué no:**
-- **Entra:** <cada regla o criterio con su ID y dónde está: `SPEC.md`, sección N, «título de la sección»>
+- **Entra:** <cada regla o criterio con su ID y dónde está: `SPEC.md` (o el delta aprobado, `docs/deltas/<TICKET>-<slug>.md`), sección N, «título de la sección»>
 - **Entra y es nuevo:** <petición que no está en la spec, o quita esta línea>
 - **No entra:** <lo que queda fuera, con la historia donde irá>
 
-**Qué tienes que revisar y decidir:** primero las **decisiones (1️⃣)** y los **pasos (2️⃣)**; después, en **3️⃣ Más información**, las suposiciones, los criterios, los documentos y los riesgos, como referencia. Antes de aprobar, repasa también `SPEC.md`, `ARCHITECTURE.md`, `BRAND.md` y `CONSTITUTION.md` (los que existan): el plan no debe contradecirlos.
+**Qué tienes que revisar y decidir:** primero las **decisiones (1️⃣)** y los **pasos (2️⃣)**; después, en **3️⃣ Más información**, las suposiciones, los criterios, los documentos y los riesgos, como referencia. Antes de aprobar, repasa también `SPEC.md`, `ARCHITECTURE.md`, `BRAND.md` y `CONSTITUTION.md` (los que existan): el plan no debe contradecirlos, salvo lo que autorice el delta aprobado (en modo delta se implementa antes de actualizar la spec).
 
 **Dónde:** <capas o carpetas, número de PR y rama, en una línea>.
 

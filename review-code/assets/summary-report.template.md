@@ -28,7 +28,7 @@
     2. <una acción>
 
     ➜ Si falla ves: <síntoma>. Si está bien ves: <resultado correcto>
-- 🤖 **Prueba automática:** <comando o prueba que lo reproduce, o «se reprodujo con una prueba temporal ya borrada: cómo repetirla»>
+- 🤖 **Prueba automática:** <comando o prueba que lo reproduce, «se reprodujo con una prueba temporal ya borrada: cómo repetirla» o «No disponible: motivo» (por ejemplo, una sospecha sin confirmar)>
 - 🔧 **Estado:** abierto
 
 > Gravedad: 🔴 HIGH, 🟠 MEDIUM, 🟡 LOW. Las pruebas no gastan dinero ni crean datos en plataformas.
