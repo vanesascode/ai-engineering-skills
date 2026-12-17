@@ -30,7 +30,7 @@ export const BIG_DIFF_LINES = 200;
 const CRITICAL_SUFFIX = "-revision-critica.md";
 const REVIEW_SUFFIX = "-revision-codigo.md";
 const MANUAL_SUFFIX = "-revision-manual.md";
-const REQUIRED_SECTIONS = [1, 7];
+const REQUIRED_SECTIONS = [1, 2, 3]; // 1️⃣ hallazgos, 2️⃣ las 7 preguntas, 3️⃣ antes de fusionar
 
 export function isGitCommit(command) {
   return /\bgit\s+(?:-[Cc]\s+\S+\s+)*commit\b/.test(command ?? "");
@@ -47,9 +47,10 @@ export function criticalReviewProblems(text) {
     problems.push(`aún tiene ${placeholders.length} hueco(s) de la plantilla, por ejemplo ${placeholders[0]}`);
   }
   for (const number of REQUIRED_SECTIONS) {
-    if (!new RegExp(`^## ${number}\\. `, "m").test(text)) problems.push(`falta la sección ${number}`);
+    // Heading like "## 1️⃣ Hallazgos": digit, optional variation selector, keycap.
+    if (!new RegExp(`^## ${number}\\uFE0F?\\u20E3 `, "m").test(text)) problems.push(`falta la sección ${number}️⃣`);
   }
-  if (!/^Segunda opinión/m.test(text)) problems.push("falta la línea de la segunda opinión");
+  if (!/Segunda opinión:/.test(text)) problems.push("falta «Segunda opinión:» en la cabecera");
   return problems;
 }
 

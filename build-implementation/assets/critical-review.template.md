@@ -30,7 +30,7 @@ Cada hallazgo dice **qué falla**, **dónde**, **cómo lo ves fallar tú** y **e
 
     ➜ Si falla ves: <síntoma>. Si está bien ves: <resultado correcto>
 - 🤖 **Prueba automática:** `<comando>` (`<archivo de prueba>`) · en rojo antes del arreglo: sí | no
-- 🔧 **Estado:** abierto | **Resuelto:** <qué se cambió, ruta:línea>
+- 🔧 **Estado:** abierto | por decidir: <qué decide la persona> | **Resuelto:** <qué se cambió, ruta:línea>
 
 > Un hallazgo por problema, de más a menos grave. Las pruebas no gastan dinero ni crean datos en plataformas.
 
