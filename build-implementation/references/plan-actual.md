@@ -32,5 +32,6 @@ Sigue el orden de `assets/plan.template.md` sin reordenar: primero lo que decide
 ## Al cerrar (paso 6)
 
 - Pasa al informe final lo que importe: decisiones tomadas y cambios del plan.
+- **Anota las horas reales** en `docs/HORAS.md` (fila de la historia): ejecuta `node scripts/hours.mjs --from <día de la rama> --to <día del cierre>`. Si el repo no tiene esos ficheros, ofrece crearlos desde `plan-backlog/assets/`.
 - **No vacíes `PLAN-ACTUAL.md` al cerrar:** déjalo con todas las casillas marcadas para que la persona lo repase. Se vacía o se borra al empezar el plan de la historia siguiente, o cuando la persona confirme que no lo necesita.
 - Los planes no se archivan ni se acumulan: el historial de git guarda las versiones anteriores. Los guiones de revisión manual sí se conservan (→ `manual-review.md`, sección 3).
