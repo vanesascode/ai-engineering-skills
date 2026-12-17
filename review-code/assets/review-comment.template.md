@@ -12,7 +12,7 @@ Copia este bloque dentro de un comentario del fichero (con la sintaxis de coment
 
 Reglas rápidas:
 
-- El ID es único y coincide con el de la tabla resumen.
+- El ID es único y coincide con el del informe resumen.
 - Si hay un `TODO` cercano que ya cubre el problema, no pongas comentario.
 - No apliques el arreglo: solo descríbelo.
 - Escribe las siglas y los términos del dominio completos la primera vez.

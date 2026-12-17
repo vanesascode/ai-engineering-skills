@@ -1,12 +1,12 @@
 ---
 name: review-code
-description: Revisión de un cambio (diff, commit, rama o PR) en cualquier proyecto: solo problemas reales y verificados que introduce el cambio, contrastados con los criterios y las reglas escritas del proyecto, como comentarios numerados REVIEW CLAUDE y una tabla resumen. Cargar con "review", "revisa estos cambios" o como segunda opinión de build-implementation. No arregla nada.
+description: Revisión de un cambio (diff, commit, rama o PR) en cualquier proyecto: solo problemas reales y verificados que introduce el cambio, contrastados con los criterios y reglas escritas del proyecto, como comentarios numerados REVIEW CLAUDE y un informe resumen con cómo probarlos. Cargar con "review", "revisa estos cambios" o como segunda opinión de build-implementation. No arregla nada.
 ---
 
 # Revisión de código: solo lo que introduce el cambio, verificado y sin ruido
 
 **Objetivo:** comentarios sobre los que una persona pueda actuar. Una revisión corta con hallazgos reales vale más que una exhaustiva.
-**Salida:** comentarios `REVIEW CLAUDE` numerados en los ficheros fuente y una tabla resumen.
+**Salida:** comentarios `REVIEW CLAUDE` numerados en los ficheros fuente y un informe resumen visual: cada hallazgo es un bloque corto con cómo se ve fallar.
 **No hace:** aplicar arreglos (salvo que la persona pida uno concreto después de la revisión). Tampoco decide qué se arregla: eso lo decide la persona.
 **Vale para cualquier proyecto:** no asume lenguaje, framework ni estructura. Lo específico de un proyecto sale de sus propios documentos (spec, ADR, constitución, guía raíz), no de esta skill.
 
@@ -28,7 +28,7 @@ description: Revisión de un cambio (diff, commit, rama o PR) en cualquier proye
 3. **Analiza con contexto:** alcance local, quién llama, efectos aguas abajo, ficheros acoplados, integración. → Lee `references/analysis-checklist.md`.
 4. **Filtra los hallazgos:** alcance, verificación, gravedad, límite de ruido y los problemas prácticos de código limpio. → Lee `references/scope-and-quality-bar.md`.
 5. **Inserta los comentarios:** formato, idioma, ubicación y `TODO` existentes. → Lee `references/comment-format.md` y usa `assets/review-comment.template.md`.
-6. **Tabla resumen:** copia `assets/summary-report.template.md`, rellénala agrupando por riesgo y con los mismos números que los comentarios.
+6. **Informe resumen:** copia `assets/summary-report.template.md` y rellénalo, de mayor a menor riesgo y con los mismos números que los comentarios. Cada hallazgo lleva, si se puede, los pasos para verlo fallar (🧪) y su prueba automática.
 
 ## Cuando la usa `build-implementation` como segunda opinión (paso 5a)
 
@@ -48,9 +48,10 @@ Insertar comentarios `REVIEW CLAUDE` lo exige esta skill y es la excepción expl
 - [ ] Se compararon con el diff la historia, el ticket o los criterios de aceptación (si existen).
 - [ ] Se contrastó el diff con las reglas y decisiones escritas del proyecto (si existen).
 - [ ] No hay más de 6 u 8 hallazgos; los relacionados están unidos.
-- [ ] Cada comentario tiene un número que coincide con la tabla, y no se aplicó ningún arreglo.
+- [ ] Cada comentario tiene un número que coincide con el informe, y no se aplicó ningún arreglo.
 - [ ] No se añadió comentario donde un `TODO` ya cubría el problema.
-- [ ] La tabla dice qué quedó sin revisar y por qué.
+- [ ] Cada hallazgo dice cómo probarlo, o por qué no se puede probar a mano.
+- [ ] El informe dice qué quedó sin revisar y por qué.
 
 ## Errores comunes
 
