@@ -8,13 +8,13 @@ Léelo antes de insertar comentarios en los ficheros fuente.
 
 ## Idioma
 
-Todos los comentarios `REVIEW CLAUDE` van en **español** informal y fácil de entender (o en el idioma de la persona). Aplica a todos los campos: FUNCIONALIDAD, PROBLEMA, SOLUCIÓN y CÓDIGO FIX. La etiqueta `REVIEW CLAUDE` y las palabras de gravedad (HIGH | MEDIUM | LOW) se quedan tal cual. La tabla resumen puede ir en el idioma de la conversación.
+Todos los comentarios `REVIEW CLAUDE` van en **español** informal y fácil de entender (o en el idioma de la persona). Aplica a todos los campos: FUNCIONALIDAD, PROBLEMA, SOLUCIÓN y CÓDIGO FIX. La etiqueta `REVIEW CLAUDE` y las palabras de gravedad (HIGH | MEDIUM | LOW) se quedan tal cual. El informe resumen puede ir en el idioma de la conversación.
 
 ## Dónde colocar los comentarios
 
 - Usa la sintaxis de comentarios del lenguaje del fichero (`//`, `#`, `/* */`, `<!-- -->`, etc.).
 - En ficheros de plantillas o marcado (HTML y similares): nunca insertes un comentario dentro de la etiqueta de apertura de un elemento, entre sus atributos, porque rompe la plantilla. Ponlo en su propia línea justo antes del elemento. Evita `--` dentro del texto de un comentario HTML.
-- Si el formato no admite comentarios (por ejemplo JSON), no insertes nada: deja ese hallazgo solo en la tabla resumen con su fichero y línea.
+- Si el formato no admite comentarios (por ejemplo JSON), no insertes nada: deja ese hallazgo solo en el informe resumen con su fichero y línea.
 
 ## Pautas
 
