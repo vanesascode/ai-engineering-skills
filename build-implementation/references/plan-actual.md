@@ -17,7 +17,7 @@ Sigue el orden de `assets/plan.template.md` sin reordenar: primero lo que decide
 5. **`3️⃣ Más información y cosas a tener en cuenta`**: engloba todo lo demás como subsecciones, en este orden:
    - Suposiciones que la persona debe ver antes de aprobar, una frase cada una.
    - Criterios de aceptación y cómo se comprueba cada uno.
-   - Los tres documentos de revisión de la historia (crítica, informe de la segunda opinión y manual), con su ruta y su estado. Al aprobarse el plan, crea la revisión crítica y la manual desde sus plantillas; el informe de la segunda opinión se crea al recibirlo.
+   - Los tres documentos de revisión de la historia (crítica, informe de la revisión de código y manual), con su ruta y su estado. Al aprobarse el plan, crea la revisión crítica y la manual desde sus plantillas; el informe de la revisión de código se crea al recibirlo.
    - Qué podría hacerlo más grande de lo que parece (estimación, capacidad, tamaño de la PR).
    - Registro.
 

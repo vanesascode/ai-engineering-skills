@@ -16,13 +16,13 @@ Una historia se divide en pasos pequeños y probables por sí solos (plan, paso 
 
 Cuando la historia está terminada y sus tests automáticos pasan, escribe un guion de revisión en `docs/<feature>/review/<historia>-revision-manual.md` (copia `assets/review.template.md`).
 
-- **Una fila por criterio de aceptación** de la historia: dónde entrar, qué hacer, qué debería ver, criterio `A#`, resultado (bien / mal) y notas de la persona.
-- **Recorrido de punta a punta**, en el orden que seguiría una persona real, que incluye lo que ya se comprobó en los puntos de control (no hace falta repetirlos uno a uno; sí el camino completo).
-- **Solo lo que no cubre un test automático.** Añade una línea "Ya cubierto por tests" con la lista de criterios automáticos, para que la persona sepa qué no repetir.
-- **Cómo arrancar:** comando, datos de ejemplo y cualquier requisito (por ejemplo la clave de la API, el tamaño de ventana).
+- **Formato (`assets/review.template.md`):** bloques cortos, no tablas de seis columnas. Cada prueba es un bloque con su título y criterio `A#`, acciones numeradas (una por línea), `➜ 👀 Debes ver` y una casilla `☐ ✅ bien ☐ ❌ mal`. Los títulos de sección solo llevan su número; cada prueba lleva 🟢 si es del camino normal o 🔴 si provoca un fallo.
+- **Cómo arrancar, en pasos numerados:** el comando y qué sale, la dirección que se abre y qué datos usar (con copia de seguridad de lo suyo). Los requisitos extra (clave de la API, tamaño de ventana) solo si alguna prueba los necesita.
+- **Un solo recorrido, sin repetir:** el camino normal (una prueba por criterio de aceptación, en el orden de una persona real) y, aparte, lo que pasa si algo falla. Los puntos de control ya hechos en el plan (`🧪 Lo pruebas tú`) no se vuelven a escribir aquí.
+- **Solo lo que no cubre un test automático.** «Ya lo comprueban las pruebas» lista cada criterio en una línea y en llano, sin nombres de prueba (esos van en el informe final), y termina con lo que las pruebas no ven y verá la persona.
 - **Datos de prueba (si hacen falta).** Para casos que los datos reales no ofrecen (enlaces rotos, textos con formato), crea datos inventados en `docs/<feature>/review/<historia>-datos-de-prueba.md` (el nombre no lleva palabras que un hook de privacidad del proyecto pueda tomar por datos personales, como «guion», «cv» u «oferta») y descríbelos en "Cómo arrancar": cómo cargarlos, cómo borrarlos al terminar y qué filas los usan. Las filas dicen cuál de los dos conjuntos de datos usan; los datos reales de la persona no se editan.
-- **Casos límite y fallos** relevantes de la spec: al menos un fallo por flujo (el que haga más daño si falla).
-- **Qué NO se pudo comprobar** y por qué.
+- **Casos límite y fallos** relevantes de la spec (sección «Si algo falla»): al menos un fallo por flujo, el que haga más daño si falla.
+- **Lo que no se pudo comprobar** y por qué.
 - La historia **no se da por cerrada** hasta que la persona anote el resultado. Un "mal" se vuelve a corregir y se repite solo esa fila.
 - La revisión del sprint en `BACKLOG.md` enlaza estos guiones, y el informe final enlaza el de la historia.
 
@@ -37,4 +37,5 @@ Cuando la historia está terminada y sus tests automáticos pasan, escribe un gu
 
 - Lenguaje llano; sin pedir conocimiento del código.
 - Cada paso es verificable: "debería ver X", no "comprueba que funciona".
+- **Siempre con la plantilla visual, sin tablas:** la revisión manual (`assets/review.template.md`) y la revisión crítica (`assets/critical-review.template.md`) se escriben con sus secciones numeradas, bloques cortos, acciones numeradas y los iconos de cada plantilla. No las conviertas en tablas ni cambies su estructura por tu cuenta.
 - No inventes lo que no probaste: si no pudiste ejecutarlo tú (por ejemplo, un navegador), dilo en el guion.

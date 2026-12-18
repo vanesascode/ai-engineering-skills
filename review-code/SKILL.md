@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: Revisión de un cambio (diff, commit, rama o PR) en cualquier proyecto: solo problemas reales y verificados que introduce el cambio, contrastados con los criterios y reglas escritas del proyecto, como comentarios numerados REVIEW CLAUDE y un informe resumen con cómo probarlos. Cargar con "review", "revisa estos cambios" o como segunda opinión de build-implementation. No arregla nada.
+description: Revisión de un cambio (diff, commit, rama o PR) en cualquier proyecto: solo problemas reales y verificados que introduce el cambio, contrastados con los criterios y reglas escritas del proyecto, como comentarios numerados REVIEW CLAUDE y un informe resumen con cómo probarlos. Cargar con "review", "revisa estos cambios" o como revisión de código de Build. No arregla nada.
 ---
 
 # Revisión de código: solo lo que introduce el cambio, verificado y sin ruido
@@ -30,7 +30,7 @@ description: Revisión de un cambio (diff, commit, rama o PR) en cualquier proye
 5. **Inserta los comentarios:** formato, idioma, ubicación y `TODO` existentes. → Lee `references/comment-format.md` y usa `assets/review-comment.template.md`.
 6. **Informe resumen:** copia `assets/summary-report.template.md` y rellénalo, de mayor a menor riesgo y con los mismos números que los comentarios. Cada hallazgo lleva, si se puede, los pasos para verlo fallar (🧪) y su prueba automática.
 
-## Cuando la usa `build-implementation` como segunda opinión (paso 5a)
+## Cuando la usa `build-implementation` como revisión de código (paso 5a)
 
 - **Contexto limpio:** quien revisa recibe solo el diff y los criterios de aceptación de la historia, no las conclusiones de quien construyó. Su único papel es criticar. No abre el plan de la historia ni la revisión crítica de quien construyó (ficheros que sí están en el repo), y al terminar lista los ficheros que abrió para que `build-implementation` lo compruebe (detalle y qué hacer si abrió alguno en `build-implementation/references/critical-review.md`, sección 4).
 - **Dónde deja el resumen:** `docs/<feature>/review/<historia>-revision-codigo.md` (o donde indique la persona), con los comentarios `REVIEW CLAUDE` en el código.

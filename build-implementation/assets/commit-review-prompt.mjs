@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Claude Code PreToolUse hook: before a `git commit` that includes code changes, ask the person
-// whether the critical review, the second opinion and the manual review script exist (build-implementation, steps 5a and 5b).
+// whether the critical review, the code review and the manual review script exist (build-implementation, steps 5a and 5b).
 //
 //   1. Code changed and no finished `*-revision-critica.md` among the changes -> ask about the critical review.
-//   2. Critical review finished but no `*-revision-codigo.md`            -> ask about the second opinion.
+//   2. Critical review finished but no `*-revision-codigo.md`            -> ask about the code review.
 //   3. Both there but no `*-revision-manual.md`                         -> ask about the manual review script.
 //   4. All three there (or no code changes)                             -> say nothing.
 //
@@ -30,7 +30,7 @@ export const BIG_DIFF_LINES = 200;
 const CRITICAL_SUFFIX = "-revision-critica.md";
 const REVIEW_SUFFIX = "-revision-codigo.md";
 const MANUAL_SUFFIX = "-revision-manual.md";
-const REQUIRED_SECTIONS = [1, 2, 3]; // 1️⃣ hallazgos, 2️⃣ las 7 preguntas, 3️⃣ antes de fusionar
+const REQUIRED_SECTIONS = [1, 2]; // 1️⃣ las 7 preguntas, 2️⃣ antes de fusionar
 
 export function isGitCommit(command) {
   return /\bgit\s+(?:-[Cc]\s+\S+\s+)*commit\b/.test(command ?? "");
@@ -50,7 +50,7 @@ export function criticalReviewProblems(text) {
     // Heading like "## 1️⃣ Hallazgos": digit, optional variation selector, keycap.
     if (!new RegExp(`^## ${number}\\uFE0F?\\u20E3 `, "m").test(text)) problems.push(`falta la sección ${number}️⃣`);
   }
-  if (!/Segunda opinión:/.test(text)) problems.push("falta «Segunda opinión:» en la cabecera");
+  if (!/Revisión de código:/.test(text)) problems.push("falta «Revisión de código:» en la cabecera");
   return problems;
 }
 
@@ -78,16 +78,16 @@ export function commitQuestion({ changed, lines, criticalProblems }) {
   if (!changed.some((file) => file.endsWith(REVIEW_SUFFIX))) {
     const mandatory =
       lines > BIG_DIFF_LINES
-        ? ` El cambio tiene unas ${lines} líneas (más de ${BIG_DIFF_LINES}): la segunda opinión es obligatoria.`
+        ? ` El cambio tiene unas ${lines} líneas (más de ${BIG_DIFF_LINES}): la revisión de código es obligatoria.`
         : " Es obligatoria si la historia toca seguridad, datos, llamadas externas o IA, o pasa de unas 200 líneas.";
     return [
-      "La revisión crítica está hecha. Falta la segunda opinión con otro agente (skill `review-code`)." + mandatory,
+      "La revisión crítica está hecha. Falta la revisión de código con otro agente (skill `review-code`)." + mandatory,
       "¿La hacemos ahora? Responde NO para cancelar el commit y hacerla; responde SÍ para seguir sin ella.",
     ].join("\n");
   }
   if (!changed.some((file) => file.endsWith(MANUAL_SUFFIX))) {
     return [
-      "La revisión crítica y la segunda opinión están hechas. Falta el guion de revisión manual (un `*-revision-manual.md` en `docs/.../review/`).",
+      "La revisión crítica y la revisión de código están hechas. Falta el guion de revisión manual (un `*-revision-manual.md` en `docs/.../review/`).",
       "¿Lo escribimos ahora? Responde NO para cancelar el commit y escribirlo; responde SÍ para seguir sin él (por ejemplo, en un commit intermedio).",
     ].join("\n");
   }
