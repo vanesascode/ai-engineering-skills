@@ -10,7 +10,7 @@ Si el repo ya tiene su propia skill de formato de commits (por ejemplo `formato-
 
 ## 2. Preparar los mensajes
 
-Antes, comprueba que no queda ningún marcador temporal: `grep -rn "REVIEW CLAUDE" <repos con cambios>`. Si aparece alguno, la persona aún no ha revisado la segunda opinión: avísala y no prepares el commit hasta que los resuelva.
+Antes, comprueba que no queda ningún marcador temporal: `grep -rn "REVIEW CLAUDE" <repos con cambios>`. Si aparece alguno, la persona aún no ha revisado la revisión de código: avísala y no prepares el commit hasta que los resuelva.
 
 Mira primero los cambios reales (`git status` y `git diff` de cada repo con cambios, o `git diff <destino>...HEAD` para una rama). No inventes lo que no ves. Entrega, repo por repo (solo los que tienen cambios, en el orden del mapa de repos de la guía raíz; si no hay mapa, de datos hacia interfaz):
 

@@ -2,37 +2,44 @@
 
 Fecha: <AAAA-MM-DD> · Revisa: <persona> · Estado: <pendiente | en curso | cerrada>
 
-> Instrucciones: rellena la parte de quien implementa antes de pasar el guion. La persona anota resultado y notas. Borra estas notas al terminar.
+> Marca cada prueba con ✅ bien o ❌ mal (y qué viste). Quien implementa rellena todo lo demás antes de pasar el guion. Borra esta nota al terminar.
+> Reglas: una acción por línea, en llano y sin pedir conocimiento del código; «➜ Debes ver» siempre concreto; cada prueba lleva su criterio (`A#`).
 
-## Cómo arrancar
+## 1️⃣ Cómo arrancar
 
-- Comando: `<comando>`
-- Datos de ejemplo: <cómo cargarlos, o "ninguno">
-- Requisitos: <clave de la API, tamaño de ventana, navegador>
-- Datos de prueba (si hacen falta): `<historia>-datos-de-prueba.md` con datos inventados; cómo cargarlos, cómo borrarlos y qué filas los usan: <...>
+1. 💻 En la raíz del repo: `<comando>` ➜ <qué sale: puertos, mensaje>
+2. 🌐 Abre `<URL>` en <navegador>.
+3. 🗂️ Datos: <qué datos usar y cómo conseguirlos, en una línea>. Antes, copia de seguridad de lo tuyo: <cómo>.
 
-## Ya cubierto por tests automáticos (no hace falta repetirlo)
+> Solo si alguna prueba lo necesita: <clave de la API, tamaño de ventana, parar el servidor…>
+> Datos inventados (si hacen falta): `<historia>-datos-de-prueba.md` · cargar: <cómo> · borrar: <cómo> · pruebas que los usan: <números>
 
-<criterios A# y qué comprueban>
+## 2️⃣ Ya lo comprueban las pruebas automáticas (no lo repitas)
 
-## Puntos de control durante la historia
+- **<A#>** <qué garantiza, en llano, en una línea>
+- 👀 **Lo que las pruebas no ven y verás tú:** <cómo se ve, el ratón real, el foco con Tab…>
 
-| Paso | Qué hacer | Qué debería ver | Criterio | Resultado | Notas |
-|---|---|---|---|---|---|
-| <1> | <1 a 3 acciones> | <resultado esperado> | <A#> | <bien / mal> | |
+## 3️⃣ Camino normal
 
-## Recorrido de punta a punta
+### 🟢 Prueba 1: <título corto> · <A#>
 
-| # | Dónde entrar y qué hacer | Qué debería ver | Criterio | Resultado | Notas |
-|---|---|---|---|---|---|
-| 1 | <acción> | <resultado esperado> | <A#> | <bien / mal> | |
+1. <una acción>
+2. <una acción>
 
-## Fallos y casos límite
+➜ 👀 Debes ver: <resultado esperado>
 
-| # | Qué provocar | Qué debería pasar | Criterio | Resultado | Notas |
-|---|---|---|---|---|---|
-| 1 | <fallo> | <comportamiento esperado> | <A#> | <bien / mal> | |
+☐ ✅ bien   ☐ ❌ mal → <qué viste>
 
-## Qué NO se pudo comprobar
+## 4️⃣ Si algo falla
 
-<qué y por qué (por ejemplo, no hay navegador en el entorno del agente)>
+### 🔴 Prueba <n>: <fallo que provocas> · <A#>
+
+1. <una acción>
+
+➜ 👀 Debes ver: <comportamiento esperado>
+
+☐ ✅ bien   ☐ ❌ mal → <qué viste>
+
+## 5️⃣ Lo que no se pudo comprobar
+
+- <qué y por qué (por ejemplo, no hay navegador en el entorno del agente)>
