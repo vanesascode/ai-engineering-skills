@@ -49,13 +49,13 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 - [ ] El informe de revisión de código está en `review/<historia>-revision-codigo.md`, no solo en el chat, con el estado de cada hallazgo.
 - [ ] Tests, lint y build pasan (si algo falla, se informa con la salida), y no se ha saltado ni debilitado ningún check ni modificado una prueba existente para que pase, o la excepción aprobada está en el informe.
 - [ ] El diff solo toca lo necesario y es el código mínimo (sin comprobaciones ni opciones que nadie pidió), sin secretos ni código muerto, y respeta las preferencias del proyecto.
-- [ ] Repasé el diff con `references/clean-code-heuristics.md`; los olores que dejé a propósito están en el informe.
+- [ ] Repasé el diff con `references/clean-code-heuristics.md`; los olores que dejé están en el informe.
 - [ ] Llamadas externas con timeout, sin `catch` vacíos ni efectos secundarios ocultos; auditoría e historial según la spec.
-- [ ] Dependencias, APIs y modelos nuevos: versión actual comprobada en la fuente oficial y fijada.
+- [ ] Dependencias, APIs y modelos nuevos: versión actual comprobada en la fuente oficial.
 - [ ] Estado actualizado: la PR lleva `Closes #N` y el "Estado actual" de `ROADMAP.md` recoge el hito (sin tablero, también `BACKLOG.md`; ver "Estado del proceso" en `../AGENT-PROCESS-GUIDE.md`).
-- [ ] La documentación afectada está actualizada (sobre todo si el código contradecía lo escrito).
+- [ ] La documentación afectada está actualizada (sobre todo si el código la contradecía).
 - [ ] La lógica y sus pruebas no dependen del diseño (sin CSS, colores, clases ni medidas del estilo), salvo que el `CLAUDE.md` del repo diga otra cosa.
-- [ ] Antes de publicar, miré si la rama destino había avanzado y avisé de qué PR abiertas quedarían «out-of-date» y en qué orden fusionarlas.
+- [ ] **Antes de cada push** comprobé con la herramienta que la PR de la rama seguía abierta (si no, rama nueva) y avisé de qué PR quedarían «out-of-date» y en qué orden fusionarlas.
 - [ ] Se construyó por tramos del tamaño de un commit y tras cada uno se preguntó por su commit; nada se ha commiteado ni publicado sin aprobación.
 
 **Según el caso**
@@ -70,10 +70,10 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 - Empezar a escribir sin presentar el plan ni esperar su aprobación.
 - Lógica de negocio en el controlador, el proxy o la UI.
 - Tragarse errores de sistemas externos.
-- Declarar "hecho" o "ya funciona" sin ejecutar nada ni dar evidencia, o responder a la revisión crítica con motivos vagos en vez de rutas, líneas y salidas reales.
-- Ampliar el alcance "ya que estoy", o rellenar de validaciones y comprobaciones que nadie pidió.
+- Declarar "hecho" o "ya funciona" sin ejecutar nada ni dar evidencia, o dar motivos vagos en vez de rutas, líneas y salidas reales.
+- Ampliar el alcance "ya que estoy" o añadir validaciones que nadie pidió.
 - Hacer commit o push sin que se haya aprobado el mensaje, o crear o cambiar de rama sin preguntar.
-- Dejar una rama con commits sin PR en GitHub, o con una descripción que ya no cubre todos sus commits.
+- Empujar commits sin comprobar que la PR de la rama sigue abierta, o dejarlos sin PR o con descripción desactualizada.
 - Acoplar la lógica o sus pruebas al diseño: clases CSS en pruebas, colores en el código, medidas que dependen del estilo.
 - Dejar que una PR quede «out-of-date» sin avisar.
 - Usar de memoria una versión o API de una librería sin comprobarla.

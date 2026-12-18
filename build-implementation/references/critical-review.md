@@ -22,7 +22,7 @@ No repitas lo que ya se pregunta en otro sitio: enlaza a él.
 
 Las preguntas las contesta un **agente juez nuevo, con contexto limpio** (subagente, otra sesión u otro modelo), no quien construyó: quien escribió el código tiende a darlo por bueno.
 
-- **Dale:** el diff completo de la historia, sus criterios de aceptación y `PLAN-ACTUAL.md` (para saber qué se pidió). Que ejecute él mismo los tests y los checks, y que no arregle nada.
+- **Dale:** el diff completo de la historia **sin los documentos prohibidos** (`git diff -- . ':(exclude)docs/*/review' ':(exclude)docs/*/PLAN-ACTUAL.md'`: así no recibe, dentro del diff, un informe de revisión de código ya commiteado ni conclusiones de quien construyó; excluye igual el informe final si va en el diff), sus criterios de aceptación y `PLAN-ACTUAL.md` (para saber qué se pidió). Que ejecute él mismo los tests y los checks, y que no arregle nada.
 - **No le des** tus conclusiones. **Prohíbele** abrir el informe final, la revisión crítica anterior y `*-revision-codigo.md`, y pídele al terminar una línea `Ficheros abiertos:`; compárala con los prohibidos como en la sección 4. Si abrió alguno, descarta su respuesta y relánzalo con otro agente nuevo.
 - **Quien construyó** copia su respuesta tal cual en el informe, sin editarla, y solo añade «Resuelto: …» a un problema cuando lo arregla.
 

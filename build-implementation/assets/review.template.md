@@ -8,7 +8,7 @@ Fecha: <AAAA-MM-DD> · Revisa: <persona> · Estado: <pendiente | en curso | cerr
 ## 1️⃣ Cómo arrancar
 
 1. 💻 En la raíz del repo: `<comando>` ➜ <qué sale: puertos, mensaje>
-2. 🌐 Abre `<URL>` en <navegador>.
+2. 🌐 Abre `<URL>` en <navegador>. (Sin pantalla, por ejemplo una herramienta de línea de comandos: quita este paso y di cómo ejecutar cada prueba.)
 3. 🗂️ Datos: <qué datos usar y cómo conseguirlos, en una línea>. Antes, copia de seguridad de lo tuyo: <cómo>.
 
 > Solo si alguna prueba lo necesita: <clave de la API, tamaño de ventana, parar el servidor…>
