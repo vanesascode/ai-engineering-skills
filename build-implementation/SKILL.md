@@ -1,6 +1,6 @@
 ---
 name: build-implementation
-description: Build. Implementa una historia o un cambio: plan aprobado, pasos pequeños con puntos de control, código limpio en la capa correcta, errores y seguridad, pruebas desde los criterios, revisión crítica con segunda opinión, QA manual y publicación por PR con aprobación. Cargar al escribir, arreglar o modificar código ("implementa", "añade", "arregla").
+description: Build. Implementa una historia o un cambio: plan aprobado, pasos pequeños con puntos de control, código limpio en la capa correcta, errores y seguridad, pruebas desde los criterios, revisión crítica con revisión de código, QA manual y publicación por PR con aprobación. Cargar al escribir, arreglar o modificar código ("implementa", "añade", "arregla").
 ---
 
 # Build — implementar, probar y validar
@@ -29,13 +29,13 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 
 1. **Antes de escribir:** si el repositorio existe, comprueba que los documentos de la funcionalidad (sin `archive/`) están en él y súbelos primero si no (`plan-backlog`, paso 7); desde entonces los documentos vivos son los del repo. Lee los `CLAUDE.md`, busca la implementación más parecida y copia su estructura, y localiza en qué repo y capa vive cada cosa.
 2. **Plan antes de escribir (siempre, sin que te lo pidan).** Con la historia leída, **para y presenta un plan corto antes de tocar una sola línea**, y espera la aprobación de la persona. Va en `docs/<feature>/PLAN-ACTUAL.md`. → Lee `references/plan-actual.md` y `references/manual-review.md` (puntos de control).
-3. **Escribir, por tramos del tamaño de un commit.** No construyas la historia entera de golpe: agrupa los pasos en tramos que tengan sentido como un commit (por ejemplo servidor, interfaz, calidad, documentación) y, al terminar y probar cada uno, **para y pregunta** por su commit (paso 7) sin empezar el siguiente. Si el tramo es crítico (los casos de la segunda opinión, `references/critical-review.md`, sección 4), **antes de preguntar por su commit propón su segunda opinión**. Funciones pequeñas, nombres del dominio, cada lógica en su capa. → Lee `references/code-and-layers.md` y `references/clean-code-heuristics.md`.
+3. **Escribir, por tramos del tamaño de un commit.** No construyas la historia entera de golpe: agrupa los pasos en tramos que tengan sentido como un commit (por ejemplo servidor, interfaz, calidad, documentación) y, al terminar y probar cada uno, **para y pregunta** por su commit (paso 7) sin empezar el siguiente. Si el tramo es crítico (casos de la sección 4 de `references/critical-review.md`), **propón su revisión de código antes de preguntar por su commit**. Funciones pequeñas, nombres del dominio, cada lógica en su capa. → Lee `references/code-and-layers.md` y `references/clean-code-heuristics.md`.
 4. **Errores y seguridad:** validar en los bordes, no tragarse fallos externos, idempotencia, secretos. → Lee `references/errors-and-security.md`.
 5. **Probar y validar:** un criterio de aceptación equivale a una prueba; ejecuta tests, lint y build. En cada punto de control del plan, espera el resultado de la persona antes del paso siguiente. → Lee `references/testing-and-validation.md`; si la historia toca el modelo de IA, también `../run-pilot/references/ai-evaluation.md`; si toca pantallas con diseño aprobado, `references/ui-fidelity.md`.
-5a. **Revisión crítica (antes del QA manual).** Con los tests y los checks en verde, responde por escrito y con evidencia a las preguntas de `references/critical-review.md`, en `docs/<feature>/review/<historia>-revision-critica.md` (desde `assets/critical-review.template.md`). Incluye la **segunda opinión** de un agente nuevo con `review-code`, obligatoria si la historia toca seguridad, datos, llamadas externas o IA, o si el diff es grande. Pásala siempre sobre el diff completo de la historia, con la instrucción de `references/critical-review.md`, sección 4, y escribe su informe en `docs/<feature>/review/<historia>-revision-codigo.md` antes de resumírselo a la persona. Arregla los problemas que descubras antes del QA.
+5a. **Revisión crítica y revisión de código (antes del QA manual).** Con tests y checks en verde, un **agente juez nuevo** responde por escrito y con evidencia a las preguntas de `references/critical-review.md` en `docs/<feature>/review/<historia>-revision-critica.md` (desde `assets/critical-review.template.md`); tú no editas sus respuestas. Después, la **revisión de código** de otro agente nuevo con `review-code` (obligatoria si toca seguridad, datos, llamadas externas o IA, o el diff es grande): diff completo, instrucción de la sección 4 de esa guía e informe en `docs/<feature>/review/<historia>-revision-codigo.md` antes de resumírselo a la persona. Arregla los problemas antes del QA.
 5b. **QA de la historia (revisión manual).** Escribe el guion de revisión (`assets/review.template.md` → `docs/<feature>/review/<historia>-revision-manual.md`) y pídele que lo ejecute; la historia no se cierra hasta que anote el resultado. → Lee `references/manual-review.md`.
 6. **Informe final:** copia `assets/final-report.template.md` y rellénala solo con lo realmente comprobado, pasando a él lo que importe del plan.
-7. **Cierre: estado, commits y publicación.** La PR lleva `Closes #N` (el tablero mueve la historia al fusionarse) y actualiza el "Estado actual" de `ROADMAP.md` con el hito cerrado; sin tablero, también el estado en `BACKLOG.md`. La Action del repositorio lo comprueba. Tras cada tramo, di primero el estado de los tres documentos de revisión (crítica, código y manual) y pregunta: "¿Te preparo ya el commit de este tramo o quieres seguir revisando?". La revisión crítica y la segunda opinión van antes del **último** commit (la segunda opinión de un tramo crítico, antes del commit de ese tramo: paso 3); si el repo tiene el hook de preguntas antes del commit (`references/hooks.md`), las preguntará en cada commit con código y en los intermedios puedes seguir. Commit y push, por MCP o por terminal, solo con su aprobación expresa. → Lee `references/commit-and-publish.md`.
+7. **Cierre: estado, commits y publicación.** La PR lleva `Closes #N` (el tablero mueve la historia al fusionarse) y actualiza el "Estado actual" de `ROADMAP.md` con el hito cerrado; sin tablero, también el estado en `BACKLOG.md`. La Action del repositorio lo comprueba. Tras cada tramo, di primero el estado de los tres documentos de revisión (crítica, código y manual) y pregunta: "¿Te preparo ya el commit de este tramo o quieres seguir revisando?". La revisión crítica y la de código van antes del **último** commit (la de código de un tramo crítico, antes del de ese tramo: paso 3); el hook de preguntas antes del commit (`references/hooks.md`), si existe, las pregunta en cada commit con código y en los intermedios puedes seguir. Commit y push, por MCP o por terminal, solo con su aprobación expresa. → Lee `references/commit-and-publish.md`.
 8. **README de presentación (al cerrar el proyecto o un hito, no en cada historia).** Si el proyecto va a GitHub, ofrece crear o actualizar el README visual. → Lee `references/readme-showcase.md`.
 
 ## Antes de terminar
@@ -44,18 +44,18 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 
 - [ ] El plan estuvo en `PLAN-ACTUAL.md` con el recordatorio de revisar spec, arquitectura, marca y constitución; lo aprobó la persona antes de escribir (salvo cambio trivial), se mantuvo al día y lo importante pasó al informe.
 - [ ] Cada criterio de aceptación se cumple y tiene prueba.
-- [ ] Los pasos con efecto visible tuvieron su punto de control, y el guion de revisión manual existe y la persona anotó el resultado (o quedó marcado como pendiente).
-- [ ] Existe `review/<historia>-revision-critica.md` con las preguntas respondidas con evidencia (o "No aplica" con motivo); si la historia toca seguridad, datos, llamadas externas o IA, hay segunda opinión con cada hallazgo resuelto o descartado con motivo, y la de un tramo crítico se propuso antes del commit de ese tramo.
-- [ ] El informe de la segunda opinión está en `review/<historia>-revision-codigo.md` (no solo en el chat), con el estado de cada hallazgo.
+- [ ] Los pasos visibles tuvieron su punto de control; el guion de revisión manual existe, con el formato visual de su plantilla, y la persona anotó el resultado (o quedó pendiente).
+- [ ] Existe `review/<historia>-revision-critica.md`, contestado por un agente juez con evidencia (o "No aplica" con motivo); si la historia toca seguridad, datos, llamadas externas o IA, hay revisión de código con cada hallazgo resuelto o descartado con motivo, y la de un tramo crítico se propuso antes del commit de ese tramo.
+- [ ] El informe de revisión de código está en `review/<historia>-revision-codigo.md`, no solo en el chat, con el estado de cada hallazgo.
 - [ ] Tests, lint y build pasan (si algo falla, se informa con la salida), y no se ha saltado ni debilitado ningún check ni modificado una prueba existente para que pase, o la excepción aprobada está en el informe.
 - [ ] El diff solo toca lo necesario y es el código mínimo (sin comprobaciones ni opciones que nadie pidió), sin secretos ni código muerto, y respeta las preferencias del proyecto.
-- [ ] Repasé el diff con `references/clean-code-heuristics.md`; los olores que dejé a propósito están en el informe.
+- [ ] Repasé el diff con `references/clean-code-heuristics.md`; los olores que dejé están en el informe.
 - [ ] Llamadas externas con timeout, sin `catch` vacíos ni efectos secundarios ocultos; auditoría e historial según la spec.
-- [ ] Dependencias, APIs y modelos nuevos: versión actual comprobada en la fuente oficial y fijada.
+- [ ] Dependencias, APIs y modelos nuevos: versión actual comprobada en la fuente oficial.
 - [ ] Estado actualizado: la PR lleva `Closes #N` y el "Estado actual" de `ROADMAP.md` recoge el hito (sin tablero, también `BACKLOG.md`; ver "Estado del proceso" en `../AGENT-PROCESS-GUIDE.md`).
-- [ ] La documentación afectada está actualizada (sobre todo si el código contradecía lo escrito).
+- [ ] La documentación afectada está actualizada (sobre todo si el código la contradecía).
 - [ ] La lógica y sus pruebas no dependen del diseño (sin CSS, colores, clases ni medidas del estilo), salvo que el `CLAUDE.md` del repo diga otra cosa.
-- [ ] Antes de publicar, miré si la rama destino había avanzado y avisé de qué PR abiertas quedarían «out-of-date» y en qué orden fusionarlas.
+- [ ] **Antes de cada push** comprobé con la herramienta que la PR de la rama seguía abierta (si no, rama nueva) y avisé de qué PR quedarían «out-of-date» y en qué orden fusionarlas.
 - [ ] Se construyó por tramos del tamaño de un commit y tras cada uno se preguntó por su commit; nada se ha commiteado ni publicado sin aprobación.
 
 **Según el caso**
@@ -70,15 +70,15 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 - Empezar a escribir sin presentar el plan ni esperar su aprobación.
 - Lógica de negocio en el controlador, el proxy o la UI.
 - Tragarse errores de sistemas externos.
-- Declarar "hecho" o "ya funciona" sin ejecutar nada ni dar evidencia, o responder a la revisión crítica con motivos vagos en vez de rutas, líneas y salidas reales.
-- Ampliar el alcance "ya que estoy", o rellenar de validaciones y comprobaciones que nadie pidió.
+- Declarar "hecho" o "ya funciona" sin ejecutar nada ni dar evidencia, o dar motivos vagos en vez de rutas, líneas y salidas reales.
+- Ampliar el alcance "ya que estoy" o añadir validaciones que nadie pidió.
 - Hacer commit o push sin que se haya aprobado el mensaje, o crear o cambiar de rama sin preguntar.
-- Dejar una rama con commits sin PR en GitHub, o con una descripción que ya no cubre todos sus commits.
-- Acoplar la lógica o sus pruebas al diseño: clases CSS en las pruebas, colores en el código, medidas que dependen del estilo.
-- Dejar que una PR quede «out-of-date» sin avisar antes.
-- Usar de memoria una versión o una API de una librería sin comprobarla.
-- Generar bloques grandes de código sin probar cada paso.
-- Pasar a la segunda opinión tus propias conclusiones (las confirmará) o aceptar sus hallazgos sin verificarlos en el código.
-- Dar la segunda opinión solo en el chat, o lanzarla con una instrucción propia.
+- Empujar commits sin comprobar que la PR de la rama sigue abierta, o dejarlos sin PR o con descripción desactualizada.
+- Acoplar la lógica o sus pruebas al diseño: clases CSS en pruebas, colores en el código, medidas que dependen del estilo.
+- Dejar que una PR quede «out-of-date» sin avisar.
+- Usar de memoria una versión o API de una librería sin comprobarla.
+- Generar bloques grandes sin probar cada paso.
+- Pasar a la revisión de código tus conclusiones, aceptar sus hallazgos sin verificarlos, darla solo en el chat o lanzarla con una instrucción propia.
+- Contestar tú la revisión crítica, copiar en ella los hallazgos de la revisión de código o salirte del formato de las plantillas.
 - Entregar un documento de revisión con afirmaciones en presente que ya no son ciertas tras los arreglos.
 - Arreglar o borrar los comentarios `REVIEW CLAUDE` sin que la persona los haya revisado, o hacer commit con alguno todavía en el código.

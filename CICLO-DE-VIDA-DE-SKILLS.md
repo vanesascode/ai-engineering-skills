@@ -67,7 +67,7 @@ Una regla no nace en el peldaño más alto: empieza como instrucción y sube cua
 | El estado del roadmap se actualiza en cada hito | Instrucción (1) | Action que hace fallar la PR (4) |
 | Nada entra a la rama principal sin PR revisada | Instrucción (1) | Protección de la rama (6) |
 | No se fusiona ni se fuerza un push sin permiso | Instrucción (1) | Permisos de Claude Code: prohibido y preguntar (5) |
-| Revisión crítica y segunda opinión antes de cerrar | Instrucción (1) | Hook que pregunta antes del commit (5), en revisión |
+| Revisión crítica y revisión de código antes de cerrar | Instrucción (1) | Hook que pregunta antes del commit (5), en revisión |
 | El revisor no lee las conclusiones de quien construyó | Instrucción (1) | Prohibición y comprobación de lo que abrió (1 y detección); copia aislada para riesgo alto (3) |
 | Las skills no crecen a base de parches | Instrucción (1) | `maintain-skills` y hook de coherencia (4) |
 
@@ -152,7 +152,7 @@ Una forma de leer estas skills es como un **harness** alrededor de un agente de 
 | Contexto | `CLAUDE.md`, guía común, `SKILL.md`, plantillas y memoria | Sólido |
 | Flujo de trabajo | El pipeline de fases y, dentro de Build, plan, tramos, revisión y cierre | Sólido |
 | Estado | El tablero para cada historia, "Estado actual" del roadmap y una Action que lo vigila en las PR que cierran una historia | Sólido |
-| Subagentes | Segunda opinión con contexto limpio | Parcial: el aislamiento del revisor es una detección, no un bloqueo |
+| Subagentes | Revisión de código con contexto limpio | Parcial: el aislamiento del revisor es una detección, no un bloqueo |
 | Permisos | Aprobación de la persona, hooks, permisos de Claude Code y protección de la rama | En curso: los permisos y el hook de preguntas están sin probar en vivo |
 | Observabilidad | Registro, revisiones guardadas, historial de git y checks de cada PR | Débil: no se ve qué hizo el agente ni cuánto costó |
 | Automejora | `maintain-skills`, memoria y revisión crítica | Débil: cada mejora depende de que alguien la pida |

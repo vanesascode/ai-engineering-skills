@@ -140,10 +140,10 @@ Pregunta: ¿Se hizo lo especificado, sin sorpresas, y se puede demostrar?
 | 3. Escribir | Pasos de unas 100 líneas, probables por sí solos, agrupados en **tramos del tamaño de un commit**: tras cada tramo se para y se pregunta por su commit, sin encadenarlos; código corto y simple, sin comentarios nuevos | Nombres del dominio, cada lógica en su capa | Código | `code-and-layers.md`, `clean-code-heuristics.md` (olores y heurísticas del libro *Clean Code*) |
 | 4. Errores y seguridad | Validar en los bordes; timeouts; idempotencia; secretos fuera del código; permisos en el servidor | Si un fallo bloquea o solo avisa | — | `errors-and-security.md` |
 | 5. Probar y validar | Un criterio de aceptación equivale a una prueba; lint, tipos y build; **los checks no se saltan** | Si una prueba antigua se pone roja: es una regla que cambió, se pregunta | Pruebas | `testing-and-validation.md`, `quality-gates.md`, y `ui-fidelity.md` si hay pantalla (medir contra el diseño, tres anchos, barras finas, fuentes) |
-| 5a. Revisión crítica | Siete preguntas con evidencia: patrones, alcance, alternativas descartadas, casos límite con salida real, simplicidad, seguridad y errores, dónde falla y qué suposiciones oculta; **segunda opinión: un agente limpio pasa `review-code`** y deja comentarios `REVIEW CLAUDE` y un informe visual (con cómo probar cada hallazgo) para que la persona los revise después | Qué se arregla y qué se descarta lo decide la persona al revisarlos | `review/<historia>-revision-critica.md` y `review/<historia>-revision-codigo.md` | `critical-review.md` y su plantilla |
+| 5a. Revisión crítica | Siete preguntas con evidencia: patrones, alcance, alternativas descartadas, casos límite con salida real, simplicidad, seguridad y errores, dónde falla y qué suposiciones oculta; **revisión de código: un agente limpio pasa `review-code`** y deja comentarios `REVIEW CLAUDE` y un informe visual (con cómo probar cada hallazgo) para que la persona los revise después | Qué se arregla y qué se descarta lo decide la persona al revisarlos | `review/<historia>-revision-critica.md` y `review/<historia>-revision-codigo.md` | `critical-review.md` y su plantilla |
 | 5b. QA manual | Guion para que la persona pruebe lo que los tests no ven | — (la persona anota "bien" o qué falla) | `review/<historia>-revision-manual.md` | `manual-review.md`, plantilla `review.template.md` |
 | 6. Informe final | Solo lo comprobado, y lo que NO se pudo comprobar | Decisiones y trade-offs | Informe | `final-report.template.md` |
-| 7. Cierre | Tras cada tramo, preguntar si preparar su commit; un hook de Claude Code pregunta antes de cada commit con código si existen la revisión crítica, la segunda opinión y el guion de revisión manual; commit y push solo con aprobación | — | Mensajes de commit, PR | `commit-and-publish.md` |
+| 7. Cierre | Tras cada tramo, preguntar si preparar su commit; un hook de Claude Code pregunta antes de cada commit con código si existen la revisión crítica, la revisión de código y el guion de revisión manual; commit y push solo con aprobación | — | Mensajes de commit, PR | `commit-and-publish.md` |
 | 8. README (al cerrar proyecto o hito) | README visual: antes y después, GIF ligero, decisiones | Estilo visual (2 o 3 direcciones) | README | `readme-showcase.md` |
 
 **Cómo se vive una historia de principio a fin.** La columna de la derecha es un **ejemplo: app de entrevistas** (SP1, el spike del editor); lo demás es el método general.
@@ -157,7 +157,7 @@ Pregunta: ¿Se hizo lo especificado, sin sorpresas, y se puede demostrar?
 | Permisos por acción | Cada acción con efecto fuera de los ficheros del plan se pregunta: instalar paquetes de internet, crear rama, commit, push, PR. La aprobación vale solo para esa acción | La persona | "Lo permito" a `npm install` |
 | Avance por pasos | Tras cada paso con punto de control el agente **para y avisa**: qué hizo, qué debería ver la persona y qué prueba. Sigue solo cuando ella responde "bien" o dice qué falla | La persona, con su criterio | Paso 1: el guion de ejemplo; ella confirma que se parece a un guion suyo |
 | Casillas | `[x]` solo con la prueba pasada o el "bien" de la persona; nada se marca por adelantado | El agente lo marca, la persona lo valida | `PLAN-ACTUAL.md` |
-| Revisión | Revisión crítica con evidencia y, en casos críticos, segunda opinión con `review-code` (sobre el diff completo de la historia; su informe se guarda en `review/<historia>-revision-codigo.md` y los hallazgos quedan para la persona); después el guion de QA manual | La persona decide qué se arregla | Pasos 5a y 5b |
+| Revisión | Revisión crítica contestada con evidencia por un agente juez nuevo (LLM-as-judge) y, en casos críticos, revisión de código con `review-code` (sobre el diff completo de la historia; su informe se guarda en `review/<historia>-revision-codigo.md` y los hallazgos quedan para la persona); después el guion de QA manual | La persona decide qué se arregla | Pasos 5a y 5b |
 | Antes del commit | El agente enseña los mensajes de commit y la descripción de la PR y **avisa antes** de hacer commit y push; comprueba que no quedan marcadores `REVIEW CLAUDE` ni ficheros sensibles | La persona aprueba cada commit y cada push | Aprobación expresa por publicación |
 | Publicación | Antes del push se comprueba el estado de la PR de la rama (si está fusionada, rama nueva) y si la rama destino ha avanzado, y se avisa de qué otras PR abiertas quedarán «out-of-date» y en qué orden fusionarlas; push a una rama de trabajo, nunca a `main`, y **PR** con la descripción aprobada, que se lee de nuevo para confirmar su estado | El agente publica | `spike/sp1` y su PR |
 | Estado | Al cerrar la historia, la PR lleva `Closes #N` (al fusionarla se cierra la incidencia y el tablero la mueve a "Hecho") y se actualiza el "Estado actual" del roadmap, en la misma PR; una GitHub Action falla la PR que cierra una historia o cambia el backlog sin tocar el roadmap | El agente; la Action lo comprueba | Roadmap al día en cada hito |
@@ -166,8 +166,8 @@ Pregunta: ¿Se hizo lo especificado, sin sorpresas, y se puede demostrar?
 
 La idea de fondo: el agente propone y ejecuta, la persona decide en cada punto donde algo se vuelve difícil de deshacer (plan, instalación, commit, push, fusión).
 
-- **Revisión de un cambio por terceros:** `review-code`. Dentro de Build lo pasa el agente de la segunda opinión (contexto limpio); también se puede pedir aparte antes de publicar: solo hallazgos que introduce el diff y verificados, entre 6 y 8 como máximo, con gravedad real; no aplica arreglos. References: `analysis-checklist.md`, `scope-and-quality-bar.md`, `comment-format.md`.
-- **Frase de entrevista:** "No acepto un 'ya funciona': pido evidencia, casos límite con salida real y una segunda opinión de un revisor con contexto limpio."
+- **Revisión de un cambio por terceros:** `review-code`. Dentro de Build lo pasa un agente nuevo de contexto limpio, distinto del juez de la revisión crítica; también se puede pedir aparte antes de publicar: solo hallazgos que introduce el diff y verificados, entre 6 y 8 como máximo, con gravedad real; no aplica arreglos. References: `analysis-checklist.md`, `scope-and-quality-bar.md`, `comment-format.md`.
+- **Frase de entrevista:** "No acepto un 'ya funciona': pido evidencia, casos límite con salida real y una revisión de código de un revisor con contexto limpio."
 
 ### Paso 7. Piloto (observación)
 
@@ -211,7 +211,7 @@ La idea de fondo: el agente propone y ejecuta, la persona decide en cada punto d
 | build | `testing-and-validation.md` | Antes de dar por terminado | Qué probar y cómo validar contra la spec |
 | build | `quality-gates.md` | Cuando un check falla | Qué no se hace nunca y qué se hace |
 | build | `ui-fidelity.md` | Si hay pantalla | Fidelidad al diseño, responsive, fuentes |
-| build | `critical-review.md` | Tras los tests, antes del QA | Preguntas con evidencia y segunda opinión |
+| build | `critical-review.md` | Tras los tests, antes del QA | Preguntas con evidencia (agente juez) y revisión de código |
 | build | `plan-actual.md` | Al escribir el plan y al cerrarlo | Qué lleva `PLAN-ACTUAL.md`, cómo se presenta y qué hacer con él al cerrar |
 | build | `manual-review.md` | Plan y cierre de historia | Puntos de control y QA de la persona |
 | build | `commit-and-publish.md` | Al final | Mensajes de commit, PR y publicación |
@@ -242,13 +242,14 @@ La idea de fondo: el agente propone y ejecuta, la persona decide en cada punto d
 | Un único dueño por dato | Una sola pieza escribe cada dato; las demás lo leen |
 | Idempotencia | Repetir una operación no duplica sus efectos |
 | Calidad que no se salta (quality gates) | Lint, tipos y pruebas mandan; no se apagan ni se debilitan |
-| Segunda opinión cruzada | Un revisor con contexto limpio y solo el diff, cuyo único papel es criticar. Como tiene acceso al repo, se le prohíbe abrir las conclusiones de quien construyó, se le pide la lista de ficheros que abrió y se descarta la revisión si abrió alguno; en riesgo alto, trabaja en una copia aislada donde esos ficheros no existen |
+| Revisión crítica por agente juez | Las 7 preguntas las contesta un agente nuevo, con contexto limpio y distinto de quien construyó: recibe el diff, los criterios y el plan, ejecuta él los tests y no arregla nada; quien construyó no edita sus respuestas. Los problemas que encuentra van en la pregunta donde aparecen, con cómo verlos fallar |
+| Revisión de código cruzada | Un revisor con contexto limpio y solo el diff, cuyo único papel es criticar. Como tiene acceso al repo, se le prohíbe abrir las conclusiones de quien construyó, se le pide la lista de ficheros que abrió y se descarta la revisión si abrió alguno; en riesgo alto, trabaja en una copia aislada donde esos ficheros no existen |
 | Modo delta | Para una mejora pequeña, un fichero con solo lo que cambia, aprobado antes de programar |
 | Hook | Regla mecánica que ejecuta el sistema (no el agente) y puede bloquear: de git (al hacer commit) o de Claude Code (antes o después de una herramienta) |
 | Decisiones acompañadas | Las decisiones que son de la persona se explican en llano, de una en una: qué se decide, opciones con su coste, recomendación y pregunta cerrada; si surge una duda se contesta y se repregunta, y si un dato desmiente algo dicho antes se corrige y se vuelve a elegir |
 | Estado del proceso | Cada dato de estado vive en un solo sitio: el de cada historia, en el tablero (la PR lleva `Closes #N`); el del proyecto, en unas pocas líneas del roadmap que se actualizan al cerrar un hito. Una GitHub Action hace fallar la PR que cierra una historia o cambia el backlog sin tocar el roadmap, y el estado no depende de acordarse. Un documento de estado es una pista, no la verdad: antes de informar de qué sigue se comprueba el tablero y el remoto |
 | Rama principal protegida | Regla del servidor (PR obligatoria, checks obligatorios, sin excepción para administradores) que se activa al crear el repo; a diferencia de una instrucción a un agente, no se puede saltar. Los checks se añaden cuando ya han corrido una vez |
-| Preguntas antes del commit | Hook de Claude Code que, antes de un `git commit` con cambios de código, pregunta si se hizo la revisión crítica y, ya hecha, si se hace la segunda opinión y si existe el guion de revisión manual. Pregunta, no bloquea, y convive con construir por tramos: el agente para tras cada tramo del tamaño de un commit y espera la respuesta |
+| Preguntas antes del commit | Hook de Claude Code que, antes de un `git commit` con cambios de código, pregunta si se hizo la revisión crítica y, ya hecha, si se hace la revisión de código y si existe el guion de revisión manual. Pregunta, no bloquea, y convive con construir por tramos: el agente para tras cada tramo del tamaño de un commit y espera la respuesta |
 | Permisos de Claude Code | Fichero `settings.json` con reglas `ask` (preguntar siempre) y `deny` (nunca) que aplica la herramienta antes de ejecutar; convierte "no hagas commit sin permiso" de instrucción en control. En el repo (commit y push) y en la configuración personal (fusionar, forzar, saltar hooks) |
 | Mantenimiento de las skills | Cada regla en un solo sitio, buscada antes de escribirla y comprobada con chequeos de coherencia (los mecánicos, en un hook de commit que bloquea); así el proceso no se degrada a base de parches |
 | Fechas fijas, alcance variable | Si no cabe, se recorta alcance; la fecha no se alarga |
@@ -256,14 +257,14 @@ La idea de fondo: el agente propone y ejecuta, la persona decide en cada punto d
 | Orden por riesgo | Lo que puede romper el plan o es más desconocido se hace antes, cuando descubrir el problema sale barato |
 | "Qué lo hace más grande de lo que parece" | Lista, antes de estimar, de lo que no se ve en la historia pero cuesta tiempo (casos límite, integraciones frágiles, datos, rendimiento), con una salida para cada cosa: aceptar, recortar, aplazar o investigar |
 | Capacidad | Las horas realmente disponibles (días de la ventana por horas comprometidas al día) frente a la suma de estimaciones |
-| `review-code` y segunda opinión | `review-code` es la skill que revisa un diff y deja comentarios numerados; la segunda opinión es el paso de Build donde un agente de contexto limpio la pasa. Es automática en casos críticos (seguridad, datos, llamadas externas, IA o diff de unas 200 líneas o más); en el resto se ofrece, y se puede pedir aparte en cualquier momento |
+| `review-code` y revisión de código | `review-code` es la skill que revisa un diff y deja comentarios numerados; la revisión de código es el paso de Build donde un agente de contexto limpio la pasa. Es automática en casos críticos (seguridad, datos, llamadas externas, IA o diff de unas 200 líneas o más); en el resto se ofrece, y se puede pedir aparte en cualquier momento |
 
 ## 6. Preguntas típicas 
 
 - **¿Por dónde empiezas un proyecto nuevo?** Por el problema, hablando con quien lo vive, y por una frase que diga qué problema se resuelve y cómo sabremos que funcionó.
 - **¿Cómo decides qué construir primero?** El esqueleto andante, luego el momento crítico y la medición de la métrica principal, después lo más arriesgado, al final lo cómodo.
 - **¿Cómo evitas el sobrealcance?** El piloto es estrecho (un flujo), hay una única métrica y lo que no cabe se recorta, con su condición para reabrirlo.
-- **¿Cómo sabes que algo está bien hecho?** Cada criterio de aceptación es una prueba; los checks no se saltan; reviso con evidencia (casos límite con salida real) y con una segunda opinión; y la persona lo prueba a mano.
+- **¿Cómo sabes que algo está bien hecho?** Cada criterio de aceptación es una prueba; los checks no se saltan; reviso con evidencia (casos límite con salida real) y con una revisión de código; y la persona lo prueba a mano.
 - **¿Cómo tomas decisiones técnicas?** Con 2 o 3 opciones, pros y contras, mi recomendación, cuándo elegiría la otra, y se registra en un ADR; si depende de medir, se acepta como provisional.
 - **¿Cómo gestionas el riesgo?** Kill-switch y límites fijados antes, spikes para lo desconocido, lista de "qué lo hace más grande" y margen en la capacidad.
 - **¿Cómo trabajas con IA?** Modo copiloto (la IA propone y una persona decide; *ejemplo: app de entrevistas: no escribe sobre el guion*), cada hallazgo cita una fuente verificada, filtro de datos sensibles, tope de coste y un interruptor para apagarla; la calidad se mide aparte con un conjunto de evaluación cerrado.
@@ -296,7 +297,7 @@ Lo de criterio (¿buena decisión de diseño?, ¿bien explicado?) se queda en la
 | Decisiones registradas con alternativas y consecuencias | **ADR** (decisiones de arquitectura documentadas) | Specify |
 | Documentos en el repo, versionados con git, que mandan sobre el código | **Docs-as-code** | Backlog (repo), CLAUDE.md |
 | Recorrido del usuario, prototipo y prueba de usabilidad antes de construir | **Diseño centrado en el usuario** | Specify, paso 1 |
-| La IA propone, tú apruebas; plan aprobado, revisión crítica con evidencia, segunda opinión de un revisor limpio | **Ingeniería asistida por IA con humano en el circuito** (*human-in-the-loop*) | Build, 5a y 5b |
+| La IA propone, tú apruebas; plan aprobado, revisión crítica con evidencia, revisión de código de un revisor limpio | **Ingeniería asistida por IA con humano en el circuito** (*human-in-the-loop*) | Build, 5a y 5b |
 
 **Por qué no es solo una de ellas**
 - **No es cascada (*waterfall*)** aunque haya mucha especificación previa: el ciclo se repite por funcionalidad, se entrega en trozos verticales y la replanificación cambia el orden con lo aprendido.
@@ -308,7 +309,7 @@ Lo de criterio (¿buena decisión de diseño?, ¿bien explicado?) se queda en la
 **Cómo decirlo en una frase en la entrevista**
 > "Trabajo con desarrollo guiado por especificación, con puertas de decisión para validar la hipótesis antes y después de construir, y entrega en historias verticales con prácticas de Scrum ligero y XP. Como construyo con un agente de IA, la especificación y la revisión con evidencia son lo que me da el control."
 
-**Cuándo es obligatoria la segunda opinión** (paso 5a de Build): si la historia toca seguridad o privacidad, escritura o persistencia de datos, llamadas externas o IA, o si el diff pasa de unas 200 líneas. En el resto se ofrece. El límite de 200 líneas es una referencia mía, ajustable. En un tramo crítico, la segunda opinión se propone antes del commit de ese tramo, no al final.
+**Cuándo es obligatoria la revisión de código** (paso 5a de Build): si la historia toca seguridad o privacidad, escritura o persistencia de datos, llamadas externas o IA, o si el diff pasa de unas 200 líneas. En el resto se ofrece. El límite de 200 líneas es una referencia mía, ajustable. En un tramo crítico, la revisión de código se propone antes del commit de ese tramo, no al final.
 
 ## 8. Conceptos
 
@@ -323,7 +324,7 @@ Cada vez que se explique un concepto nuevo con una frase así, se añade aquí.
 | Orden por riesgo | "Hago antes lo que puede romper el plan o lo que menos conozco, porque cambiar de rumbo pronto sale barato." |
 | Qué lo hace más grande de lo que parece | "Antes de estimar, busco lo que no se ve en una historia pero cuesta tiempo, y para cada cosa decido si la acepto, la recorto, la aplazo o la investigo." |
 | Capacidad | "Comparo las horas realmente disponibles con la suma de estimaciones; si no cabe, recorto alcance, no alargo la fecha." |
-| Segunda opinión | "Cuando algo es crítico, un revisor con contexto limpio, que solo ve el diff y los criterios, pasa la revisión de código, y yo no arreglo nada hasta que lo revisa la persona." |
+| Revisión de código | "Cuando algo es crítico, un revisor con contexto limpio, que solo ve el diff y los criterios, pasa la revisión de código, y yo no arreglo nada hasta que lo revisa la persona." |
 | Lógica separada del diseño | "Mantengo la lógica y sus pruebas independientes del diseño, para poder cambiar de tema o ofrecer varios sin reescribir nada; si un detalle estético obliga a acoplarse, sacrifico el detalle." |
 | Documento de revisión al día | "Un documento de revisión describe el estado actual, no la historia: si algo se arregla, deja de figurar como fallo y queda como resuelto." |
 | PR desactualizada (*out-of-date*) | "Con varias PR abiertas aviso del orden de fusión y de cuáles quedarán por detrás de la rama principal: no es un conflicto, se arregla trayendo la rama destino, nunca reescribiendo la historia." |
@@ -332,7 +333,7 @@ Cada vez que se explique un concepto nuevo con una frase así, se añade aquí.
 | XP | "De Extreme Programming tomo las prácticas de ingeniería: pasos pequeños, diseño simple, código limpio y pruebas ligadas a criterios." |
 | Scrum | "De Scrum tomo el ritmo y la transparencia: backlog priorizado, sprints cortos con objetivo, definición de hecho común, capacidad real y retrospectiva; y lo adapto al tamaño del equipo, ligero si somos pocos." |
 | Spec-driven development | "Del desarrollo guiado por especificación tomo la idea de que la spec manda: se escribe y se aprueba antes de programar, cada criterio de aceptación se convierte en una prueba y el código se valida contra ella." |
-| Desarrollo agéntico (con IA) | "Del desarrollo con agentes tomo el control humano sobre lo que hace la IA: contexto escrito sin ambigüedad, plan aprobado antes de escribir, pasos pequeños, revisión con evidencia, segunda opinión con contexto limpio y las reglas críticas automatizadas con hooks." |
+| Desarrollo agéntico (con IA) | "Del desarrollo con agentes tomo el control humano sobre lo que hace la IA: contexto escrito sin ambigüedad, plan aprobado antes de escribir, pasos pequeños, revisión con evidencia, revisión de código con contexto limpio y las reglas críticas automatizadas con hooks." |
 | Stage-gate y piloto (Lean) | "Del enfoque por puertas y del aprendizaje validado de Lean tomo decidir con datos: hipótesis falsable, una métrica con umbral fijado antes y una decisión Go, Revisar o Parar con evidencia." |
 | Domain-Driven Design (DDD) | "De DDD tomo siempre el lenguaje común: un nombre por concepto, igual en negocio, código e interfaz; y cuando el dominio es complejo, sus contextos delimitados y agregados. En un dominio simple me quedo con el lenguaje común, para no pagar una complejidad que no necesito." |
 | Clean Architecture | "De Clean Architecture tomo que las reglas de negocio no dependan de los detalles (base de datos, framework, proveedores externos), que se aíslan detrás de interfaces. La aplico completa cuando el sistema es grande o va a vivir mucho; en uno pequeño me quedo con la separación de responsabilidades." |
