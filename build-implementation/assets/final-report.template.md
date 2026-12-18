@@ -16,7 +16,7 @@ Archivos tocados: <lista>
 | Lint | <resultado> |
 | Build | <resultado> |
 | Comprobación manual (la mía) | <qué se hizo> |
-| Revisión crítica (preguntas con evidencia y segunda opinión) | <enlace a `docs/<feature>/review/<historia>-revision-critica.md`; hallazgos y qué se hizo> |
+| Revisión crítica (preguntas con evidencia y revisión de código) | <enlace a `docs/<feature>/review/<historia>-revision-critica.md`; problemas y qué se hizo> |
 | Revisión manual de la persona | <enlace a `docs/<feature>/review/<historia>-revision-manual.md` y resultado> |
 
 Criterios de aceptación cubiertos: <A1, A2...>
