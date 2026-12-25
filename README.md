@@ -1,131 +1,136 @@
-<p align="center">
-  <img src="docs/assets/banner.svg" width="100%" alt="AI Engineering Skills: de la idea a la entrega, con una persona al mando. Una nave recorre ocho planetas, Discover, Roadmap, Brief, Specify, Backlog, Build, Review y Pilot, y pasa por dos puertas de decisión.">
-</p>
-
-Diez skills para Claude Code que llevan un proyecto de software **de la idea a la entrega**. El agente propone y construye; **la persona decide** en cada punto difícil de deshacer.
-
-## Antes y después
-
-**Antes:** le pedía algo a un agente de IA y empezaba a programar sin haber entendido el problema. Se saltaba reglas, daba por hecho lo que no había comprobado y las decisiones se perdían en el chat.
-
-**Ahora:** cada fase tiene su skill, deja un documento y no avanza sin mi aprobación. Y cuando algo falla, la regla que faltaba se añade a la skill.
-
-## La ruta
+English | [Español](README_ES.md)
 
 <p align="center">
-  <img src="docs/assets/ruta.svg" width="100%" alt="La ruta en tres filas. 1, decidir qué construir: Discover, Roadmap, Brief y puerta 1. 2, construir historia a historia: Specify, Backlog, Build y Review, que vuelve a Build con la siguiente historia. 3, probar en uso real: Pilot y puerta 2, que decide Go, Revisar o Parar.">
+  <img src="docs/assets/banner.svg" width="100%" alt="AI Engineering Skills: from idea to delivery, with a person in command. A ship visits eight planets, Discover, Roadmap, Brief, Specify, Backlog, Build, Review and Pilot, and goes through two decision gates.">
 </p>
 
-- **Puerta 1:** ¿merece la pena construirlo? Se fijan una hipótesis, una métrica y su umbral **antes** de empezar.
-- **Puerta 2:** ¿funcionó? Se decide **Go, Revisar o Parar** con los datos del piloto, sin mover el umbral.
+Ten skills for Claude Code that take a software project **from idea to delivery**. The agent proposes and builds; **the person decides** at every point that is hard to undo.
 
-## Las skills
+> The skills and their guides are written in Spanish.
 
-| Fase | Skill | Para qué |
+## Before and after
+
+**Before:** I would ask an AI agent for something and it would start coding without having understood the problem. It skipped rules, took for granted things it hadn't checked, and decisions got lost in the chat.
+
+**Now:** each phase has its skill, leaves a document behind and doesn't move on without my approval. And when something fails, the missing rule is added to the skill.
+
+## The route
+
+<p align="center">
+  <img src="docs/assets/route.svg" width="100%" alt="The route in three rows. 1, decide what to build: Discover, Roadmap, Brief and gate 1. 2, build story by story: Specify, Backlog, Build and Review, which goes back to Build with the next story. 3, try it in real use: Pilot and gate 2, which decides Go, Revise or Stop.">
+</p>
+
+- **Gate 1:** is it worth building? A hypothesis, a metric and its threshold are set **before** starting.
+- **Gate 2:** did it work? **Go, Revise or Stop** is decided with the pilot's data, without moving the threshold.
+
+## The skills
+
+| Phase | Skill | What it is for |
 |---|---|---|
-| Entender | [`discover-problem-definition`](discover-problem-definition/) | El problema real, el alcance y las métricas, antes de diseñar |
-| Entender | [`plan-project-roadmap`](plan-project-roadmap/) | Las reglas del proyecto, la hoja de ruta y la replanificación |
-| Acordar | [`plan-pilot-brief`](plan-pilot-brief/) | Qué se prueba, con qué límites y cómo se decide |
-| Diseñar | [`specify-functional-architecture`](specify-functional-architecture/) | Especificación, arquitectura, experiencia de usuario y decisiones (ADR) |
-| Construir | [`plan-backlog`](plan-backlog/) | Historias verticales, orden por riesgo, capacidad y sprints |
-| Construir | [`build-implementation`](build-implementation/) | Una historia cada vez: plan aprobado, pasos pequeños, pruebas y PR |
-| Revisar | [`review-and-qa`](review-and-qa/) | Cada historia, antes de fusionarla: dos agentes nuevos la juzgan y una persona la prueba |
-| Decidir | [`run-pilot`](run-pilot/) | El piloto con todo comprobado, su registro y los datos para decidir |
-| Aprender | [`after-task-learning`](after-task-learning/) | Convertir lo construido en un documento de aprendizaje |
-| Aprender | [`maintain-skills`](maintain-skills/) | Cambiar estas skills sin parches: cada regla, en un solo sitio |
+| Understand | [`discover-problem-definition`](discover-problem-definition/) | The real problem, the scope and the metrics, before designing |
+| Understand | [`plan-project-roadmap`](plan-project-roadmap/) | The project's rules, the roadmap and replanning |
+| Agree | [`plan-pilot-brief`](plan-pilot-brief/) | What is tested, within which limits and how it is decided |
+| Design | [`specify-functional-architecture`](specify-functional-architecture/) | Specification, architecture, user experience and decision records (ADRs) |
+| Build | [`plan-backlog`](plan-backlog/) | Vertical stories, ordering by risk, capacity and sprints |
+| Build | [`build-implementation`](build-implementation/) | One story at a time: approved plan, small steps, tests and PR |
+| Review | [`review-and-qa`](review-and-qa/) | Every story, before merging it: two fresh agents judge it and a person tries it |
+| Decide | [`run-pilot`](run-pilot/) | The pilot with everything checked, its log and the data to decide |
+| Learn | [`after-task-learning`](after-task-learning/) | Turn what was built into a learning document |
+| Learn | [`maintain-skills`](maintain-skills/) | Change these skills without patches: each rule in a single place |
 
-## Cada fallo mejora el proceso
+## Every failure improves the process
 
-Estas reglas nacieron de errores que ocurrieron de verdad:
+These rules came from mistakes that really happened:
 
-| Qué pasó | Qué cambió |
+| What happened | What changed |
 |---|---|
-| El agente subió un commit a una rama cuya PR ya estaba fusionada, y no llegó a `main` | Comprueba el estado de la PR antes y después de cada push |
-| Dijo que una PR seguía abierta porque lo ponía un documento | Un documento de estado es una pista: antes de informar, mira GitHub |
-| La hoja de ruta se quedaba atrás | Una comprobación automática falla si la PR no la actualiza |
-| Las skills crecían a base de parches | Una skill para mantenerlas y un hook que bloquea las incoherencias |
+| The agent pushed a commit to a branch whose PR was already merged, and it never reached `main` | Check the state of the PR before and after every push |
+| It said a PR was still open because a document said so | A status document is a hint: look at GitHub before reporting |
+| The roadmap fell behind | An automatic check fails if the PR doesn't update it |
+| The skills were growing by patches | A skill to maintain them and a hook that blocks inconsistencies |
 
-La historia completa está en [cómo evolucionan las skills](CICLO-DE-VIDA-DE-SKILLS.md).
+The full story is in [how the skills evolve](CICLO-DE-VIDA-DE-SKILLS.md) (in Spanish).
 
-## Úsalas
+## Use them
 
-Con Git Bash, macOS o Linux:
+With Git Bash, macOS or Linux:
 
 ```bash
-git clone <dirección de este repositorio>
+git clone <address of this repository>
 cd ai-engineering-skills
 mkdir -p ~/.claude/skills
 cp -r *-*/ AGENT-PROCESS-GUIDE.md CICLO-DE-VIDA-DESARROLLO-SOFTWARE.md ~/.claude/skills/
 ```
 
-Si ya tienes skills con el mismo nombre, el último comando sustituye sus ficheros. Después abre Claude Code en tu proyecto y cuéntale la idea, o escribe `/discover-problem-definition`.
+If you already have skills with the same name, the last command replaces their files. Then open Claude Code in your project and tell it your idea, or type `/discover-problem-definition`.
 
-| Para… | Lee |
+| To… | Read |
 |---|---|
-| Saber qué skill toca y qué documento crea | [`AGENT-PROCESS-GUIDE.md`](AGENT-PROCESS-GUIDE.md) |
-| Entender el método entero, paso a paso | [`CICLO-DE-VIDA-DESARROLLO-SOFTWARE.md`](CICLO-DE-VIDA-DESARROLLO-SOFTWARE.md) |
-| Ver un proyecto hecho con ellas | Ejemplo: [Ready Room](https://github.com/vanesascode/ready-room), una app para estudiar y preparar entrevistas |
+| Know which skill comes next and which document it creates | [`AGENT-PROCESS-GUIDE.md`](AGENT-PROCESS-GUIDE.md) (in Spanish) |
+| Understand the whole method, step by step | [`CICLO-DE-VIDA-DESARROLLO-SOFTWARE.md`](CICLO-DE-VIDA-DESARROLLO-SOFTWARE.md) (in Spanish) |
+| See a project built with them | <!-- Ejemplo: --> [Ready Room](https://github.com/vanesascode/ready-room), an app for studying and preparing interviews |
 
-## Para saber más
+## Learn more
 
 <details>
-<summary><b>Cómo se crearon</b></summary>
+<summary><b>How they were created</b></summary>
 
-- **Origen.** Las skills se escribieron con un asistente de IA (Claude Code) mientras se llevaba un proyecto personal real desde la idea hasta la construcción: entender el problema, acordar un piloto, especificar, dividir en historias y empezar a construir. Cada skill nació de una fase que hacía falta hacer bien, no de una plantilla previa.
-- **Fuentes.** Las fases siguen prácticas conocidas (requisitos y descubrimiento, pilotos con puertas de decisión, desarrollo guiado por especificación, decisiones de arquitectura registradas, historias verticales y Scrum ligero, código limpio). `build-implementation/references/clean-code-heuristics.md` resume el capítulo 17 de *Clean Code* (Robert C. Martin). Las guías de pilotos consultadas para `plan-pilot-brief` son de proveedores y consultoras, y sus cifras se tratan como ejemplos, no como estándares.
-- **Cómo evolucionaron.** Durante el uso, cada vez que algo salía mal o faltaba, se añadía una regla a la skill de esa fase: el plan antes de programar, los puntos de control manuales, la revisión crítica con evidencia y revisión de código, los documentos en el repositorio antes del código, todo cambio por PR revisada, los hooks.
-- **Repositorio.** Se publicó como repositorio propio e independiente de cualquier proyecto (primer commit, 2026-12-10), para llevar el historial de cambios con git.
-- **Primera auditoría.** Al añadir reglas una a una, las skills habían crecido a base de parches: reglas repetidas en varias skills que ya no coincidían, numeración de fases incoherente, preferencias personales escritas como reglas universales, restos de proyectos concretos y `SKILL.md` demasiado largos. Una revisión completa consolidó los principios comunes en `AGENT-PROCESS-GUIDE.md`, movió los procedimientos largos a `references/`, separó las preferencias en la guía de cada proyecto y añadió las skills que faltaban en el ciclo (`run-pilot`).
-- **Para que no vuelva a pasar.** Desde entonces, todo cambio a las skills pasa por `maintain-skills` (una regla, un sitio, búsqueda de copias, coherencia comprobada y PR), y el hook de commit bloquea lo que se puede comprobar con un comando.
+- **Origin.** The skills were written with an AI assistant (Claude Code) while taking a real personal project from idea to construction: understanding the problem, agreeing on a pilot, specifying, splitting into stories and starting to build. Each skill came from a phase that needed to be done well, not from an existing template.
+- **Sources.** The phases follow known practices (requirements and discovery, pilots with decision gates, spec-driven development, architecture decision records, vertical stories and lightweight Scrum, clean code). `build-implementation/references/clean-code-heuristics.md` summarises chapter 17 of *Clean Code* (Robert C. Martin). The pilot guides consulted for `plan-pilot-brief` come from vendors and consultancies, and their figures are treated as examples, not as standards.
+- **How they evolved.** During use, whenever something went wrong or was missing, a rule was added to that phase's skill: the plan before coding, the manual checkpoints, the evidence-based critical review and code review, the documents in the repository before the code, every change through a reviewed PR, the hooks.
+- **Repository.** It was published as its own repository, independent of any project (first commit, 2026-12-10), to keep the change history in git.
+- **First audit.** By adding rules one at a time, the skills had grown by patches: rules repeated in several skills that no longer matched, inconsistent phase numbering, personal preferences written as universal rules, leftovers from specific projects and `SKILL.md` files that were too long. A full review consolidated the common principles in `AGENT-PROCESS-GUIDE.md`, moved the long procedures to `references/`, separated the preferences into each project's guide and added the skill missing from the cycle (`run-pilot`).
+- **So that it doesn't happen again.** Since then, every change to the skills goes through `maintain-skills` (one rule, one place, a search for copies, checked consistency and a PR), and the commit hook blocks whatever can be checked with a command.
 
 </details>
 
 <details>
-<summary><b>Si vas a modificarlas: activar el hook de coherencia</b></summary>
+<summary><b>If you are going to modify them: turn on the consistency hook</b></summary>
 
-El repositorio trae un **hook de git**: un script que git ejecuta solo, justo antes de cada `git commit`, y que rechaza el commit si las skills se han roto. Comprueba:
+The repository comes with a **git hook**: a script that git runs by itself, right before each `git commit`, and that rejects the commit if the skills are broken. It checks:
 
-| Comprobación | Si falla |
+| Check | If it fails |
 |---|---|
-| Referencias a `references/` o `assets/` que no existen | Bloquea el commit |
-| Ficheros de `references/` o `assets/` que nadie cita | Bloquea el commit |
-| Términos prohibidos (nombres de empresas, productos o personas) | Bloquea el commit |
-| `SKILL.md` de más de unas 2.000 palabras o descripciones de más de 400 caracteres | Solo avisa |
-| References que no aparecen en la guía del ciclo de vida | Solo avisa |
+| References to `references/` or `assets/` files that don't exist | Blocks the commit |
+| Files in `references/` or `assets/` that nobody cites | Blocks the commit |
+| Banned terms (names of companies, products or people) | Blocks the commit |
+| `SKILL.md` headers that would break as YAML | Blocks the commit |
+| `SKILL.md` files over about 2,000 words or descriptions over 400 characters | Only warns |
+| References missing from the life cycle guide | Only warns |
 
-**Hay que activarlo una vez en cada clon**, porque git no activa hooks al clonar (si lo hiciera, cualquier repositorio podría ejecutar código en tu equipo sin que lo supieras). El script viaja con el repositorio en `.githooks/`; este comando le dice a git que lo use:
+**You have to turn it on once in each clone**, because git doesn't activate hooks when cloning (if it did, any repository could run code on your computer without you knowing). The script travels with the repository in `.githooks/`; this command tells git to use it:
 
 ```
 git config core.hooksPath .githooks
 ```
 
-Se ejecuta una sola vez, dentro de la carpeta del clon, y queda guardado en la configuración local de ese clon (`.git/config`). Para comprobar que está activo: `git config core.hooksPath` debe responder `.githooks`.
+Run it once, inside the clone's folder, and it is saved in that clone's local configuration (`.git/config`). To check that it is active, `git config core.hooksPath` should answer `.githooks`.
 
-**Términos prohibidos.** Van en `.skills-banned-terms`, una palabra por línea, en la raíz del clon. Este fichero **no se sube** (está en `.gitignore`), porque la propia lista ya sería un dato que no debe publicarse. Si no existe, el hook avisa y no comprueba términos.
+**Banned terms.** They go in `.skills-banned-terms`, one word per line, at the root of the clone. This file is **not uploaded** (it is in `.gitignore`), because the list itself would already be something that shouldn't be published. If it doesn't exist, the hook warns you and doesn't check terms.
 
-**Sin hacer commit.** Para pasar las comprobaciones a mano: `bash scripts/check-skills.sh`.
+**Without committing.** To run the checks by hand: `bash scripts/check-skills.sh`.
 
-**Límites.** El hook solo comprueba lo mecánico: no sabe si una regla está en el sitio correcto o contradice otra (eso lo hace la skill `maintain-skills`). Y no se debe saltar con `git commit --no-verify`: si bloquea, se arregla la causa.
+**Limits.** The hook only checks what is mechanical: it doesn't know whether a rule is in the right place or contradicts another one (the `maintain-skills` skill does that). And it must not be skipped with `git commit --no-verify`: if it blocks, fix the cause.
 
 </details>
 
 <details>
-<summary><b>Si las publicas en tu GitHub: la Action y su secreto</b></summary>
+<summary><b>If you publish them on your GitHub: the Action and its secret</b></summary>
 
-La Action `.github/workflows/check-skills.yml` ejecuta `scripts/check-skills.sh` en cada PR y en cada push a `main`. Necesita dos cosas que se hacen en GitHub, una vez por repositorio, y no viajan con el código:
+The Action `.github/workflows/check-skills.yml` runs `scripts/check-skills.sh` on every PR and on every push to `main`. Two settings complete it. They are made on GitHub, once per repository, and don't travel with the code:
 
-1. **El secreto con los términos prohibidos.** `.skills-banned-terms` no se sube, así que GitHub no tiene la lista; el secreto se la da sin publicarla.
+1. **The secret with the banned terms** (optional). `.skills-banned-terms` is not uploaded, so GitHub doesn't have the list; the secret provides it without publishing it.
    - Settings → Secrets and variables → Actions → New repository secret.
-   - Nombre: `SKILLS_BANNED_TERMS`, exactamente así.
-   - Valor: el contenido completo de `.skills-banned-terms`, un término por línea.
+   - Name: `SKILLS_BANNED_TERMS`, exactly like that.
+   - Value: the full content of `.skills-banned-terms`, one term per line.
    - Add secret.
-   - GitHub no vuelve a mostrar el valor: si cambias la lista, sustituye el secreto entero con el contenido nuevo.
-2. **El check obligatorio en la protección de `main`.** Settings → Branches → la regla de `main` → Require status checks to pass → añade `check-skills`. Solo aparece en el buscador después de haber corrido una vez.
+   - GitHub never shows the value again: if you change the list, replace the whole secret with the new content.
+2. **The required check in the protection of `main`.** Settings → Branches → the rule for `main` → Require status checks to pass → add `check-skills`. It only appears in the search box after it has run once.
 
-**Comprobar que funciona.** Abre el job `check-skills` de una PR: el paso "Restore banned terms" no debe mostrar ningún aviso amarillo, y la sección "Términos prohibidos" del paso "Run check-skills" no debe decir que falta el fichero. Si el aviso aparece, el secreto no existe o el nombre es distinto; mientras tanto el check pasa, pero sin comprobar términos.
+**Check that it works.** Open the `check-skills` job of a PR: if you created the secret, the "Restore banned terms" step should show no yellow warning, and the "Términos prohibidos" section of the "Run check-skills" step should not say that the file is missing. Without the secret the check still passes, but it doesn't check terms.
 
 </details>
 
-## Licencia
+## Licence
 
-Este repositorio está bajo la licencia [Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0)](LICENSE). Puedes leerlo, usarlo y adaptarlo citando a su autora, pero no venderlo ni usarlo con fines comerciales. El texto completo está en [`LICENSE`](LICENSE).
+This repository is under the [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](LICENSE) licence. You may read, use and adapt it crediting its author, but not sell it or use it for commercial purposes. The full text is in [`LICENSE`](LICENSE).
