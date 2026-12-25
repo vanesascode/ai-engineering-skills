@@ -49,7 +49,7 @@ Además de cada cambio, revisa todo el repositorio de skills cuando la persona l
 **Según el caso**
 
 - [ ] Si la regla es importante: tiene su casilla y su error común en la skill que la aplica.
-- [ ] Si cambia el orden o las salidas del ciclo: actualizados `AGENT-PROCESS-GUIDE.md`, `README.md` y `README_ES.md`.
+- [ ] Si cambia el orden o las salidas del ciclo: actualizados `AGENT-PROCESS-GUIDE.md`, `README.md` y `README_EN.md`.
 - [ ] Si afecta a la metodología o añade algo importante: actualizado `CICLO-DE-VIDA-DESARROLLO-SOFTWARE.md` (ficha del paso, diagrama, mapa de references, conceptos y la frase que lo resume, si aplica).
 - [ ] Si se puede comprobar con un comando: hook propuesto.
 
