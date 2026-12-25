@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Claude Code PreToolUse hook: before a `git commit` that includes code changes, ask the person
-// whether the critical review, the code review and the manual review script exist (build-implementation, steps 5a and 5b).
+// whether the critical review, the code review and the manual review script exist (review-and-qa skill).
 //
 //   1. Code changed and no finished `*-revision-critica.md` among the changes -> ask about the critical review.
 //   2. Critical review finished but no `*-revision-codigo.md`            -> ask about the code review.
@@ -81,7 +81,7 @@ export function commitQuestion({ changed, lines, criticalProblems }) {
         ? ` El cambio tiene unas ${lines} líneas (más de ${BIG_DIFF_LINES}): la revisión de código es obligatoria.`
         : " Es obligatoria si la historia toca seguridad, datos, llamadas externas o IA, o pasa de unas 200 líneas.";
     return [
-      "La revisión crítica está hecha. Falta la revisión de código con otro agente (skill `review-code`)." + mandatory,
+      "La revisión crítica está hecha. Falta la revisión de código con otro agente (skill `review-and-qa`)." + mandatory,
       "¿La hacemos ahora? Responde NO para cancelar el commit y hacerla; responde SÍ para seguir sin ella.",
     ].join("\n");
   }

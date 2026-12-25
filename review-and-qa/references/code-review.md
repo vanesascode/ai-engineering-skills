@@ -1,9 +1,6 @@
----
-name: review-code
-description: Revisión de un cambio (diff, commit, rama o PR) en cualquier proyecto: solo problemas reales y verificados que introduce el cambio, contrastados con los criterios y reglas escritas del proyecto, como comentarios numerados REVIEW CLAUDE y un informe resumen con cómo probarlos. Cargar con "review", "revisa estos cambios" o como revisión de código de Build. No arregla nada.
----
-
 # Revisión de código: solo lo que introduce el cambio, verificado y sin ruido
+
+Léelo si te toca revisar un cambio (diff, commit, rama o PR), solo o como parte de una historia.
 
 **Objetivo:** comentarios sobre los que una persona pueda actuar. Una revisión corta con hallazgos reales vale más que una exhaustiva.
 **Salida:** comentarios `REVIEW CLAUDE` numerados en los ficheros fuente y un informe resumen visual: cada hallazgo es un bloque corto con cómo se ve fallar.
@@ -25,21 +22,20 @@ description: Revisión de un cambio (diff, commit, rama o PR) en cualquier proye
 
 1. **Obtén el cambio.** `git diff HEAD -- <ficheros>` (o el commit, rama o PR que indique la persona). Si hay una historia, un ticket o una spec, léelos **antes** y compara el diff contra ellos: lo que se pedía y falta en el diff es el hallazgo de más valor.
 2. **Lee lo que gobierna el proyecto, si existe:** `CLAUDE.md` o `AGENTS.md` (reglas del agente), `CONSTITUTION.md`, la spec con sus criterios de aceptación, la arquitectura y los ADR. Un cambio que contradice una regla o una decisión escrita es un hallazgo.
-3. **Analiza con contexto:** alcance local, quién llama, efectos aguas abajo, ficheros acoplados, integración. → Lee `references/analysis-checklist.md`.
-4. **Filtra los hallazgos:** alcance, verificación, gravedad, límite de ruido y los problemas prácticos de código limpio. → Lee `references/scope-and-quality-bar.md`.
-5. **Inserta los comentarios:** formato, idioma, ubicación y `TODO` existentes. → Lee `references/comment-format.md` y usa `assets/review-comment.template.md`.
+3. **Analiza con contexto:** alcance local, quién llama, efectos aguas abajo, ficheros acoplados, integración. → Lee `analysis-checklist.md`.
+4. **Filtra los hallazgos:** alcance, verificación, gravedad, límite de ruido y los problemas prácticos de código limpio. → Lee `scope-and-quality-bar.md`.
+5. **Inserta los comentarios:** formato, idioma, ubicación y `TODO` existentes. → Lee `comment-format.md` y usa `assets/review-comment.template.md`.
 6. **Informe resumen:** copia `assets/summary-report.template.md` y rellénalo, de mayor a menor riesgo y con los mismos números que los comentarios. Cada hallazgo lleva, si se puede, los pasos para verlo fallar (🧪) y su prueba automática.
 
-## Cuando la usa `build-implementation` como revisión de código (paso 5a)
+## Si es la revisión de una historia
 
-- **Contexto limpio:** quien revisa recibe solo el diff y los criterios de aceptación de la historia, no las conclusiones de quien construyó. Su único papel es criticar. No abre el plan de la historia ni la revisión crítica de quien construyó (ficheros que sí están en el repo), y al terminar lista los ficheros que abrió para que `build-implementation` lo compruebe (detalle y qué hacer si abrió alguno en `build-implementation/references/critical-review.md`, sección 4).
-- **Dónde deja el resumen:** `docs/<feature>/review/<historia>-revision-codigo.md` (o donde indique la persona), con los comentarios `REVIEW CLAUDE` en el código.
-- **Después no hace nada más:** no arregla, no borra comentarios, no marca hallazgos como resueltos. La persona los revisa cuando quiera y decide.
-- **Antes del commit:** los marcadores deben haberse retirado (lo comprueba `build-implementation` y, si existe, el hook de commit).
+- **Contexto limpio:** trabajas solo con el diff y los criterios de aceptación. No abras el plan de la historia, la revisión crítica ni ningún otro fichero con conclusiones de quien construyó. Al terminar, escribe una línea `Ficheros abiertos:` con todos los que leíste.
+- **Dónde dejas el resumen:** `docs/<feature>/review/<historia>-revision-codigo.md` (o donde indique la persona), con los comentarios `REVIEW CLAUDE` en el código.
+- **Después no haces nada más:** no arreglas, no borras comentarios, no marcas hallazgos como resueltos. La persona los revisa cuando quiera y decide.
 
 ## Sobre los comentarios
 
-Insertar comentarios `REVIEW CLAUDE` lo exige esta skill y es la excepción explícita a la regla, si el proyecto la tiene, de no añadir comentarios al código. No toques los comentarios que ya existían en el fichero.
+Insertar comentarios `REVIEW CLAUDE` lo exige esta guía y es la excepción explícita a la regla, si el proyecto la tiene, de no añadir comentarios al código. No toques los comentarios que ya existían en el fichero.
 
 ## Antes de terminar
 

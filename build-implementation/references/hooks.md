@@ -17,7 +17,7 @@ Léelo al montar el esqueleto de un proyecto (primera historia) y cuando una reg
 | Regla | Tipo | Qué hace |
 |---|---|---|
 | No subir ficheros sensibles (datos personales, ficheros de entorno o de configuración con secretos, y todo lo que la constitución del proyecto marque como no versionable, incluida una lista de términos sensibles si la hay) | Git | Bloquea por nombre de fichero y busca los términos sensibles en el diff |
-| No hacer commit con `REVIEW CLAUDE` | Git | Busca el marcador y bloquea (ver `critical-review.md`, sección 4) |
+| No hacer commit con `REVIEW CLAUDE` | Git | Busca el marcador y bloquea (ver `../review-and-qa/references/launch-code-review.md`) |
 | Los checks no se saltan | Git | Ejecuta lint, tipos y pruebas; si fallan, no hay commit |
 | Nada va directo a la rama principal | Git (`pre-push`) | Bloquea el push a `main`; todo entra por PR |
 | No hacer commit ni push sin aprobación | Claude Code, permisos (`ask`) | Pide confirmación antes de `git commit` o `git push`; plantilla en `plan-backlog/assets/claude-settings.json.template` |

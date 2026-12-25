@@ -40,7 +40,11 @@ Proyecto nuevo
                                     │                                  │ BACKLOG.md (+ tablero)
                                     │                                  ▼
                                     │                              build-implementation  (una historia cada vez)
-                                    │                                  │ código, pruebas, informe, commits
+                                    │                                  │ código, pruebas
+                                    │                                  ▼
+                                    │                              review-and-qa  (cada historia, antes de fusionarla)
+                                    │                                  │ revisión crítica, de código y QA manual
+                                    │                                  │ → build: arreglos, informe, commit y PR; siguiente historia
                                     │                                  ▼
                                     │                              run-pilot (observación)
                                     │                                  │ PILOT-LOG.md
@@ -55,7 +59,7 @@ Proyecto nuevo
                           siguiente funcionalidad (vuelve a Discover)
 ```
 
-Para la segunda funcionalidad en adelante, `plan-project-roadmap` en modo crear **no** se vuelve a correr: el ciclo es Discover → Brief → Specify → Backlog → Build → Piloto (`run-pilot`) → Puerta 2 → Replanificar.
+Para la segunda funcionalidad en adelante, `plan-project-roadmap` en modo crear **no** se vuelve a correr: el ciclo es Discover → Brief → Specify → Backlog → Build y Review (cada historia) → Pilot (`run-pilot`) → Puerta 2 → Replanificar.
 
 ## Qué hace cada skill y qué documento crea
 
@@ -67,8 +71,9 @@ Para la segunda funcionalidad en adelante, `plan-project-roadmap` en modo crear 
 | 4 | `specify-functional-architecture` | Cada funcionalidad (o, en modo delta, cada mejora acotada) | `SPEC.md`, `ARCHITECTURE.md`, `BRAND.md` (si hay interfaz), ADRs; completa el mapa de repos de la guía raíz. En modo delta: `DELTA.md` temporal | `docs/<feature>/` (deltas en `docs/deltas/`) |
 | 5 | `plan-backlog` | Cada funcionalidad, antes de programar | `BACKLOG.md` y, si se acepta, historias en el tablero | `docs/<feature>/` |
 | 6 | `build-implementation` | Una historia cada vez | Código, pruebas, informe final, mensajes de commit y, si se aprueba, commit y push | Repos |
-| 7 | `run-pilot` | Al terminar la construcción del piloto | `PILOT-LOG.md`: comprobación de arranque, registro diario y paquete para la puerta 2 | `docs/<feature>/` |
-| 8 | `plan-project-roadmap` (replanificar) | Tras cada puerta 2 | Actualiza `ROADMAP.md`; informe de constitución; propuestas de mejora a las skills | Raíz del proyecto |
+| 7 | `review-and-qa` | En cada historia, antes de su último commit | Revisión crítica, informe de la revisión de código y guion de QA manual | `docs/<feature>/review/` |
+| 8 | `run-pilot` | Al terminar la construcción del piloto | `PILOT-LOG.md`: comprobación de arranque, registro diario y paquete para la puerta 2 | `docs/<feature>/` |
+| 9 | `plan-project-roadmap` (replanificar) | Tras cada puerta 2 | Actualiza `ROADMAP.md`; informe de constitución; propuestas de mejora a las skills | Raíz del proyecto |
 
 ## Dónde encaja en el ciclo de vida del software
 
@@ -79,7 +84,8 @@ Para la segunda funcionalidad en adelante, `plan-project-roadmap` en modo crear 
 | Validación y gestión del riesgo | `plan-pilot-brief` (puerta 1) |
 | Diseño (funcional, técnico y de interfaz) | `specify-functional-architecture` |
 | Planificación de la iteración | `plan-backlog` |
-| Implementación, pruebas y entrega del código | `build-implementation` (incluye commits y push) |
+| Implementación, pruebas automáticas y entrega del código | `build-implementation` (incluye commits y push) |
+| Revisión y control de calidad (QA) | `review-and-qa` |
 | Validación en uso y decisión de continuar | `run-pilot` y `plan-pilot-brief` (puerta 2) |
 | Mantenimiento y mejora continua | `plan-project-roadmap` (replanificar) |
 
@@ -109,7 +115,7 @@ Además, al cerrar `specify-functional-architecture` hay aprobaciones separadas:
 ## Skills fuera del pipeline
 
 - **Skills de dominio** (propias de un tipo de proyecto o de tarea): se usan para un tipo de tarea concreto, no son fases.
-- **`review-code`:** revisión de un cambio. Se usa en Build, antes de dar una historia por cerrada o antes de publicarla.
+- **`review-and-qa` suelta:** además de ser una fase, sirve para revisar cualquier cambio (un commit, una rama o una PR) solo con su revisión de código.
 - **`maintain-skills`:** cualquier cambio a las propias skills (añadir, cambiar o quitar una regla) pasa por ella: decide dónde va, busca si ya existe, la escribe una vez y repasa la coherencia. También hace la auditoría periódica.
 - **`after-task-learning`:** convierte lo construido en un documento de aprendizaje técnico. Se ofrece al replanificar, y también sirve fuera del pipeline.
 

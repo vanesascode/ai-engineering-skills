@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Comprobaciones mecánicas de coherencia del repositorio de skills.
-# Bloquean (salida 1): referencias rotas, ficheros huérfanos, términos prohibidos.
+# Bloquean (salida 1): referencias rotas, ficheros huérfanos, términos prohibidos, cabeceras que no son YAML válido.
 # Solo avisan: tamaños por encima del límite y references que faltan en la guía del ciclo de vida.
 # Uso: bash scripts/check-skills.sh   (desde cualquier carpeta del repo)
 
@@ -32,6 +32,26 @@ if [ -f .skills-banned-terms ]; then
 else
   echo "  AVISO: no existe .skills-banned-terms; no se comprobaron términos"; avisos=$((avisos+1))
 fi
+
+echo "== Cabeceras"
+for f in */SKILL.md; do
+  cabecera=$(tr -d '\r' <"$f" | awk 'NR==1 { if ($0 != "---") exit; next } $0 == "---" { exit } { print }')
+  for campo in name description; do
+    valor=$(printf '%s\n' "$cabecera" | sed -n "s/^$campo: *//p")
+    if [ -z "$valor" ]; then
+      echo "  ERROR: a la cabecera de $f le falta $campo"; errores=$((errores+1)); continue
+    fi
+    case "$valor" in
+      \'*\') dentro=${valor#\'}; dentro=${dentro%\'}
+        if printf '%s' "$dentro" | sed "s/''//g" | grep -q "'"; then
+          echo "  ERROR: $campo de $f tiene una comilla simple dentro; escríbela doble ('')"; errores=$((errores+1))
+        fi ;;
+      \"*\") ;;
+      *": "*|*" #"*|*:|[\'\"\[\{\>\|\*\&\!%@\`]*)
+        echo "  ERROR: $campo de $f necesita comillas simples alrededor (lleva dos puntos u otro signo que rompe la cabecera)"; errores=$((errores+1)) ;;
+    esac
+  done
+done
 
 echo "== Tamaños"
 for f in */SKILL.md; do

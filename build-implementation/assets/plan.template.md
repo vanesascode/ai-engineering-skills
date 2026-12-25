@@ -85,7 +85,7 @@ Historia <ID> (incidencia #<N>) · Estado: <borrador | pendiente de aprobación 
 | Documento | Ruta | Estado |
 |---|---|---|
 | Revisión crítica | `docs/<feature>/review/<historia>-revision-critica.md` | <pendiente | borrador | hecha> |
-| Revisión de código (informe de `review-code`) | `docs/<feature>/review/<historia>-revision-codigo.md` | <pendiente | hecha> |
+| Revisión de código (informe de `review-and-qa`) | `docs/<feature>/review/<historia>-revision-codigo.md` | <pendiente | hecha> |
 | Revisión manual | `docs/<feature>/review/<historia>-revision-manual.md` | <pendiente | en curso | cerrada> |
 
 > Al aprobarse el plan se crean la revisión crítica y la manual desde sus plantillas (nacen en «pendiente»); el informe de la revisión de código se crea al recibirlo. Cada estado se actualiza al avanzar.

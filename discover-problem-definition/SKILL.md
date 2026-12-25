@@ -1,6 +1,6 @@
 ---
 name: discover-problem-definition
-description: Discover. Entender el problema real antes de diseñar o programar: proceso actual, actores, reglas y excepciones, alcance del MVP (dentro y fuera) y métricas con línea base. Cargar al empezar una funcionalidad, entidad o integración nueva, o cuando la petición sea vaga ("quiero un maestro de X", "automatizar Y"). Produce DISCOVERY.md; no diseña ni programa.
+description: 'Discover. Entender el problema real antes de diseñar o programar: proceso actual, actores, reglas y excepciones, alcance del MVP (dentro y fuera) y métricas con línea base. Cargar al empezar una funcionalidad, entidad o integración nueva, o cuando la petición sea vaga ("quiero un maestro de X", "automatizar Y"). Produce DISCOVERY.md; no diseña ni programa.'
 ---
 
 # Discover — entender el problema antes de resolverlo

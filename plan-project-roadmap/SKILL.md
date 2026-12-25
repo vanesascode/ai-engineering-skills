@@ -1,6 +1,6 @@
 ---
 name: plan-project-roadmap
-description: Nivel de proyecto. Modo crear (una vez, tras el primer Discover): constitución, roadmap y guía raíz para agentes. Modo replanificar (tras cada puerta 2): comprueba la constitución, actualiza el roadmap y propone mejoras a las skills. Cargar cuando pidan "roadmap", "constitución", "replanificar" o "qué funcionalidades van y en qué orden".
+description: 'Nivel de proyecto. Modo crear (una vez, tras el primer Discover): constitución, roadmap y guía raíz para agentes. Modo replanificar (tras cada puerta 2): comprueba la constitución, actualiza el roadmap y propone mejoras a las skills. Cargar cuando pidan "roadmap", "constitución", "replanificar" o "qué funcionalidades van y en qué orden".'
 ---
 
 # Roadmap, constitución y replanificación

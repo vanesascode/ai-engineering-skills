@@ -1,6 +1,6 @@
 ---
 name: specify-functional-architecture
-description: Specify. Convierte el problema definido en una especificación y una arquitectura construibles sin adivinar: experiencia de usuario, componentes, propiedad del dato, flujos con fallos, contratos, stack, permisos, ADR y criterios de aceptación. Modo delta para mejoras acotadas. Cargar tras un pilot brief aprobado y antes de programar, o con "diseñar" o "especificar". No implementa.
+description: 'Specify. Convierte el problema definido en una especificación y una arquitectura construibles sin adivinar: experiencia de usuario, componentes, propiedad del dato, flujos con fallos, contratos, stack, permisos, ADR y criterios de aceptación. Modo delta para mejoras acotadas. Cargar tras un pilot brief aprobado y antes de programar, o con "diseñar" o "especificar". No implementa.'
 ---
 
 # Specify — definir cómo debe funcionar, sin tocar código

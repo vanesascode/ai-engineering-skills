@@ -137,8 +137,12 @@ Todo cambio pasa por `maintain-skills`:
       ├─ Auditoría de los avisos de tamaño: `specify` pasa de 2.544 a menos de 2.000 palabras
       │  (el modo delta a una reference), descriptions recortadas y `after-task-learning` en español
       │
-      └─ Reestructuración de `build-implementation` (de 2.314 a unas 1.700 palabras),
-         con el detalle del plan en una reference propia
+      ├─ Reestructuración de `build-implementation` (de 2.314 a unas 1.700 palabras),
+      │  con el detalle del plan en una reference propia
+      │
+ 2026-12-25   Review pasa a ser una fase: `review-and-qa` reúne la revisión crítica, la de código
+              y el QA manual, que estaban repartidos entre dos skills. Build construye y arregla;
+              Review juzga
 ```
 
 **Lo que enseña esta historia.** Casi todos los cambios nacen de un incidente real, no de una idea previa. El patrón se repite: se incumple una regla, se entiende por qué, y la regla sube un peldaño. Las auditorías sirven para lo contrario: quitar lo que sobra y ya no se hace. (La línea de tiempo está reconstruida a partir del historial de git y del README; la fecha de la primera auditoría no quedó anotada.)

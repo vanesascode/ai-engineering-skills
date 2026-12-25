@@ -1,6 +1,6 @@
 ---
 name: after-task-learning
-description: Revisión de aprendizaje que convierte código en una lección reutilizable. Modo conversación: el trabajo de esta conversación. Modo funcionalidad: una funcionalidad existente en los repos indicados. Escribe un documento de aprendizaje (flujos, decisiones, principios, alternativas) y luego responde preguntas. Usar con "after task", "/after-task-learning" o "documento de aprendizaje".
+description: 'Revisión de aprendizaje que convierte código en una lección reutilizable. Modo conversación: el trabajo de esta conversación. Modo funcionalidad: una funcionalidad existente en los repos indicados. Escribe un documento de aprendizaje (flujos, decisiones, principios, alternativas) y luego responde preguntas. Usar con "after task", "/after-task-learning" o "documento de aprendizaje".'
 ---
 
 # After task: revisión de aprendizaje
