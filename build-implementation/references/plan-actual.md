@@ -26,7 +26,7 @@ Sigue el orden de `assets/plan.template.md` sin reordenar: primero lo que decide
 - **Siempre, sin que te lo pidan:** para y presenta el plan **antes de tocar una sola línea**, y espera la aprobación ("adelante" o ajustes).
 - En el terminal, solo 3 a 5 líneas y la ruta del fichero.
 - Un cambio trivial (una línea, un texto) solo necesita una frase.
-- Si el entorno ofrece modo plan, úsalo.
+- El plan se escribe siempre en PLAN-ACTUAL.md, dentro del repo.
 - Las casillas `[x]` se marcan solo tras comprobarlas (reglas en la plantilla).
 
 ## Al cerrar (paso 6)

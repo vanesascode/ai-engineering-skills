@@ -29,7 +29,7 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 
 1. **Antes de escribir:** si el repositorio existe, comprueba que los documentos de la funcionalidad (sin `archive/`) están en él y súbelos primero si no (`plan-backlog`, paso 7); desde entonces los documentos vivos son los del repo. Lee los `CLAUDE.md`, busca la implementación más parecida y copia su estructura, y localiza en qué repo y capa vive cada cosa.
 2. **Plan antes de escribir (siempre, sin que te lo pidan).** Con la historia leída, **para y presenta un plan corto antes de tocar una sola línea**, y espera la aprobación de la persona. Va en `docs/<feature>/PLAN-ACTUAL.md`. → Lee `references/plan-actual.md` y `references/checkpoints.md`.
-3. **Escribir, por tramos del tamaño de un commit.** No construyas la historia entera de golpe: agrupa los pasos en tramos que tengan sentido como un commit (por ejemplo servidor, interfaz, calidad, documentación) y, al terminar y probar cada uno, **para y pregunta** por su commit (paso 7) sin empezar el siguiente. Si el tramo es crítico (casos críticos de `../review-and-qa/SKILL.md`), **propón su revisión de código antes de preguntar por su commit**. Funciones pequeñas, nombres del dominio, cada lógica en su capa. → Lee `references/code-and-layers.md` y `references/clean-code-heuristics.md`.
+3. **Escribir, por tramos del tamaño de un commit.** No construyas la historia entera de golpe: agrupa los pasos en tramos que tengan sentido como un commit (por ejemplo servidor, interfaz, calidad, documentación) y, al terminar y probar cada uno, **para y pregunta** por su commit (paso 7) sin empezar el siguiente. Si el tramo es crítico (casos críticos de `../review-and-qa/SKILL.md`), **propón su revisión de código antes de preguntar por su commit**. Funciones pequeñas, nombres del dominio que pasen la prueba de nombres de `references/clean-code-heuristics.md`, cada lógica en su capa. → Lee `references/code-and-layers.md` y `references/clean-code-heuristics.md`.
 4. **Errores y seguridad:** validar en los bordes, no tragarse fallos externos, idempotencia, secretos. → Lee `references/errors-and-security.md`.
 5. **Probar y validar:** un criterio de aceptación equivale a una prueba; ejecuta tests, lint y build. En cada punto de control del plan, espera el resultado de la persona antes del paso siguiente. → Lee `references/testing-and-validation.md`; si la historia toca el modelo de IA, también `../run-pilot/references/ai-evaluation.md`; si toca pantallas con diseño aprobado, `references/ui-fidelity.md`.
 5a. **Review.** Con tests y checks en verde, pasa la historia a la fase de revisión con `review-and-qa`: revisión crítica, revisión de código y QA manual, en ese orden. Tú arreglas lo que salga y repites las comprobaciones; la historia no se cierra hasta que la persona anote el resultado del QA. → Lee `../review-and-qa/SKILL.md`.
@@ -47,6 +47,7 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 - [ ] La historia pasó por `review-and-qa`: su lista "Antes de terminar" está completa y sus hallazgos, resueltos o descartados con motivo.
 - [ ] Tests, lint y build pasan (si algo falla, se informa con la salida), y no se ha saltado ni debilitado ningún check ni modificado una prueba existente para que pase, o la excepción aprobada está en el informe.
 - [ ] El diff solo toca lo necesario y es el código mínimo (sin comprobaciones ni opciones que nadie pidió), sin secretos ni código muerto, y respeta las preferencias del proyecto.
+- [ ] Cada nombre nuevo pasó la prueba de nombres de `references/clean-code-heuristics.md`.
 - [ ] Repasé el diff con `references/clean-code-heuristics.md`; los olores que dejé están en el informe.
 - [ ] Llamadas externas con timeout, sin `catch` vacíos ni efectos secundarios ocultos; auditoría e historial según la spec.
 - [ ] Dependencias, APIs y modelos nuevos: versión actual comprobada en la fuente oficial.
@@ -67,6 +68,7 @@ Aplica los **principios comunes** de `../AGENT-PROCESS-GUIDE.md`. En esta fase, 
 - Programar sin leer el patrón existente.
 - Empezar a escribir sin presentar el plan ni esperar su aprobación.
 - Lógica de negocio en el controlador, el proxy o la UI.
+- Poner nombres que solo entiende quien los escribió.
 - Tragarse errores de sistemas externos.
 - Declarar "hecho" o "ya funciona" sin ejecutar nada ni dar evidencia, o dar motivos vagos en vez de rutas, líneas y salidas reales.
 - Ampliar el alcance "ya que estoy" o añadir validaciones que nadie pidió.

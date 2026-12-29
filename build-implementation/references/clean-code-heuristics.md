@@ -24,6 +24,29 @@ Resumen propio del capítulo 17 de *Clean Code* (Robert C. Martin), con sus cód
 | G20 | El nombre dice qué hace | Si hay que leer la implementación para saberlo, cambia el nombre |
 | G11 | Consistencia | Lo parecido se hace y se nombra igual en todo el código |
 
+### Prueba de cada nombre nuevo
+
+Dedica tiempo a cada nombre: quien lee el código no tiene en la cabeza lo que tú sabes al escribirlo. Pasa cada clase, función, parámetro, variable y fichero nuevo por estas preguntas. Si falla una, busca otro nombre.
+
+1. **¿Se entiende sin salir del fichero?** Una palabra que solo se explica en otro documento no sirve.
+2. **¿Podría parecer otra cosa?** Di qué esperaría encontrar alguien que solo lee el nombre: ¿un texto o un objeto?, ¿una cantidad o algo que actúa?, ¿el todo o una parte?
+3. **¿Hay ya otra cosa con ese nombre?** Dos cosas distintas, dos nombres.
+4. **¿Usa palabras corrientes?** Quien lee puede no tener el inglés como lengua materna: evita palabras con doble sentido.
+
+Ejemplos de un proyecto real (un juego en el que una detective busca datos en un archivo):
+
+| Confuso | Claro | Pregunta que falla |
+|---|---|---|
+| `TurnState`, en un fichero sin turnos | `DetectiveState` | 1 |
+| `TurnContext`, que solo da acceso al archivo | `ArchiveAccess` | 1 |
+| `model`, un texto con el nombre del modelo | `model_name` | 2 |
+| `Spending`, una clase que apunta y vigila el gasto | `SpendingTracker` | 2 |
+| `asked`, la respuesta entera y no solo lo pedido | `reply` | 2 |
+| `search_archive`, la herramienta y también la función que llama por dentro | `find_facts` para la función | 3 |
+| `uses_left`, donde *left* también es "izquierda" | `remaining_uses` | 4 |
+
+Si quien revisa pregunta qué significa un nombre, el nombre ha fallado: propón otro además de explicarlo.
+
 ## 2. Al escribir funciones (F, G)
 
 | Código | Idea | Cómo aplicarla |
